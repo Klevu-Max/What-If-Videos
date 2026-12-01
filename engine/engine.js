@@ -158,8 +158,11 @@ function frame(t) {
   const sh = shotAt(t);
   E.shake = 0; E.tint = [1, 1, 1]; E.fade = 0; E.flash = 0; E.beat = sh.bi; E.t = t; E.intensity = sh.bi / Math.max(1, TL.beats.length - 1);
   const extra = sh.fn(E, sh.u, sh.s, sh.dur) || {};
-  // cut punch-in: a quick zoom settle at every new shot
-  const pz = 1 - 0.07 * Math.exp(-sh.s * 9);
+  // framing guard: never tighter than minFov (videos were coming out too zoomed in), plus a gentle widen
+  const fov0 = cam.fov;
+  cam.fov = Math.max(cam.fov, E.minFov || 50) * (E.widen || 1.18);
+  // cut punch-in: a small zoom settle at every new shot
+  const pz = 1 - 0.035 * Math.exp(-sh.s * 9);
   cam.fov *= pz; cam.updateProjectionMatrix();
   // camera shake, stronger as things escalate
   const amp = E.shake;
@@ -171,7 +174,7 @@ function frame(t) {
   grade.uniforms.uFade.value = Math.max(E.fade, end, E.cl(1 - t / .12, 0, 1) * 0);
   grade.uniforms.uFlash.value = E.flash + (sh.bi > 0 && sh.k === 0 ? .55 * Math.exp(-sh.s * 22) : 0);
   composer.render();
-  cam.fov /= pz;
+  cam.fov = fov0;
   g2.globalAlpha = 1; g2.shadowBlur = 0; g2.drawImage(R.domElement, 0, 0, W, H);
   drawStamp(sh.b, t, extra); drawMeter(sh.b, t); drawCaption(sh.b, t);
   return oc;

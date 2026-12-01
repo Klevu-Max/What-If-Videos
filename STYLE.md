@@ -50,12 +50,23 @@ Look and quality rules:
 - Things get visibly worse beat by beat: more shake, darker/redder tint, more debris and particles.
 - Reuse building blocks from the example (procedural Earth shader, city, people, cars, water, particles).
 
+## Framing (owner feedback 2026-12-01: videos looked too zoomed in)
+
+- The engine now widens every shot (field of view at least 50, then x1.18). Do not fight it by moving the camera closer.
+- Show the whole subject with room around it: a character or object should fill about a third to half of the frame
+  height, never more. For a person 2 units tall, keep the camera at least 6-8 units away. Show the setting around it.
+- Wide and medium shots are the default. At most ONE close-up per video, under 1.5 s, and never on a face.
+- Keep the subject between 22% and 62% of the frame height and away from the left counter panel (left side,
+  28-41% height) and the red stamp (top center, 13-22%). Captions sit at 66%.
+- In the stills check, reject any frame where the subject is cropped by the frame edges, fills most of the frame,
+  or is hidden behind the counter, stamp or captions.
+
 ## Checking a video before it is used (required)
 
 1. `WHATIF_FRAMES=<10-16 frame numbers across all shots> python3 engine/render2.py spec.json scene.js out.mp4`
    writes `out_<frame>.jpg` stills fast and prints the beat times. Paste them into one contact sheet and **look at it**
    (Read the image). Fix black/empty frames, washed-out frames, subjects off-screen or hidden, objects blocking the
-   camera, text overlapping the subject. Repeat until every shot reads clearly.
+   camera, text overlapping the subject, and shots that are too close (see Framing). Repeat until every shot reads clearly.
 2. Full render: same command without WHATIF_FRAMES (about 6 to 8 minutes for 35 s). Check the file is 1080x1920,
    has audio, and is under 95 MB.
 3. If a video still looks broken after 3 rounds of fixes, drop it. Better 3 good videos than 4 with a bad one.
