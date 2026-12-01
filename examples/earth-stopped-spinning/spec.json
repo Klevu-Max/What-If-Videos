@@ -1,0 +1,19 @@
+{
+  "title": "What If Earth Suddenly Stopped Spinning? 🌍",
+  "beats": [
+    {"hook": true, "hookLines": ["What if Earth", "stopped spinning?"], "text": "What if Earth suddenly stopped spinning?",
+     "meter": {"label": "Spin speed", "from": 1670, "to": 0, "unit": "km/h", "note": "at the equator", "at": -0.85, "dur": 0.35}},
+    {"stamp": "0 seconds", "text": "Everything not bolted down keeps flying east at 1,670 km/h.",
+     "meter": {"label": "Your speed", "from": 0, "to": 1670, "unit": "km/h", "note": "flying east", "step": 1}},
+    {"stamp": "seconds later", "text": "The air keeps moving too, with winds four times stronger than any ever recorded.",
+     "meter": {"label": "Wind speed", "from": 0, "to": 1670, "unit": "km/h", "note": "record: 408 km/h"}},
+    {"stamp": "minutes later", "text": "Then the oceans slam into the coasts as colossal tsunamis.",
+     "meter": {"label": "Ocean surge", "from": 0, "to": 1600, "unit": "km/h", "note": "water moving sideways"}},
+    {"stamp": "years later", "text": "Without the spin, the oceans drain toward the poles, and a giant continent rises at the equator.",
+     "meter": {"label": "Equator bulge", "from": 0, "to": 21, "unit": "km", "note": "pulls water to the poles", "dur": 2.0}},
+    {"stamp": "forever", "text": "And one day now lasts an entire year.",
+     "meter": {"label": "Length of 1 day", "from": 1, "to": 365, "unit": "days", "note": "sunrise to sunrise", "at": 0.1}},
+    {"stamp": "6 months", "text": "Half the planet bakes in endless sunlight, while the other half freezes in total darkness.",
+     "meter": {"label": "Nonstop daylight", "from": 0, "to": 182, "unit": "days", "note": "then 182 days of night"}}
+  ]
+}

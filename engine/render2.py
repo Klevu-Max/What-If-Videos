@@ -1,0 +1,200 @@
+"""Render a What If v2 short: narration first, then frames timed to the narration, then sound.
+
+usage: python3 render2.py spec.json scene.js out.mp4
+spec.json: {"beats": [{"text": "What if ...?", "hook": true, "hookLines": ["What if Earth", "stopped spinning?"]},
+                      {"stamp": "0 seconds", "sub": "1,670 km/h", "text": "..."}, ...]}
+"""
+import base64, json, os, re, subprocess, sys, tempfile
+import numpy as np, soundfile as sf
+from scipy.signal import resample_poly, butter, sosfilt
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.environ.get("WHATIF_MODELS", os.path.expanduser("~/whatif-models"))
+SPEC, SCENE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+VOICE, SPEED = os.environ.get("WHATIF_VOICE", "bm_george"), float(os.environ.get("WHATIF_SPEED", "1.1"))
+FPS, SR = 30, 48000
+rng = np.random.default_rng(7)
+
+
+def spoken(s):
+    s = re.sub(r"(\d),(\d{3})", r"\1\2", s)
+    s = re.sub(r"(\d)\s?km/h", r"\1 kilometers per hour", s)
+    s = re.sub(r"(\d)\s?km\b", r"\1 kilometers", s)
+    return s.replace("°C", " degrees Celsius").replace("%", " percent").replace("’", "'")
+
+
+def _trim(a):
+    nz = np.where(np.abs(a) > 0.01)[0]
+    return a[max(0, nz[0] - 300): nz[-1] + 900] if len(nz) else a
+
+
+def _align(k, phrase, a):
+    """Word start/end times inside one synthesized phrase: split by phoneme count, then snap each
+    boundary to the quietest 10 ms frame within 90 ms (the gaps between words)."""
+    words = phrase.split()
+    wts = []
+    for w in words:
+        bare = re.sub(r"[^\w/%°²]", "", w).lower()
+        units = {"km/h": "kilometers per hour", "km": "kilometers", "m/s": "meters per second", "°c": "degrees celsius", "%": "percent", "mph": "miles per hour"}
+        core = units.get(bare) or re.sub(r"[^\w,]", "", spoken(w)) or w
+        try: n = len(re.sub(r"[\sˈˌ.,]", "", k.tokenizer.phonemize(core, "en-gb")))
+        except Exception: n = len(core)
+        wts.append(max(1, n) + 1.0)
+    dur = len(a) / SR
+    edges = np.concatenate([[0], np.cumsum(wts)]) / sum(wts) * dur
+    hop = int(0.01 * SR)
+    env = np.sqrt(np.convolve(a ** 2, np.ones(hop * 2) / (hop * 2), "same"))[::hop]
+    for j in range(1, len(edges) - 1):
+        c = int(edges[j] / 0.01); lo, hi = max(0, c - 9), min(len(env) - 1, c + 9)
+        if hi > lo:
+            m = lo + int(np.argmin(env[lo:hi + 1]))
+            edges[j] = min(max(m * 0.01, edges[j - 1] + 0.06), dur)
+    return [[w, float(edges[j]), float(edges[j + 1])] for j, w in enumerate(words)]
+
+
+def narrate(beats):
+    from kokoro_onnx import Kokoro
+    k = Kokoro(os.path.join(MODEL_DIR, "kokoro-v1.0.onnx"), os.path.join(MODEL_DIR, "voices-v1.0.bin"))
+    clips, t = [], 0.25
+    for i, b in enumerate(beats):
+        b["t0"], words, start = t, [], t
+        for ph in [p for p in re.split(r"(?<=[,.;:?!])\s+", b["text"].strip()) if p]:
+            a, sr = k.create(spoken(ph), voice=VOICE, speed=SPEED, lang="en-gb")
+            a = _trim(resample_poly(a, SR // sr, 1).astype(np.float64))
+            words += [[w, t + s, t + e] for w, s, e in _align(k, ph, a)]
+            clips.append((t, a))
+            t += len(a) / SR + (0.14 if ph.endswith(",") else 0.22 if ph[-1] in ".;:?!" else 0.05)
+        b["words"], b["speech"] = words, t - start
+        gap = 0.4 if i < len(beats) - 1 else 0.9
+        t += gap
+        b["t1"] = t
+    beats[0]["t0"] = 0.0
+    return clips, t
+
+
+def synth_audio(beats, T, cut_times):
+    n = int(T * SR) + SR
+    tt = np.arange(n) / SR
+    out = np.zeros(n)
+    inten = np.zeros(n)
+    for i, b in enumerate(beats):  # escalation level 0..1 over time
+        inten[int(b["t0"] * SR):] = i / max(1, len(beats) - 1)
+    lp = butter(2, 900, "low", fs=SR, output="sos")
+    # dark drone: detuned saws on A, through a lowpass; gets louder as things escalate
+    root = 55.0
+    saw = sum(((tt * f * m) % 1.0 - .5) for f in (root, root * 1.007, root * 2.003, root * 1.498) for m in (1,))
+    out += sosfilt(lp, saw) * (0.10 + 0.12 * inten)
+    # pulse: 8th notes at 100 bpm on the root, filter opens with intensity
+    bpm, step = 100, 60 / 100 / 2
+    env = np.exp(-((tt % step) / (0.09 + 0.05 * inten)))
+    pulse = np.sin(2 * np.pi * root * 2 * tt) * env
+    out += pulse * (0.05 + 0.13 * inten)
+    # kick on quarters once things get going, hats later
+    q = 60 / bpm
+    for k0 in np.arange(0, T, q):
+        i0 = int(k0 * SR); lvl = inten[min(i0, n - 1)]
+        if lvl < 0.15: continue
+        L = int(0.35 * SR); x = np.arange(L) / SR
+        f = 45 + 80 * np.exp(-x * 30)
+        kick = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 9) * (0.35 + 0.25 * lvl)
+        out[i0:i0 + L] += kick[: n - i0]
+        if lvl > 0.5:
+            Lh = int(0.05 * SR); hh = rng.standard_normal(Lh) * np.exp(-np.arange(Lh) / SR * 70) * 0.05
+            j0 = int((k0 + q / 2) * SR); out[j0:j0 + Lh] += hh[: max(0, n - j0)]
+    # impact on every stamp, whoosh on every cut
+    for b in beats[1:]:
+        i0 = int(b["t0"] * SR); L = int(1.6 * SR); x = np.arange(L) / SR
+        boom = np.sin(2 * np.pi * np.cumsum(38 + 70 * np.exp(-x * 12)) / SR) * np.exp(-x * 2.6) * 0.55
+        nz = sosfilt(butter(2, 2500, "low", fs=SR, output="sos"), rng.standard_normal(L)) * np.exp(-x * 9) * 0.35
+        out[i0:i0 + L] += (boom + nz)[: n - i0]
+    bp = [butter(2, [f * .7, f * 1.4], "band", fs=SR, output="sos") for f in (400, 900, 1800, 3200)]
+    for c in cut_times:
+        i0 = int(max(0, c - 0.22) * SR); L = int(0.45 * SR); x = np.arange(L) / L
+        w = sum(sosfilt(s, rng.standard_normal(L)) * np.exp(-((x - p) / .12) ** 2) for s, p in zip(bp, (.2, .35, .5, .65)))
+        out[i0:i0 + L] += (w * 0.22)[: n - i0]
+    # fade the bed out at the end
+    fo = np.clip((T - tt) / 0.5, 0, 1); out *= fo
+    return out
+
+
+def main():
+    spec = json.load(open(SPEC))
+    beats = spec["beats"]
+    clips, T = narrate(beats)
+    voice = np.zeros(int(T * SR) + SR)
+    for t0, a in clips:
+        i0 = int(t0 * SR); voice[i0:i0 + len(a)] += a
+    voice = voice / (np.abs(voice).max() or 1) * 0.92
+    TLd = {"T": T, "beats": [{k: b.get(k) for k in ("t0", "t1", "stamp", "sub", "text", "words", "hook", "hookLines", "meter")} for b in beats]}
+
+    tmp = tempfile.mkdtemp()
+    silent = os.path.join(tmp, "v.mp4")
+    files = {"engine.js": "engine.js", "three-bundle.js": "three-bundle.js", "anton.woff2": "anton.woff2",
+             "mont800.woff2": "mont800.woff2", "mont900.woff2": "mont900.woff2"}
+    html = """<!doctype html><html><head><meta charset=utf-8><style>
+@font-face{font-family:Anton;src:url(anton.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(mont800.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(mont900.woff2)}html,body{margin:0;background:#000}</style></head>
+<body><div style="font:900 20px Mont">.</div><div style="font:20px Anton">.</div>
+<script src="three-bundle.js"></script><script src="engine.js"></script><script src="scene.js"></script></body></html>"""
+
+    def route(r):
+        name = r.request.url.split("https://v.local/", 1)[-1]
+        if name in ("", "index.html"): return r.fulfill(body=html, content_type="text/html")
+        if name == "scene.js": return r.fulfill(path=os.path.abspath(SCENE), content_type="application/javascript")
+        if name in files:
+            ct = "font/woff2" if name.endswith("woff2") else "application/javascript"
+            return r.fulfill(path=os.path.join(HERE, files[name]), content_type=ct)
+        return r.abort()
+
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome",
+                              args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+        pg = b.new_page(viewport={"width": 540, "height": 960})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("https://v.local/**", route)
+        pg.add_init_script("window.TL=" + json.dumps(TLd))
+        pg.goto("https://v.local/index.html", wait_until="domcontentloaded")
+        pg.wait_for_function("typeof SCENE!=='undefined' && typeof frame==='function'", timeout=60000)
+        pg.evaluate("document.fonts.load('900 80px Mont').then(()=>document.fonts.load('80px Anton'))")
+        pg.evaluate("init()")
+        if errs: raise SystemExit("page error: " + errs[0])
+        nshots = pg.evaluate("SCENE.beats.map(b=>b.length)")
+        assert len(nshots) == len(beats), f"scene has {len(nshots)} beats, spec has {len(beats)}"
+        cut_times = []
+        for i, bb in enumerate(beats):
+            d = (bb["t1"] - bb["t0"]) / nshots[i]
+            cut_times += [bb["t0"] + k * d for k in range(nshots[i]) if bb["t0"] + k * d > 0.1]
+        nfr = int(np.ceil(T * FPS))
+        only = os.environ.get("WHATIF_FRAMES")  # e.g. "30,200,400" to render stills only
+        if only:
+            for f in only.split(","):
+                img = base64.b64decode(pg.evaluate(f"frameJPEG({int(f)}/{FPS})"))
+                open(OUT.replace(".mp4", f"_{f}.jpg"), "wb").write(img)
+            if errs: print("page errors:", errs[:3])
+            print(json.dumps({"T": T, "beats": [[round(x["t0"], 2), round(x["t1"], 2)] for x in beats]}))
+            return
+        ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg",
+                               "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", silent],
+                              stdin=subprocess.PIPE)
+        for i in range(0, nfr, 6):
+            fr = pg.evaluate("(a)=>{const o=[];for(let i=a[0];i<a[1];i++)o.push(frameJPEG(i/%d));return o}" % FPS, [i, min(nfr, i + 6)])
+            for f in fr: ff.stdin.write(base64.b64decode(f))
+            if i % 150 == 0: print(f"frame {i}/{nfr}", flush=True)
+        ff.stdin.close(); ff.wait(); b.close()
+        if errs: raise SystemExit("page error during render: " + errs[0])
+
+    bed = synth_audio(beats, T, cut_times)
+    m = min(len(bed), len(voice))
+    duck = 1 - 0.45 * np.convolve((np.abs(voice[:m]) > 0.02).astype(float), np.ones(4800) / 4800, "same")
+    mix = bed[:m] * duck * 0.75 + voice[:m]
+    mix = mix[: int(T * SR)]
+    mix /= max(1.0, np.abs(mix).max() / 0.97)
+    wav = os.path.join(tmp, "a.wav"); sf.write(wav, np.stack([mix, mix], 1), SR)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], check=True)
+    print(json.dumps({"out": OUT, "seconds": round(T, 1), "frames": nfr}))
+
+
+main()
