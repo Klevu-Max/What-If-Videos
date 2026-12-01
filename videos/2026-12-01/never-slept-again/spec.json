@@ -1,0 +1,100 @@
+{
+ "title": "What If You Never Slept Again? 😵",
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you",
+    "never slept",
+    "again?"
+   ],
+   "text": "What if you never slept again?",
+   "meter": {
+    "label": "Hours awake",
+    "from": 0,
+    "to": 16,
+    "unit": "h",
+    "note": "a normal day"
+   }
+  },
+  {
+   "stamp": "17 hours",
+   "text": "After 17 hours awake, your brain works like you've been drinking.",
+   "meter": {
+    "label": "Like blood alcohol",
+    "from": 0,
+    "to": 0.05,
+    "unit": "%",
+    "note": "after 17 hours",
+    "dec": 2
+   }
+  },
+  {
+   "stamp": "24 hours",
+   "text": "At 24 hours, it's like being over the legal driving limit.",
+   "meter": {
+    "label": "Like blood alcohol",
+    "from": 0.05,
+    "to": 0.1,
+    "unit": "%",
+    "note": "US limit: 0.08%",
+    "dec": 2
+   }
+  },
+  {
+   "stamp": "36 hours",
+   "text": "By 36 hours, your mood, temperature and appetite start swinging.",
+   "meter": {
+    "label": "Hours awake",
+    "from": 24,
+    "to": 36,
+    "unit": "h",
+    "note": "body out of sync"
+   }
+  },
+  {
+   "stamp": "48 hours",
+   "text": "At 48 hours, your brain shuts off in microsleeps of up to 30 seconds.",
+   "meter": {
+    "label": "Microsleep",
+    "from": 0,
+    "to": 30,
+    "unit": "sec",
+    "note": "brain switches off"
+   }
+  },
+  {
+   "stamp": "72 hours",
+   "text": "By day 3, you may see and hear things that aren't there.",
+   "meter": {
+    "label": "Hours awake",
+    "from": 48,
+    "to": 72,
+    "unit": "h",
+    "note": "hallucinations"
+   }
+  },
+  {
+   "stamp": "day 11",
+   "text": "The record is 264 hours, 11 straight days.",
+   "meter": {
+    "label": "World record",
+    "from": 72,
+    "to": 264,
+    "unit": "h",
+    "note": "Randy Gardner"
+   }
+  },
+  {
+   "stamp": "2 weeks",
+   "text": "In lab tests, rats kept awake for about 2 weeks did not survive.",
+   "meter": {
+    "label": "Rats kept awake",
+    "from": 0,
+    "to": 14,
+    "unit": "days",
+    "note": "lab experiments"
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "What If You Stood on Venus? 🔥",
+  "beats": [
+    {"hook": true, "hookLines": ["What if you", "stood on Venus?"], "text": "What if you stood on the surface of Venus?",
+     "meter": {"label": "Altitude", "from": 50, "to": 0, "unit": "km", "note": "falling to the surface", "at": 0.1, "dur": 3.0}},
+    {"stamp": "0 seconds", "text": "You land under clouds of sulfuric acid, whipped around by 360 km/h winds.",
+     "meter": {"label": "Cloud winds", "from": 0, "to": 360, "unit": "km/h", "note": "at the cloud tops"}},
+    {"stamp": "seconds later", "text": "The air presses on you 92 times harder than on Earth.",
+     "meter": {"label": "Air pressure", "from": 1, "to": 92, "unit": "bar", "note": "Earth: 1 bar"}},
+    {"stamp": "seconds later", "text": "That's like standing a kilometer deep in the ocean.",
+     "meter": {"label": "Same as diving", "from": 0, "to": 1000, "unit": "m", "note": "deep underwater", "step": 10}},
+    {"stamp": "minutes later", "text": "And it's about 460 °C, hot enough to melt lead.",
+     "meter": {"label": "Temperature", "from": 20, "to": 460, "unit": "°C", "note": "lead melts at this heat"}},
+    {"stamp": "2 hours", "text": "Even the toughest Soviet lander only survived 2 hours down here.",
+     "meter": {"label": "Longest lander", "from": 0, "to": 120, "unit": "min", "note": "Venera program"}},
+    {"stamp": "forever", "text": "And one day on Venus lasts 243 Earth days, longer than its entire year.",
+     "meter": {"label": "Length of 1 day", "from": 1, "to": 243, "unit": "days", "note": "1 year: 225 days"}}
+  ]
+}

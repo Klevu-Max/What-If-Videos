@@ -1,0 +1,19 @@
+{
+  "title": "What If Yellowstone Erupted Today? 🌋",
+  "beats": [
+    {"hook": true, "hookLines": ["What if", "Yellowstone", "erupted today?"], "text": "What if Yellowstone's supervolcano erupted today?",
+     "meter": {"label": "Explosivity", "from": 0, "to": 8, "unit": "VEI", "note": "the highest level", "at": -1.0, "dur": 0.6}},
+    {"stamp": "0 seconds", "text": "More than 1,000 cubic kilometers of rock and ash blast out of the ground.",
+     "meter": {"label": "Material ejected", "from": 0, "to": 1000, "unit": "km³", "note": "a supereruption", "step": 10}},
+    {"stamp": "minutes later", "text": "The ash column climbs up to 50 km, five times higher than jets fly.",
+     "meter": {"label": "Plume height", "from": 0, "to": 50, "unit": "km", "note": "jets fly at about 10 km"}},
+    {"stamp": "hours later", "text": "Cities like Billings and Casper get buried under more than a meter of ash.",
+     "meter": {"label": "Ash depth", "from": 0, "to": 100, "unit": "cm+", "note": "within 500 km"}},
+    {"stamp": "days later", "text": "The ash cloud spreads more than 1,500 km, even against the wind.",
+     "meter": {"label": "Ash cloud reach", "from": 0, "to": 1500, "unit": "km", "note": "even upwind", "step": 10}},
+    {"stamp": "weeks later", "text": "In a month-long eruption, ash dusts New York and Miami, 3,000 km away.",
+     "meter": {"label": "Ash travels", "from": 1500, "to": 3000, "unit": "km", "note": "coast to coast", "step": 10}},
+    {"stamp": "years later", "text": "Sulfur haze wraps the whole planet, changing the climate for years to decades.",
+     "meter": {"label": "Climate shift", "from": 0, "to": 10, "unit": "years+", "note": "years to decades"}}
+  ]
+}

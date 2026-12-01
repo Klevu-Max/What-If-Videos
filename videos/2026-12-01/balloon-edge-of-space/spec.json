@@ -1,0 +1,19 @@
+{
+  "title": "What If You Floated Up and Never Stopped? 🎈",
+  "beats": [
+    {"hook": true, "hookLines": ["What if you", "floated up", "forever?"], "text": "What if you floated up into the sky and never stopped rising?",
+     "meter": {"label": "Altitude", "from": 0, "to": 2400, "unit": "m", "note": "airliner cabin level", "step": 10}},
+    {"stamp": "13 minutes", "text": "At 4 km, every breath holds about a third less oxygen, and you start feeling goofy.",
+     "meter": {"label": "Oxygen per liter", "from": 0.26, "to": 0.17, "unit": "g", "note": "sea level: 0.26 g", "dec": 2}},
+    {"stamp": "18 minutes", "text": "At 5,500 meters, oxygen pressure is half of sea level, and your vision starts graying out.",
+     "meter": {"label": "Oxygen pressure", "from": 100, "to": 50, "unit": "%", "note": "of sea level"}},
+    {"stamp": "27 minutes", "text": "At 8,000 meters you enter the death zone, as high as Mount Everest.",
+     "meter": {"label": "Altitude", "from": 5500, "to": 8000, "unit": "m", "note": "the death zone", "step": 10}},
+    {"stamp": "41 minutes", "text": "At 12 km, you'd have just 15 to 20 seconds before passing out.",
+     "meter": {"label": "Time to pass out", "from": 60, "to": 15, "unit": "sec", "note": "useful consciousness"}},
+    {"stamp": "1 hour", "text": "At 19 km, the air is so thin that water boils at body temperature.",
+     "meter": {"label": "Air pressure", "from": 101, "to": 6.3, "unit": "kPa", "note": "the Armstrong limit", "dec": 1}},
+    {"stamp": "seconds later", "text": "Your saliva and tears would start to boil, without ever getting hot.",
+     "meter": {"label": "Boiling point", "from": 100, "to": 37, "unit": "°C", "note": "body temperature"}}
+  ]
+}
