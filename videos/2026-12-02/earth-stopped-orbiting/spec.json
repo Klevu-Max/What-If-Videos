@@ -1,0 +1,19 @@
+{
+  "title": "What If Earth Stopped Orbiting the Sun? ☀️",
+  "beats": [
+    {"hook": true, "hookLines": ["What if Earth", "stopped orbiting", "the Sun?"], "text": "What if Earth suddenly stopped orbiting the Sun?",
+     "meter": {"label": "Orbit speed", "from": 107000, "to": 0, "unit": "km/h", "note": "around the Sun", "at": -0.9, "dur": 0.4, "step": 100}},
+    {"stamp": "day 1", "text": "Without its sideways speed, Earth starts falling straight toward the Sun.",
+     "meter": {"label": "Time to impact", "from": 0, "to": 65, "unit": "days", "note": "straight fall"}},
+    {"stamp": "day 21", "text": "By day 21, the average temperature hits 35 °C, and crops start failing.",
+     "meter": {"label": "Avg temperature", "from": 0, "to": 35, "unit": "°C", "note": "whole planet"}},
+    {"stamp": "day 41", "text": "On day 41, Earth falls past the orbit of Venus.",
+     "meter": {"label": "Days falling", "from": 21, "to": 41, "unit": "days", "note": "crossing Venus's orbit"}},
+    {"stamp": "day 47", "text": "By day 47, the oceans are boiling, and most life is gone.",
+     "meter": {"label": "Oceans", "from": 35, "to": 100, "unit": "°C", "note": "boiling point"}},
+    {"stamp": "day 57", "text": "On day 57, Earth passes Mercury's orbit, with about a week left.",
+     "meter": {"label": "Days falling", "from": 41, "to": 57, "unit": "days", "note": "crossing Mercury's orbit"}},
+    {"stamp": "day 64", "text": "On the final day, it hits 3,000 °C, and the Sun's tides tear Earth apart.",
+     "meter": {"label": "Temperature", "from": 125, "to": 3000, "unit": "°C", "note": "the final day", "step": 10}}
+  ]
+}

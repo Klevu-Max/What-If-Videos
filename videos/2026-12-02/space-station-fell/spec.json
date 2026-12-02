@@ -1,0 +1,19 @@
+{
+  "title": "What If the Space Station Fell to Earth? 🛰️",
+  "beats": [
+    {"hook": true, "hookLines": ["What if the", "space station", "fell to Earth?"], "text": "What if the space station fell out of the sky?",
+     "meter": {"label": "Altitude", "from": 415, "to": 405, "unit": "km", "note": "and dropping", "at": 0.6, "dur": 2.4}},
+    {"stamp": "0 seconds", "text": "It weighs 420 tonnes and is almost as long as a football field.",
+     "meter": {"label": "Mass", "from": 0, "to": 420, "unit": "tonnes", "note": "109 m end to end"}},
+    {"stamp": "1 to 2 years", "text": "Without boosts, thin air drags it down in 1 to 2 years.",
+     "meter": {"label": "Altitude", "from": 415, "to": 250, "unit": "km", "note": "no reboosts"}},
+    {"stamp": "months later", "text": "Below 250 km, it plunges faster, at 28,000 km/h.",
+     "meter": {"label": "Speed", "from": 0, "to": 28000, "unit": "km/h", "note": "16 orbits a day", "step": 100}},
+    {"stamp": "minutes later", "text": "Below 100 km, the panels rip off and it breaks apart in flames.",
+     "meter": {"label": "Altitude", "from": 250, "to": 100, "unit": "km", "note": "breakup begins"}},
+    {"stamp": "minutes later", "text": "Up to 20% of it could survive, around 80 tonnes of metal.",
+     "meter": {"label": "Surviving debris", "from": 0, "to": 80, "unit": "tonnes", "note": "10 to 20% of its mass"}},
+    {"stamp": "seconds later", "text": "Uncontrolled, huge pieces could hit almost anywhere, like Skylab did in Australia.",
+     "meter": {"label": "Uncontrolled", "from": 0, "to": 420, "unit": "tonnes", "note": "a risk worldwide"}}
+  ]
+}

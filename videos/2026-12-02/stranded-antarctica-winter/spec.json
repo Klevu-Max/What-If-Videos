@@ -1,0 +1,19 @@
+{
+  "title": "What If You Were Stranded in Antarctica in Winter? 🥶",
+  "beats": [
+    {"hook": true, "hookLines": ["What if you were", "stranded in", "Antarctica?"], "text": "What if you were stranded in Antarctica in winter?",
+     "meter": {"label": "Temperature", "from": -20, "to": -49.5, "unit": "°C", "note": "South Pole yearly avg", "dec": 1, "step": 0.1}},
+    {"stamp": "day 1", "text": "At the South Pole, the Sun sets and stays down for 6 months.",
+     "meter": {"label": "Until sunrise", "from": 0, "to": 6, "unit": "months", "note": "nonstop night"}},
+    {"stamp": "day 1", "text": "And normally, no planes fly in or out from February to October.",
+     "meter": {"label": "Cut off for", "from": 0, "to": 8, "unit": "months", "note": "February to October"}},
+    {"stamp": "weeks later", "text": "Winter months at the Pole average about minus 60 °C.",
+     "meter": {"label": "Temperature", "from": -49.5, "to": -60, "unit": "°C", "note": "winter average", "dec": 0}},
+    {"stamp": "weeks later", "text": "Winds pour off the ice sheet at over 100 km/h, for days at a time.",
+     "meter": {"label": "Wind speed", "from": 0, "to": 100, "unit": "km/h", "note": "for days at a time"}},
+    {"stamp": "months later", "text": "At Vostok station, it once hit minus 89.2 °C, the coldest ever recorded.",
+     "meter": {"label": "Temperature", "from": -60, "to": -89.2, "unit": "°C", "note": "Vostok, July 1983", "dec": 1, "step": 0.1}},
+    {"stamp": "deep winter", "text": "And satellites found hollows on the ice reaching minus 98 °C.",
+     "meter": {"label": "Temperature", "from": -89, "to": -98, "unit": "°C", "note": "measured from space"}}
+  ]
+}

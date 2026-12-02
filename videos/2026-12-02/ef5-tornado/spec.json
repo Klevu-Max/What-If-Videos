@@ -1,0 +1,19 @@
+{
+  "title": "What If an EF5 Tornado Hit Your Town? 🌪️",
+  "beats": [
+    {"hook": true, "hookLines": ["What if an EF5", "tornado hit", "your town?"], "text": "What if an EF5 tornado hit your town?",
+     "meter": {"label": "Wind speed", "from": 0, "to": 200, "unit": "mph", "note": "EF5 starts here", "at": 0.3, "dur": 2.2}},
+    {"stamp": "0 seconds", "text": "Winds blast past 322 km/h, the top tornado rating.",
+     "meter": {"label": "Wind speed", "from": 0, "to": 322, "unit": "km/h", "note": "over 200 mph"}},
+    {"stamp": "seconds later", "text": "Strong houses get lifted off their foundations and carried away.",
+     "meter": {"label": "Damage rating", "from": 0, "to": 5, "unit": "EF", "note": "the top of the scale"}},
+    {"stamp": "seconds later", "text": "Car-sized debris flies through the air for hundreds of feet.",
+     "meter": {"label": "Debris flight", "from": 0, "to": 200, "unit": "ft+", "note": "several hundred feet"}},
+    {"stamp": "1999", "text": "The record: 517 km/h, clocked by radar in Oklahoma.",
+     "meter": {"label": "Record wind", "from": 322, "to": 517, "unit": "km/h", "note": "radar, May 1999"}},
+    {"stamp": "2013", "text": "The widest tornado on record, at El Reno, grew 4.2 km across.",
+     "meter": {"label": "Tornado width", "from": 0, "to": 4.2, "unit": "km", "note": "El Reno, 2013", "dec": 1}},
+    {"stamp": "3.5 hours", "text": "And the Tri-State tornado stayed down for 3.5 hours, across 352 km.",
+     "meter": {"label": "Path length", "from": 0, "to": 352, "unit": "km", "note": "3 states, 1925"}}
+  ]
+}
