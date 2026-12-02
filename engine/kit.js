@@ -1,0 +1,213 @@
+/* Shared model kit for What If videos.
+   E.person(opts) builds a stylized, smooth, fully jointed character:
+     const p = E.person({ skin, shirt, pants, shoes, hair, hairStyle: 'short'|'long'|'bald', jacket: 0xff6a00 (life jacket) | null,
+                          suit: false (astronaut suit), scale: 1 })
+     scene/group .add(p.root)   (the root sits at the feet; the character is about 1.8 units tall at scale 1)
+     p.pose(name, t, amount)    name: 'stand' | 'walk' | 'run' | 'tread' | 'panic' | 'shiver' | 'weak' | 'float' |
+                                'sit' | 'lie' | 'slump' | 'wave' | 'fall'   (t = seconds, for the cycle)
+     p.face(name, t)            name: 'calm' | 'shock' | 'scared' | 'cold' | 'tired' | 'sleepy' | 'happy' | 'pain'
+     p.tint(kind, k)            kind: 'cold' (pale blue) | 'hot' (red) | 'pale' | 'frost' (white hair/eyebrows); k 0..1
+   Everything is deterministic from t, so it renders correctly frame by frame.                                   */
+(function () {
+  const T = THREE;
+  const geoCache = {};
+  const G = (k, f) => geoCache[k] || (geoCache[k] = f());
+  const sph = (r, w, h) => G('s' + r + w + h, () => new T.SphereGeometry(r, w || 24, h || 18));
+  function capsule(r, len, mat, parent, down) { // a smooth limb from the joint downward (down=true) or upward
+    const g = new T.Group(); parent.add(g);
+    const dir = down === false ? 1 : -1;
+    const c = new T.Mesh(G('c' + r + len, () => new T.CylinderGeometry(r, r * .92, len, 20, 1, true)), mat); c.position.y = dir * len / 2; g.add(c);
+    const a = new T.Mesh(sph(r, 20, 14), mat); g.add(a);
+    const b = new T.Mesh(sph(r * .92, 20, 14), mat); b.position.y = dir * len; g.add(b);
+    [c, a, b].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
+    return g;
+  }
+  function M(color, o) { return new T.MeshStandardMaterial(Object.assign({ color, roughness: .62, metalness: .02 }, o || {})); }
+  function mesh(geo, mat, parent, x, y, z, sx, sy, sz) {
+    const m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); if (sx != null) m.scale.set(sx, sy, sz);
+    m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+  }
+  const lerp = (a, b, u) => a + (b - a) * u;
+
+  E.person = function (o) {
+    o = Object.assign({ skin: 0xe0a77d, shirt: 0x2f6fd6, pants: 0x2a3550, shoes: 0x2b2b2b, hair: 0x3b2416, hairStyle: 'short', jacket: null, suit: false, scale: 1 }, o || {});
+    const skinM = M(o.skin, { roughness: .55 }), shirtM = M(o.suit ? 0xeef0f4 : o.shirt, { roughness: o.suit ? .5 : .75 }),
+      pantsM = M(o.suit ? 0xe6e8ee : o.pants, { roughness: .8 }), shoeM = M(o.suit ? 0x8b93a3 : o.shoes, { roughness: .5 }),
+      hairM = M(o.hair, { roughness: .85 }), whiteM = M(0xfbfbfb, { roughness: .25 }), irisM = M(0x3a2a1c, { roughness: .2 }),
+      darkM = M(0x111111, { roughness: .3 }), lipM = M(0x9c4b44, { roughness: .5 }), browM = M(o.hair, { roughness: .9 });
+    const baseSkin = new T.Color(o.skin), baseHair = new T.Color(o.hair);
+    const root = new T.Group(); root.scale.setScalar(o.scale);
+    const body = new T.Group(); root.add(body);              // moves for bobbing / falling
+    const hips = new T.Group(); hips.position.y = .92; body.add(hips);
+    mesh(G('pelvis', () => new T.SphereGeometry(.17, 24, 16)), pantsM, hips, 0, .02, 0, 1.08, .8, .78);
+    const spine = new T.Group(); spine.position.y = .06; hips.add(spine);
+    // torso: smooth lathe shape (narrow waist, broad chest)
+    const torsoG = G('torso', () => { const pts = []; const prof = [[.0, .15], [.08, .17], [.2, .19], [.34, .215], [.44, .2], [.5, .14], [.53, .06], [.535, 0]];
+      prof.forEach(p => pts.push(new T.Vector2(p[1], p[0]))); const g = new T.LatheGeometry(pts, 28); g.scale(1, 1, .72); return g; });
+    mesh(torsoG, shirtM, spine, 0, 0, 0);
+    if (!o.suit) mesh(G('collar', () => new T.TorusGeometry(.085, .025, 10, 24)), shirtM, spine, 0, .5, 0).rotation.x = Math.PI / 2;
+    if (o.jacket) { // life vest: a padded shell over the chest, a front zip and two straps
+      const jm = M(o.jacket, { roughness: .45 }), sm = M(0x1d1d1d, { roughness: .6 });
+      const vestG = G('vest', () => { const pts = []; [[.1, .205], [.2, .225], [.3, .245], [.4, .235], [.47, .19], [.5, .13]].forEach(p => pts.push(new T.Vector2(p[1], p[0]))); const g = new T.LatheGeometry(pts, 28); g.scale(1, 1, .8); return g; });
+      mesh(vestG, jm, spine, 0, 0, 0);
+      mesh(G('zip', () => new T.BoxGeometry(.012, .36, .01)), sm, spine, 0, .3, .197);
+      [.17, .27].forEach(y => mesh(G('strap', () => new T.TorusGeometry(1, .06, 8, 40)), sm, spine, 0, y, 0, .205, .205, .2 * .8 / .205 * .205).rotation.x = Math.PI / 2);
+      mesh(G('vcol', () => new T.TorusGeometry(.11, .04, 10, 24)), jm, spine, 0, .5, -.01).rotation.x = Math.PI / 2;
+    }
+    if (o.suit) { // backpack + chest panel for a space suit
+      mesh(G('pack', () => new T.BoxGeometry(.34, .4, .16)), M(0xd8dbe2), spine, 0, .3, -.2).geometry;
+      mesh(G('panel', () => new T.BoxGeometry(.16, .1, .03)), M(0x8b93a3), spine, 0, .32, .15);
+      [[-.04, 0xe74c3c], [.04, 0x3fa9f5]].forEach(q => mesh(G('btn', () => new T.SphereGeometry(.015, 8, 6)), M(q[1], { emissive: q[1], emissiveIntensity: .6 }), spine, q[0], .32, .17));
+    }
+    // neck + head
+    const neck = new T.Group(); neck.position.y = .53; spine.add(neck);
+    capsule(.055, .07, skinM, neck, false);
+    const head = new T.Group(); head.position.y = .2; neck.add(head);
+    mesh(sph(.15, 32, 24), skinM, head, 0, 0, 0, .95, 1.08, 1);
+    mesh(sph(.12, 24, 16), skinM, head, 0, -.07, .025, .9, .75, .95); // jaw / cheeks
+    [-1, 1].forEach(s => mesh(sph(.035, 12, 10), skinM, head, s * .143, .0, -.005, .55, 1, .8)); // ears
+    mesh(sph(.02, 14, 10), skinM, head, 0, -.018, .147, 1, .95, 1.1); // nose
+    const eyes = [], lids = [], brows = [];
+    [-1, 1].forEach(s => {
+      const e = new T.Group(); e.position.set(s * .055, .03, .118); head.add(e);
+      mesh(sph(.032, 18, 14), whiteM, e, 0, 0, 0, 1, 1, .7);
+      const iris = mesh(sph(.017, 14, 10), irisM, e, 0, 0, .019, 1, 1, .5);
+      mesh(sph(.006, 8, 6), whiteM, iris, .005, .006, .012);
+      const lid = new T.Group(); e.add(lid);
+      mesh(G('lid', () => new T.SphereGeometry(.035, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2)), skinM, lid, 0, 0, 0, 1, 1, .75);
+      lids.push(lid); eyes.push(iris);
+      const b = mesh(G('brow', () => new T.CylinderGeometry(.009, .009, .055, 8)), browM, head, s * .057, .082, .13);
+      b.rotation.z = Math.PI / 2; brows.push(b);
+    });
+    const mouth = new T.Group(); mouth.position.set(0, -.07, .128); head.add(mouth);
+    const smile = mesh(G('smile', () => new T.TorusGeometry(.032, .009, 8, 20, Math.PI)), lipM, mouth, 0, .012, 0); smile.rotation.z = Math.PI;
+    const ohm = mesh(sph(.022, 14, 10), darkM, mouth, 0, 0, -.004, 1, 1.25, .5); ohm.visible = false;
+    // hair
+    const hairG = new T.Group(); head.add(hairG);
+    if (o.hairStyle !== 'bald' && !o.suit) {
+      mesh(G('hcap', () => new T.SphereGeometry(.16, 28, 18, 0, Math.PI * 2, 0, Math.PI * .4)), hairM, hairG, 0, .03, -.01, .98, 1.05, 1.04).rotation.x = -.38;
+      mesh(sph(.15, 24, 16), hairM, hairG, 0, .02, -.045, .98, 1.02, .82); // back of the head
+      mesh(sph(.05, 14, 10), hairM, hairG, -.05, .125, .1, 1.3, .42, .6).rotation.z = .35; // fringe
+      mesh(sph(.05, 14, 10), hairM, hairG, .045, .13, .1, 1.2, .38, .6).rotation.z = -.3;
+      if (o.hairStyle === 'long') mesh(sph(.15, 20, 14), hairM, hairG, 0, -.1, -.07, 1.02, 1.3, .7);
+    }
+    let helmet = null;
+    if (o.suit) {
+      helmet = mesh(sph(.24, 32, 24), M(0xeef0f4, { roughness: .4 }), head, 0, .02, 0);
+      mesh(G('visor', () => new T.SphereGeometry(.2, 28, 20, -Math.PI * .38, Math.PI * .76, Math.PI * .3, Math.PI * .4)), M(0xd4a640, { metalness: .9, roughness: .15, emissive: 0x2a1a00 }), head, 0, .02, .045);
+    }
+    // arms
+    function arm(s) {
+      const sh = new T.Group(); sh.position.set(s * .225, .44, 0); spine.add(sh);
+      mesh(sph(.085, 16, 12), shirtM, sh, 0, 0, 0);
+      const up = capsule(.068, .27, shirtM, sh);
+      const el = new T.Group(); el.position.y = -.27; up.add(el);
+      const fo = capsule(o.suit ? .062 : .055, .25, o.suit ? shirtM : skinM, el);
+      const wr = new T.Group(); wr.position.y = -.25; fo.add(wr);
+      const hand = mesh(sph(.055, 16, 12), o.suit ? M(0xd8dbe2) : skinM, wr, 0, -.045, 0, .8, 1.05, .55);
+      mesh(sph(.022, 10, 8), o.suit ? M(0xd8dbe2) : skinM, wr, s * -.04, -.03, .02, .8, 1.4, .8); // thumb
+      return { sh, el, wr, up, fo, hand };
+    }
+    function leg(s) {
+      const hp = new T.Group(); hp.position.set(s * .1, -.02, 0); hips.add(hp);
+      const th = capsule(.08, .42, pantsM, hp);
+      const kn = new T.Group(); kn.position.y = -.42; th.add(kn);
+      const sh = capsule(.065, .4, pantsM, kn);
+      const an = new T.Group(); an.position.y = -.4; sh.add(an);
+      mesh(G('shoe', () => new T.SphereGeometry(.075, 18, 12)), shoeM, an, 0, -.04, .05, .95, .65, 1.75);
+      return { hp, kn, an };
+    }
+    const L = { aL: arm(-1), aR: arm(1), lL: leg(-1), lR: leg(1) };
+    const P = {
+      root, body, hips, spine, neck, head, ...L, helmet,
+      pose(name, t, k) {
+        k = k == null ? 1 : k; t = t || 0;
+        const Sb = Math.sin, a = L.aL, b = L.aR, l = L.lL, r = L.lR;
+        // reset
+        [a, b].forEach(x => { x.sh.rotation.set(0, 0, 0); x.el.rotation.set(0, 0, 0); x.wr.rotation.set(0, 0, 0); });
+        [l, r].forEach(x => { x.hp.rotation.set(0, 0, 0); x.kn.rotation.set(0, 0, 0); x.an.rotation.set(0, 0, 0); });
+        spine.rotation.set(0, 0, 0); neck.rotation.set(0, 0, 0); head.rotation.set(0, 0, 0); body.position.set(0, 0, 0); body.rotation.set(0, 0, 0); hips.rotation.set(0, 0, 0);
+        const br = Sb(t * 2.2) * .02; spine.rotation.x = br; // breathing
+        a.sh.rotation.z = -.12; b.sh.rotation.z = .12; a.el.rotation.x = -.15; b.el.rotation.x = -.15;
+        if (name === 'walk' || name === 'run') {
+          const f = name === 'run' ? 9 : 5.5, A = name === 'run' ? .9 : .5, w = Sb(t * f);
+          l.hp.rotation.x = w * A; r.hp.rotation.x = -w * A; l.kn.rotation.x = Math.max(0, -w) * A * 1.4; r.kn.rotation.x = Math.max(0, w) * A * 1.4;
+          a.sh.rotation.x = -w * A * .9; b.sh.rotation.x = w * A * .9; a.el.rotation.x = b.el.rotation.x = -.4 - (name === 'run' ? .8 : 0);
+          body.position.y = Math.abs(Sb(t * f)) * (name === 'run' ? .06 : .03); spine.rotation.x = name === 'run' ? .25 : .05;
+        } else if (name === 'tread') { // treading water: legs cycle slowly, arms sweep at the surface
+          const w = Sb(t * 2.4 * k + .3);
+          a.sh.rotation.set(-.4, 0, -1.1 + w * .35 * k); b.sh.rotation.set(-.4, 0, 1.1 - w * .35 * k); a.el.rotation.x = b.el.rotation.x = -.5;
+          l.hp.rotation.x = -.3 + w * .4 * k; r.hp.rotation.x = -.3 - w * .4 * k; l.kn.rotation.x = .6 + w * .3 * k; r.kn.rotation.x = .6 - w * .3 * k;
+          body.position.y = Sb(t * 2.4) * .03 * k;
+        } else if (name === 'panic') {
+          const w = Sb(t * 11), v = Sb(t * 9 + 1);
+          a.sh.rotation.set(-2.2 + w * .5, 0, -.5 + v * .3); b.sh.rotation.set(-2.2 - w * .5, 0, .5 - v * .3); a.el.rotation.x = b.el.rotation.x = -.6 + w * .3;
+          l.hp.rotation.x = w * .6; r.hp.rotation.x = -w * .6; l.kn.rotation.x = r.kn.rotation.x = .7; head.rotation.x = -.25 + v * .05; body.position.y = Sb(t * 7) * .05;
+        } else if (name === 'shiver' || name === 'weak') {
+          const sh = name === 'shiver' ? Sb(t * 55) * .02 * k : 0;
+          a.sh.rotation.set(-.9, .4, -.25); b.sh.rotation.set(-.9, -.4, .25); a.el.rotation.set(-1.7, 0, 0); b.el.rotation.set(-1.7, 0, 0); // hugging the chest
+          spine.rotation.x = .18 + sh; spine.rotation.z = sh; head.rotation.x = .2 + sh * 2; neck.rotation.z = sh;
+          l.hp.rotation.x = r.hp.rotation.x = -.2; l.kn.rotation.x = r.kn.rotation.x = .35;
+          if (name === 'weak') { head.rotation.x = .45 + Sb(t * .8) * .05; head.rotation.z = .25 * k; a.sh.rotation.set(-.35, 0, -.5); b.sh.rotation.set(-.35, 0, .5); a.el.rotation.x = b.el.rotation.x = -.3; }
+        } else if (name === 'float') {
+          a.sh.rotation.set(0, 0, -1.2 + Sb(t) * .1); b.sh.rotation.set(0, 0, 1.2 - Sb(t) * .1); l.hp.rotation.z = -.25; r.hp.rotation.z = .25;
+          body.rotation.x = -1.3 * k; head.rotation.x = .4;
+        } else if (name === 'sit') {
+          l.hp.rotation.x = r.hp.rotation.x = -1.5; l.kn.rotation.x = r.kn.rotation.x = 1.5; body.position.y = -.45; a.sh.rotation.x = b.sh.rotation.x = -.5; a.el.rotation.x = b.el.rotation.x = -.8;
+        } else if (name === 'lie') {
+          body.rotation.x = -Math.PI / 2; body.position.set(0, .15, -.9); a.sh.rotation.z = -.3; b.sh.rotation.z = .3;
+        } else if (name === 'slump') {
+          spine.rotation.x = .5; head.rotation.x = .6; a.sh.rotation.set(.2, 0, -.15); b.sh.rotation.set(.2, 0, .15); l.kn.rotation.x = r.kn.rotation.x = .3;
+        } else if (name === 'wave') {
+          b.sh.rotation.set(0, 0, 2.6); b.el.rotation.set(0, 0, .3 + Sb(t * 8) * .4);
+        } else if (name === 'fall') {
+          const w = Sb(t * 8);
+          a.sh.rotation.set(-2.6 + w * .4, 0, -.8); b.sh.rotation.set(-2.6 - w * .4, 0, .8); l.hp.rotation.x = -.6 + w * .3; r.hp.rotation.x = .2 - w * .3; l.kn.rotation.x = .9; r.kn.rotation.x = .4; head.rotation.x = -.3;
+        } else { // stand
+          a.sh.rotation.z = -.12 - Sb(t * 1.1) * .02; b.sh.rotation.z = .12 + Sb(t * 1.1) * .02;
+        }
+        return P;
+      },
+      face(name, t) {
+        t = t || 0; const blink = (t % 3.7) < .12 ? 1 : 0;
+        let lid = .0, brow = 0, browR = 0, mouthO = 0, smileK = .6, look = 0;
+        if (name === 'shock' || name === 'scared') { lid = -.2; brow = .03; browR = name === 'scared' ? .35 : 0; mouthO = 1; }
+        else if (name === 'cold') { lid = .25; brow = -.005; browR = .3; smileK = -.5; }
+        else if (name === 'tired' || name === 'sleepy') { lid = name === 'sleepy' ? .75 : .5; brow = -.01; smileK = -.2; }
+        else if (name === 'pain') { lid = .55; brow = -.01; browR = .45; smileK = -.9; }
+        else if (name === 'happy') { lid = .1; brow = .01; smileK = 1; }
+        lid = Math.max(lid, blink * .95);
+        lids.forEach(l => { l.rotation.x = E.lp(-1.35, 1.45, E.cl(lid, 0, 1)); l.visible = true; });
+        brows.forEach((b, i) => { b.position.y = .082 + brow; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * browR; });
+        ohm.visible = mouthO > 0; smile.visible = mouthO === 0;
+        smile.rotation.z = smileK >= 0 ? Math.PI : 0; smile.scale.set(1, Math.max(.15, Math.abs(smileK)), 1); smile.position.y = smileK >= 0 ? .012 : -.012;
+        eyes.forEach(e => { e.position.x = look * .006; });
+        return P;
+      },
+      tint(kind, k) {
+        k = E.cl(k, 0, 1);
+        const c = baseSkin.clone();
+        if (kind === 'cold') c.lerp(new T.Color(0x9fb4c8), k * .75);
+        else if (kind === 'hot') c.lerp(new T.Color(0xe0604a), k * .6);
+        else if (kind === 'pale') c.lerp(new T.Color(0xe8dcd0), k * .7);
+        if (kind !== 'frost') skinM.color.copy(c);
+        if (kind === 'frost') { hairM.color.copy(baseHair).lerp(new T.Color(0xf4f8ff), k); browM.color.copy(hairM.color); }
+        return P;
+      }
+    };
+    P.pose('stand', 0); P.face('calm', 0);
+    return P;
+  };
+
+  /* Breath vapor / splash / snow helpers: simple deterministic particle systems. */
+  E.particles = function (n, opts) {
+    opts = Object.assign({ color: 0xffffff, size: .08, opacity: .8, additive: false }, opts || {});
+    const g = new T.BufferGeometry(), pos = new Float32Array(n * 3); g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    if (!E._dot) { E._dot = E.canvasTex(64, 64, (c, w, h) => { const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.5, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }); }
+    const mat = new T.PointsMaterial({ map: E._dot, color: opts.color, size: opts.size, transparent: true, opacity: opts.opacity, depthWrite: false,
+      blending: opts.additive ? T.AdditiveBlending : T.NormalBlending });
+    const pts = new T.Points(g, mat); pts.frustumCulled = false;
+    const seeds = []; for (let i = 0; i < n; i++) seeds.push([E.rnd(), E.rnd(), E.rnd(), E.rnd()]);
+    return { pts, seeds, set(f) { for (let i = 0; i < n; i++) { const p = f(seeds[i], i); pos[i * 3] = p[0]; pos[i * 3 + 1] = p[1]; pos[i * 3 + 2] = p[2]; } g.attributes.position.needsUpdate = true; } };
+  };
+})();

@@ -1,0 +1,19 @@
+{
+  "title": "What If You Fell Into Freezing Water? 🥶",
+  "clock": {"label": "Time in the water"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if you fell into", "freezing water?"], "text": "What if you fell into freezing water?", "time": 0},
+    {"stamp": "Instantly", "time": 3, "text": "The cold makes you gasp, and your breathing races out of control.",
+     "stat": {"label": "Breathing", "from": 1, "to": 10, "unit": "x normal"}},
+    {"stamp": "1 minute", "time": 60, "text": "After about a minute, the cold shock fades and you can breathe again.",
+     "stat": "Cold shock passes"},
+    {"stamp": "10 minutes", "time": 600, "text": "Within ten minutes, your hands, arms and legs stop working. You can't swim anymore.",
+     "stat": "Muscle control lost"},
+    {"stamp": "30 minutes", "time": 1800, "text": "Your core drops toward 35 °C. You're shivering hard, pale and numb. This is hypothermia.",
+     "stat": {"label": "Core temp", "from": 37, "to": 35, "unit": "°C", "dec": 1}},
+    {"stamp": "1 hour", "time": 3600, "text": "Around one hour, your core keeps falling, your shivering stops, and you slip toward unconsciousness.",
+     "stat": {"label": "Core temp", "from": 35, "to": 32, "unit": "°C", "dec": 1}},
+    {"stamp": "Without rescue", "time": 5400, "timeText": "1 HR +", "text": "Below 28 °C, your heart is at serious risk. Without rescue, it becomes life-threatening.",
+     "stat": {"label": "Core temp", "from": 32, "to": 28, "unit": "°C", "dec": 1}}
+  ]
+}

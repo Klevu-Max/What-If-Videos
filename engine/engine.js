@@ -106,9 +106,11 @@ function drawStamp(beat, t, extra) {
   if (beat.hook) { // the question, big at the top for the whole first beat
     const pop = E.easeOut(E.cl(age / .18, 0, 1));
     g2.save(); g2.translate(W / 2, H * .2); g2.scale(.9 + .1 * pop, .9 + .1 * pop); g2.globalAlpha = pop;
-    g2.font = '900 92px Mont'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.shadowColor = 'rgba(0,0,0,.6)'; g2.shadowBlur = 24;
     const lines = beat.hookLines || [beat.text];
-    lines.forEach((l, i) => outlined(l.toUpperCase(), 0, (i - (lines.length - 1) / 2) * 104, i === lines.length - 1 ? '#FFD21F' : '#fff', '#000', 18));
+    let fs = 92; g2.font = '900 ' + fs + 'px Mont'; // shrink to fit the width
+    const widest = Math.max(...lines.map(l => g2.measureText(l.toUpperCase()).width)); if (widest > W * .88) fs = Math.floor(fs * W * .88 / widest);
+    g2.font = '900 ' + fs + 'px Mont'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.shadowColor = 'rgba(0,0,0,.6)'; g2.shadowBlur = 24;
+    lines.forEach((l, i) => outlined(l.toUpperCase(), 0, (i - (lines.length - 1) / 2) * fs * 1.13, i === lines.length - 1 ? '#FFD21F' : '#fff', '#000', 18));
     g2.restore(); return;
   }
   if (!beat.stamp) return;
@@ -145,6 +147,54 @@ function drawMeter(beat, t) {
   if (m.note) { g2.fillStyle = '#aab6c8'; g2.font = '800 28px Mont'; g2.fillText(m.note.toUpperCase(), x + 34, y + 212); }
   g2.restore();
 }
+/* ---------- running clock (spec.clock): time that keeps moving, fast-forwarding to each beat's milestone ---------- */
+function fmtClock(s) {
+  s = Math.max(0, s); const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.floor(s % 60);
+  const p = v => String(v).padStart(2, '0');
+  if (d >= 365) { const y = s / 31557600; return { big: (y < 10 ? y.toFixed(1) : fmtNum(Math.floor(y))), unit: 'YEARS' }; }
+  if (d >= 2) return { big: 'DAY ' + (d + 1), unit: p(h) + ':' + p(m) };
+  return { big: (h + d * 24) + ':' + p(m) + ':' + p(x), unit: '' };
+}
+function clockAt(t) {
+  const B = TL.beats; let bi = B.length - 1;
+  for (let i = 0; i < B.length; i++) if (t < B[i].t1) { bi = i; break; }
+  const b = B[bi], tv = i => (B[i] && B[i].time != null ? B[i].time : null);
+  const cur = tv(bi) != null ? tv(bi) : 0, prev = bi > 0 && tv(bi - 1) != null ? tv(bi - 1) : 0;
+  let nxt = null; for (let j = bi + 1; j < B.length; j++) if (tv(j) != null) { nxt = tv(j); break; }
+  const age = t - b.t0, len = b.t1 - b.t0, ff = Math.min(1.1, len * .32);
+  if (bi === 0 && cur === 0) return age; // hook: real time from zero
+  let v;
+  if (age < ff) { // fast-forward from the previous milestone to this one (log scale so seconds -> days reads smoothly)
+    const u = E.easeOut(age / ff), a = Math.log(prev + 1), z = Math.log(cur + 1); v = Math.exp(a + (z - a) * u) - 1;
+  } else { // then keep creeping toward the next milestone (or forward in real time at the end)
+    const k = (age - ff) / Math.max(.1, len - ff);
+    v = nxt != null ? Math.exp(Math.log(cur + 1) + (Math.log(nxt + 1) - Math.log(cur + 1)) * .12 * k) - 1 : cur + (age - ff) * Math.max(1, cur * .002);
+  }
+  return v;
+}
+function drawClock(beat, t) {
+  const C = TL.clock; if (!C) return false;
+  const v = clockAt(t), f = beat.timeText ? { big: beat.timeText, unit: '' } : fmtClock(v);
+  const x = 56, y = H * .285, w = 500, h = 250;
+  g2.save();
+  g2.fillStyle = 'rgba(8,12,20,.66)'; rr(x, y, w, h, 22); g2.fill();
+  g2.fillStyle = '#FFD21F'; g2.fillRect(x, y + 22, 8, h - 44);
+  g2.textAlign = 'left'; g2.textBaseline = 'alphabetic';
+  g2.fillStyle = '#cfd8e6'; g2.font = '800 32px Mont'; try { g2.letterSpacing = '4px'; } catch (e) {}
+  g2.fillText((C.label || 'Time').toUpperCase(), x + 34, y + 54); try { g2.letterSpacing = '0px'; } catch (e) {}
+  g2.fillStyle = '#fff'; g2.font = '108px Anton'; g2.fillText(f.big, x + 32, y + 160);
+  if (f.unit) { const nw = g2.measureText(f.big).width; g2.fillStyle = '#FFD21F'; g2.font = '800 40px Mont'; g2.fillText(f.unit, x + 46 + nw, y + 158); }
+  const st = beat.stat;
+  if (st) {
+    let txt = typeof st === 'string' ? st : null;
+    if (!txt) { const len = beat.t1 - beat.t0, k = E.cl((t - beat.t0 - .2) / (len * .6), 0, 1), val = st.from + (st.to - st.from) * E.easeOut(k);
+      txt = st.label + '  ' + fmtNum(val, st.dec) + (st.unit ? ' ' + st.unit : ''); }
+    g2.font = '800 30px Mont'; const tw = Math.min(w - 64, g2.measureText(txt.toUpperCase()).width);
+    g2.fillStyle = 'rgba(224,36,27,.95)'; rr(x + 30, y + 186, tw + 28, 44, 10); g2.fill();
+    g2.fillStyle = '#fff'; g2.fillText(txt.toUpperCase(), x + 44, y + 219, w - 64);
+  }
+  g2.restore(); return true;
+}
 /* ---------- per-frame ---------- */
 let lastShot = -1, punch = 0;
 function shotAt(t) {
@@ -176,7 +226,7 @@ function frame(t) {
   composer.render();
   cam.fov = fov0;
   g2.globalAlpha = 1; g2.shadowBlur = 0; g2.drawImage(R.domElement, 0, 0, W, H);
-  drawStamp(sh.b, t, extra); drawMeter(sh.b, t); drawCaption(sh.b, t);
+  drawStamp(sh.b, t, extra); if (!drawClock(sh.b, t)) drawMeter(sh.b, t); drawCaption(sh.b, t);
   return oc;
 }
 function frameJPEG(t) { return frame(t).toDataURL('image/jpeg', .92).slice(23); }
