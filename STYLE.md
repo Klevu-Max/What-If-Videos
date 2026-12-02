@@ -1,37 +1,55 @@
 # What If Animated: how each video is made
 
 The nightly scheduled task follows this file. The approved reference video is
-`examples/earth-stopped-spinning` (spec.json + scene.js). Match its quality, read it before writing a new scene.
+`examples/freezing-water` (spec.json + scene.js): match its format, framing and quality. `examples/earth-stopped-spinning`
+is an older reference that is still useful for building blocks (procedural Earth, city, cars, tsunami water).
+Read both before writing a new scene.
 
-## Format (approved by the channel owner)
+## Format (approved by the channel owner, updated 2026-12-02)
 
-- **Escalation:** "What if X?" then 6 to 8 consequence beats, **each worse or bigger than the last**, ending on the worst one.
-  Ending: **no question** at the end of the video. Stop right after the final payoff.
+- **A person's timeline.** "What if you ...?" then what happens **to the person** (you) as time passes, each milestone
+  worse than the last, ending on the worst one. Narration is about the person: their body, senses, mind, survival.
+  Topics that are not about a person can still be told through one: what happens to someone standing there.
+- **Running clock.** The panel on the left is the elapsed time and it never stops moving: it runs from 0:00:00 in the
+  hook, fast-forwards to each milestone when a new beat starts, then keeps ticking toward the next one. Set
+  `"clock": {"label": "Time in the water"}` (a short label that fits the topic) at the top of the spec, and on every beat
+  `"time"` = the milestone in seconds (60 = 1 minute, 3600 = 1 hour, 86400 = 1 day...). Over 2 days it shows DAY n, over
+  a year it shows years. For an open-ended last beat use `"timeText": "1 HR +"` style text instead of an exact time.
+  Only use milestone times that are true for the science.
+- **Each milestone** = a red stamp (`stamp`: "Instantly", "1 minute", "10 minutes", "1 hour", "Day 3", "1 year"...) +
+  one or two spoken sentences about what happens to the person at that time + a small **stat** chip under the clock:
+  `"stat": "Muscle control lost"` or an animated number `"stat": {"label": "Core temp", "from": 37, "to": 35, "unit": "°C", "dec": 1}`.
+  Every number must come from a source found that night, or be marked calculated in the description.
 - Beat 0 is the hook: the question, spoken at second 0 and shown big at the top (`hook: true`, `hookLines`: two lines,
-  the second shown in yellow). No title card, the event is already happening.
-- Each later beat has a **time stamp** (`stamp`): e.g. "0 seconds", "seconds later", "1 hour", "day 3", "years later", "forever".
-  Only use time stamps that are true for the science.
-- Each beat has a **live counter** on the left (`meter`): label, number counting from `from` to `to`, `unit`, short `note`.
-  Every number must come from a source found that night, or be marked calculated in the description. The hook can have
-  a meter too (e.g. a value dropping at the moment of the event: `at` negative = seconds before the beat ends, `dur`).
-- Narration = the beat `text`, read by the narrator. One or two short spoken sentences per beat, about 8 to 18 words.
-  Numbers written with digits ("1,670 km/h"), they are expanded for speech. No hard symbols beyond km, km/h, °C, %.
-- Total length about 30 to 40 seconds.
-- Topics: ones that naturally escalate (disasters, physics gone wrong, survival scenarios, space, body, planet).
-  Avoid topics that don't build. Never repeat a topic in `topics.json`. Nothing unsafe, gory or clickbait-false.
-  For impossible premises, say "hypothetical" in the description (not in the narration).
+  the second shown in yellow), with `"time": 0`. No title card, the event is already happening.
+- 6 to 8 milestones after the hook. Narration about 10 to 18 words per beat. Numbers with digits ("35 °C").
+- **No question** at the end of the video. Total length about 35 to 45 seconds.
+- Topics: survival, the human body, disasters, space, extreme environments, things that escalate over time. Avoid
+  topics that don't build. Never repeat a topic in `topics.json`. Nothing gory or unsafe; no self-harm methods; for
+  dangerous situations a safety note in the description is good ("wear a life jacket", "don't try this").
 
-## spec.json
+## The person and models
+
+- Use the shared character from `engine/kit.js`: `const p = E.person({shirt, pants, hair, skin, hairStyle, jacket, suit})`,
+  add `p.root` to a group, then every frame `p.pose(name, E.t, k)`, `p.face(name, E.t)`, and `p.tint('cold'|'hot'|'pale'|'frost', k)`.
+  Poses: stand, walk, run, tread, panic, shiver, weak, float, sit, lie, slump, wave, fall. Faces: calm, shock, scared,
+  cold, tired, sleepy, happy, pain. Show the person's state changing with the clock (pose, face, tint, breath, sweat...).
+- `E.particles(n, {color, size, opacity})` makes soft round particles (breath, snow, splash, dust, embers): call `.set(fn)` each frame.
+- Build polished environments: smooth rounded shapes (RoundedBoxGeometry, lathe, subdivided spheres), noise-displaced
+  terrain/ice/rock, animated water, sky gradient shaders, fog, weather particles. Things change as time passes
+  (light, weather, colour). Reuse the reference scenes' building blocks.
+
+## spec.json (example)
 
 ```json
-{"title": "What If ...? 🌍",
+{"title": "What If You Fell Into Freezing Water? 🥶",
+ "clock": {"label": "Time in the water"},
  "beats": [
-  {"hook": true, "hookLines": ["What if Earth", "stopped spinning?"], "text": "What if Earth suddenly stopped spinning?",
-   "meter": {"label": "Spin speed", "from": 1670, "to": 0, "unit": "km/h", "note": "at the equator", "at": -0.85, "dur": 0.35}},
-  {"stamp": "0 seconds", "text": "...", "meter": {"label": "...", "from": 0, "to": 1670, "unit": "km/h", "note": "..."}}
+  {"hook": true, "hookLines": ["What if you fell into", "freezing water?"], "text": "What if you fell into freezing water?", "time": 0},
+  {"stamp": "1 minute", "time": 60, "text": "After about a minute, the cold shock fades and you can breathe again.", "stat": "Cold shock passes"},
+  {"stamp": "30 minutes", "time": 1800, "text": "...", "stat": {"label": "Core temp", "from": 37, "to": 35, "unit": "°C", "dec": 1}}
  ]}
 ```
-Optional meter keys: `at` (seconds after beat start, or negative = before beat end), `dur`, `step`, `dec` (decimals).
 
 ## scene.js
 
@@ -40,41 +58,38 @@ Each beat's time is split evenly between its shots, so 2 to 3 shots per beat giv
 A shot is `(E, u, s, dur) => {...}`: u = 0..1 through the shot, s = seconds into it. It must set the camera every frame
 (`E.look`, `E.move`) and animate everything from time alone (deterministic: frames are rendered out of real time).
 Use `E.only('group', ...)` to choose which groups are visible. `E.shake`, `E.tint=[r,g,b]`, `E.flash` for escalation.
-Helpers on E: rnd/R2/pick (seeded), ss/ease/easeOut, fbm3 noise, canvasTex, std material, mesh, group, TL (timeline).
+Helpers on E: rnd/R2/pick (seeded), ss/ease/easeOut, fbm3 noise, canvasTex, std material, mesh, group, person, particles, TL.
 
 Look and quality rules:
-- Smooth, polished 3D (RoundedBoxGeometry, subdivided spheres/icospheres, procedural textures), not blocky.
-- Lighting: hemisphere + one shadow-casting sun, intensities about 0.5 and 0.95. Avoid huge bright/white areas:
-  the bloom pass makes them glow. Keep the subject in the upper-middle; captions sit at 66% height, the counter on the left.
-- Globes must fit the 9:16 width: camera distance about 6x the radius at fov 40. Make sure the lit side faces the camera.
-- Things get visibly worse beat by beat: more shake, darker/redder tint, more debris and particles.
-- Reuse building blocks from the example (procedural Earth shader, city, people, cars, water, particles).
+- Lighting: hemisphere + one shadow-casting sun, intensities about 0.5 and 0.9. Avoid huge bright/white areas:
+  the bloom pass makes them glow.
+- Globes must fit the 9:16 width: camera distance about 6x the radius. Make sure the lit side faces the camera.
+- Things get visibly worse beat by beat: darker/colder/redder light, more shake, worse weather, the person's state.
 
 ## Framing (owner feedback 2026-12-01: videos looked too zoomed in)
 
-- The engine now widens every shot (field of view at least 50, then x1.18). Do not fight it by moving the camera closer.
-- Show the whole subject with room around it: a character or object should fill about a third to half of the frame
-  height, never more. For a person 2 units tall, keep the camera at least 6-8 units away. Show the setting around it.
-- Wide and medium shots are the default. At most ONE close-up per video, under 1.5 s, and never on a face.
-- Keep the subject between 22% and 62% of the frame height and away from the left counter panel (left side,
-  28-41% height) and the red stamp (top center, 13-22%). Captions sit at 66%.
-- In the stills check, reject any frame where the subject is cropped by the frame edges, fills most of the frame,
-  or is hidden behind the counter, stamp or captions.
+- The engine widens every shot (field of view at least 50, then x1.18). Do not fight it by moving the camera closer.
+- The person should fill about a third to half of the frame height: for a standing person keep the camera 4-7 units
+  away; for someone in water up to the chest, 2.5-4 units. Show the setting around them. Mix medium and wide shots;
+  at most one wide "tiny figure" shot per video, and no face-filling close-ups.
+- Keep the subject between 22% and 62% of the frame height and away from the clock panel (left side, 28-42% height)
+  and the red stamp (top center, 13-22%). Captions sit at 66%.
 
 ## Checking a video before it is used (required)
 
-1. `WHATIF_FRAMES=<10-16 frame numbers across all shots> python3 engine/render2.py spec.json scene.js out.mp4`
+1. `WHATIF_FRAMES=<14-16 frame numbers across all shots> python3 engine/render2.py spec.json scene.js out.mp4`
    writes `out_<frame>.jpg` stills fast and prints the beat times. Paste them into one contact sheet and **look at it**
-   (Read the image). Fix black/empty frames, washed-out frames, subjects off-screen or hidden, objects blocking the
-   camera, text overlapping the subject, and shots that are too close (see Framing). Repeat until every shot reads clearly.
-2. Full render: same command without WHATIF_FRAMES (about 6 to 8 minutes for 35 s). Check the file is 1080x1920,
+   (Read the image). Fix black/empty frames, washed-out frames, the person off-screen, hidden, too small or too close,
+   objects blocking the camera, particles covering the face, text overlapping the subject or cut off.
+   Repeat until every shot reads clearly.
+2. Full render: same command without WHATIF_FRAMES (about 8 minutes for 40 s). Check the file is 1080x1920,
    has audio, and is under 95 MB.
 3. If a video still looks broken after 3 rounds of fixes, drop it. Better 3 good videos than 4 with a bad one.
 
 ## Captions for posting
 
 - YouTube title: hook-style, a handful of words + one emoji + " #Shorts" (max 100 chars). Description: one-line summary,
-  "Facts in this video:" bullet list with sources, a "Hypothetical"/stylized note, 3-4 hashtags. Tags list.
-  Category 28 (Science & Technology), not made for kids, public.
-- TikTok: the channel's voice: hook sentence with one emoji, 2-3 real facts, one short question to drive comments,
-  then 5-6 hashtags including #whatif and #fyp.
+  "Facts in this video:" bullet list with sources and the milestone times, a hypothetical/stylized note and any
+  safety note, 3-4 hashtags. Tags list. Category 28 (Science & Technology), not made for kids, public.
+- TikTok: the channel's voice: hook sentence with one emoji, 2-3 real facts with their times, one short question to
+  drive comments, then 5-6 hashtags including #whatif and #fyp.
