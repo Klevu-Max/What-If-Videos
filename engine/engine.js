@@ -84,7 +84,7 @@ function drawCaption(beat, t) {
   const y = H * 0.665, size = 84;
   g2.save(); g2.translate(W / 2, y); g2.scale(0.86 + 0.14 * pop, 0.86 + 0.14 * pop);
   g2.font = `900 ${size}px Mont`; g2.textBaseline = 'middle'; g2.textAlign = 'left';
-  const words = grp.map(w => w[0].toUpperCase()), widths = words.map(w => g2.measureText(w).width), sp = size * .42;
+  const words = grp.map(w => w[0].toUpperCase()), widths = words.map(w => g2.measureText(w).width), sp = size * .5;
   const total = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
   let lines = [[0, words.length]]; // wrap to two lines if too wide
   if (total > W * .86 && words.length > 1) { const half = Math.ceil(words.length / 2); lines = [[0, half], [half, words.length]]; }
@@ -94,7 +94,7 @@ function drawCaption(beat, t) {
     const ly = (li - (lines.length - 1) / 2) * size * 1.12;
     ws.forEach((w, k) => {
       const idx = ln[0] + k, wt = grp[idx], active = t >= wt[1] && t < wt[2] + .06;
-      g2.save(); g2.translate(x + wd[k] / 2, ly); if (active) g2.scale(1.08, 1.08);
+      g2.save(); g2.translate(x + wd[k] / 2, ly); if (active) g2.scale(1.05, 1.05);
       g2.textAlign = 'center'; g2.shadowColor = 'rgba(0,0,0,.55)'; g2.shadowBlur = 18;
       outlined(w, 0, 0, active ? '#FFD21F' : '#FFFFFF', '#000', 16); g2.restore(); x += wd[k] + sp;
     });
@@ -113,7 +113,7 @@ function drawStamp(beat, t, extra) {
     lines.forEach((l, i) => outlined(l.toUpperCase(), 0, (i - (lines.length - 1) / 2) * fs * 1.13, i === lines.length - 1 ? '#FFD21F' : '#fff', '#000', 18));
     g2.restore(); return;
   }
-  if (!beat.stamp) return;
+  if (!beat.stamp || TL.clock) return;
   const pop = E.easeOut(E.cl(age / .16, 0, 1)), sc = 1.35 - .35 * pop;
   g2.save(); g2.translate(W / 2, H * .17); g2.scale(sc, sc); g2.globalAlpha = E.cl(age / .08, 0, 1);
   g2.font = '128px Anton'; g2.textAlign = 'center'; g2.textBaseline = 'middle';
@@ -206,7 +206,7 @@ function shotAt(t) {
 }
 function frame(t) {
   const sh = shotAt(t);
-  E.shake = 0; E.tint = [1, 1, 1]; E.fade = 0; E.flash = 0; E.beat = sh.bi; E.t = t; E.intensity = sh.bi / Math.max(1, TL.beats.length - 1);
+  E.shake = 0; E.drift = 1; E.tint = [1, 1, 1]; E.fade = 0; E.flash = 0; E.beat = sh.bi; E.t = t; E.intensity = sh.bi / Math.max(1, TL.beats.length - 1);
   const extra = sh.fn(E, sh.u, sh.s, sh.dur) || {};
   // framing guard: never tighter than minFov (videos were coming out too zoomed in), plus a gentle widen
   const fov0 = cam.fov;
@@ -214,15 +214,17 @@ function frame(t) {
   // cut punch-in: a small zoom settle at every new shot
   const pz = 1 - 0.035 * Math.exp(-sh.s * 9);
   cam.fov *= pz; cam.updateProjectionMatrix();
-  // camera shake, stronger as things escalate
-  const amp = E.shake;
+  // gentle handheld drift: slow and small, makes every shot feel alive
+  { const n = E.noise, d = E.drift == null ? 1 : E.drift; cam.position.x += n.noise(t * .35, 3) * .05 * d; cam.position.y += n.noise(t * .3, 9) * .035 * d; cam.rotation.z += n.noise(t * .25, 21) * .006 * d; }
+  // camera shake, stronger as things escalate (kept subtle)
+  const amp = Math.min(.18, E.shake * .3);
   if (amp > 0) {
     const n = E.noise; cam.position.x += n.noise(t * 9, 1) * amp; cam.position.y += n.noise(t * 9, 7) * amp; cam.rotation.z += n.noise(t * 7, 13) * amp * .02;
   }
   grade.uniforms.uTime.value = t; grade.uniforms.uTint.value.set(...E.tint);
   const end = E.cl((t - (TL.T - .35)) / .35, 0, 1);
   grade.uniforms.uFade.value = Math.max(E.fade, end, E.cl(1 - t / .12, 0, 1) * 0);
-  grade.uniforms.uFlash.value = E.flash + (sh.bi > 0 && sh.k === 0 ? .55 * Math.exp(-sh.s * 22) : 0);
+  grade.uniforms.uFlash.value = E.flash * .4 + (sh.bi > 0 && sh.k === 0 ? .18 * Math.exp(-sh.s * 22) : 0);
   composer.render();
   cam.fov = fov0;
   g2.globalAlpha = 1; g2.shadowBlur = 0; g2.drawImage(R.domElement, 0, 0, W, H);

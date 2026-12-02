@@ -118,6 +118,7 @@
       return { hp, kn, an };
     }
     const L = { aL: arm(-1), aR: arm(1), lL: leg(-1), lR: leg(1) };
+    const joints = () => [L.aL.sh, L.aL.el, L.aL.wr, L.aR.sh, L.aR.el, L.aR.wr, L.lL.hp, L.lL.kn, L.lL.an, L.lR.hp, L.lR.kn, L.lR.an, spine, neck, head, body, hips];
     const P = {
       root, body, hips, spine, neck, head, ...L, helmet,
       pose(name, t, k) {
@@ -134,17 +135,18 @@
           l.hp.rotation.x = w * A; r.hp.rotation.x = -w * A; l.kn.rotation.x = Math.max(0, -w) * A * 1.4; r.kn.rotation.x = Math.max(0, w) * A * 1.4;
           a.sh.rotation.x = -w * A * .9; b.sh.rotation.x = w * A * .9; a.el.rotation.x = b.el.rotation.x = -.4 - (name === 'run' ? .8 : 0);
           body.position.y = Math.abs(Sb(t * f)) * (name === 'run' ? .06 : .03); spine.rotation.x = name === 'run' ? .25 : .05;
-        } else if (name === 'tread') { // treading water: legs cycle slowly, arms sweep at the surface
-          const w = Sb(t * 2.4 * k + .3);
-          a.sh.rotation.set(-.4, 0, -1.1 + w * .35 * k); b.sh.rotation.set(-.4, 0, 1.1 - w * .35 * k); a.el.rotation.x = b.el.rotation.x = -.5;
-          l.hp.rotation.x = -.3 + w * .4 * k; r.hp.rotation.x = -.3 - w * .4 * k; l.kn.rotation.x = .6 + w * .3 * k; r.kn.rotation.x = .6 - w * .3 * k;
-          body.position.y = Sb(t * 2.4) * .03 * k;
+        } else if (name === 'tread') { // treading water: sculling arms (figure-eight) and alternating leg kicks, synced bob
+          const f = 2.1, w = Sb(t * f), w2 = Sb(t * f * 2 + .6), q = k;
+          a.sh.rotation.set(-.45 + w2 * .12 * q, w * .45 * q, -1.05 + w * .22 * q); b.sh.rotation.set(-.45 - w2 * .12 * q, -w * .45 * q, 1.05 - w * .22 * q);
+          a.el.rotation.set(-.55 - w * .2 * q, 0, 0); b.el.rotation.set(-.55 + w * .2 * q, 0, 0); a.wr.rotation.z = w * .3 * q; b.wr.rotation.z = -w * .3 * q;
+          l.hp.rotation.set(-.35 + w * .35 * q, 0, -.12); r.hp.rotation.set(-.35 - w * .35 * q, 0, .12); l.kn.rotation.x = .75 + Sb(t * f + 1.2) * .35 * q; r.kn.rotation.x = .75 - Sb(t * f + 1.2) * .35 * q;
+          body.position.y = Sb(t * f * 2) * .025 * q; spine.rotation.x = .08 + Sb(t * f * 2 + 1) * .03 * q; head.rotation.x = -.12; head.rotation.y = Sb(t * .4) * .25;
         } else if (name === 'panic') {
           const w = Sb(t * 11), v = Sb(t * 9 + 1);
           a.sh.rotation.set(-2.2 + w * .5, 0, -.5 + v * .3); b.sh.rotation.set(-2.2 - w * .5, 0, .5 - v * .3); a.el.rotation.x = b.el.rotation.x = -.6 + w * .3;
           l.hp.rotation.x = w * .6; r.hp.rotation.x = -w * .6; l.kn.rotation.x = r.kn.rotation.x = .7; head.rotation.x = -.25 + v * .05; body.position.y = Sb(t * 7) * .05;
         } else if (name === 'shiver' || name === 'weak') {
-          const sh = name === 'shiver' ? Sb(t * 55) * .02 * k : 0;
+          const sh = name === 'shiver' ? (Sb(t * 61) * .012 + Sb(t * 43 + 1) * .008) * k : 0;
           a.sh.rotation.set(-.9, .4, -.25); b.sh.rotation.set(-.9, -.4, .25); a.el.rotation.set(-1.7, 0, 0); b.el.rotation.set(-1.7, 0, 0); // hugging the chest
           spine.rotation.x = .18 + sh; spine.rotation.z = sh; head.rotation.x = .2 + sh * 2; neck.rotation.z = sh;
           l.hp.rotation.x = r.hp.rotation.x = -.2; l.kn.rotation.x = r.kn.rotation.x = .35;
@@ -166,6 +168,17 @@
         } else { // stand
           a.sh.rotation.z = -.12 - Sb(t * 1.1) * .02; b.sh.rotation.z = .12 + Sb(t * 1.1) * .02;
         }
+        // secondary motion: slow look-around and sway (smaller when weak)
+        const life = (name === 'weak' || name === 'lie' || name === 'slump') ? .3 : 1;
+        head.rotation.y += Sb(t * .37) * .12 * life; head.rotation.z += Sb(t * .29 + 1) * .04 * life; spine.rotation.z += Sb(t * .5) * .015 * life;
+        return P;
+      },
+      // Blend between poses: p.mix([['panic', 1 - w], ['tread', w]], t, k). Rotations are interpolated per joint.
+      mix(list, t, k) {
+        const J = joints(), acc = J.map(() => [0, 0, 0, 0, 0, 0]); let tw = 0;
+        list.forEach(([name, w]) => { if (w <= 0) return; P.pose(name, t, k); tw += w;
+          J.forEach((j, i) => { acc[i][0] += j.rotation.x * w; acc[i][1] += j.rotation.y * w; acc[i][2] += j.rotation.z * w; acc[i][3] += j.position.x * w; acc[i][4] += j.position.y * w; acc[i][5] += j.position.z * w; }); });
+        if (tw > 0) J.forEach((j, i) => { const a = acc[i]; j.rotation.set(a[0] / tw, a[1] / tw, a[2] / tw); if (j === body) j.position.set(a[3] / tw, a[4] / tw, a[5] / tw); });
         return P;
       },
       face(name, t) {

@@ -16,8 +16,8 @@ Read both before writing a new scene.
   `"time"` = the milestone in seconds (60 = 1 minute, 3600 = 1 hour, 86400 = 1 day...). Over 2 days it shows DAY n, over
   a year it shows years. For an open-ended last beat use `"timeText": "1 HR +"` style text instead of an exact time.
   Only use milestone times that are true for the science.
-- **Each milestone** = a red stamp (`stamp`: "Instantly", "1 minute", "10 minutes", "1 hour", "Day 3", "1 year"...) +
-  one or two spoken sentences about what happens to the person at that time + a small **stat** chip under the clock:
+- **Each milestone** = a `stamp` label for your own reference ("1 minute", "Day 3"...; NOT shown on screen in clock
+  videos, the clock shows the time) + one or two spoken sentences about what happens to the person at that time + a small **stat** chip under the clock:
   `"stat": "Muscle control lost"` or an animated number `"stat": {"label": "Core temp", "from": 37, "to": 35, "unit": "°C", "dec": 1}`.
   Every number must come from a source found that night, or be marked calculated in the description.
 - Beat 0 is the hook: the question, spoken at second 0 and shown big at the top (`hook: true`, `hookLines`: two lines,
@@ -64,7 +64,12 @@ Look and quality rules:
 - Lighting: hemisphere + one shadow-casting sun, intensities about 0.5 and 0.9. Avoid huge bright/white areas:
   the bloom pass makes them glow.
 - Globes must fit the 9:16 width: camera distance about 6x the radius. Make sure the lit side faces the camera.
-- Things get visibly worse beat by beat: darker/colder/redder light, more shake, worse weather, the person's state.
+- Things get visibly worse beat by beat: darker/colder/redder light, worse weather, the person's state.
+- Shake: the owner wants very little. The engine scales E.shake down and caps it; use E.shake only for one impact moment
+  (0.3-0.5, decaying fast), never as a constant. No flashes at the start.
+- Smooth animation: when the person's state changes between milestones, ease between poses with
+  `p.mix([[from, 1 - w], [to, w]], E.t, k)` where w = E.ss(0, 1.5, seconds into the beat), instead of snapping.
+  The engine adds a slow handheld drift to every shot automatically.
 
 ## Framing (owner feedback 2026-12-01: videos looked too zoomed in)
 

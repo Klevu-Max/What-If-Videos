@@ -77,6 +77,8 @@ const SCENE = (() => {
     S.p.pose(pose, t, k); S.p.face(face, t);
     S.ripples.forEach((r, i) => { const ph = ((t * .45 + i / 3) % 1); r.position.set(PX, y + .03, PZ); r.scale.setScalar(.45 + ph * 2.2); r.material.opacity = .22 * (1 - ph); r.visible = true; });
   }
+  function blend(E, from, to, bi, dur, faceName, k) { // eases from one pose into the next at the start of beat bi
+    const w = E.ss(0, dur || 1.4, E.t - TL.beats[bi].t0); S.p.mix([[from, 1 - w], [to, w]], E.t, k == null ? 1 : k); if (faceName) S.p.face(faceName, E.t); }
   function noRipples() { S.ripples.forEach(r => r.visible = false); }
   function breath(E, t, rate, show) { // puffs from the mouth
     const head = new T.Vector3(); S.p.head.getWorldPosition(head);
@@ -110,23 +112,23 @@ const SCENE = (() => {
         S.p.pose('stand', E.t); S.p.face('calm', E.t);
         E.move([11, 3.6, 9.5], [9.5, 3.2, 8], [4, 1.6, 0], [4.2, 1.8, 0], E.ease(u), 50); },
       (E, u, s, d) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, 0); mood(E, 0); snow(E, E.t, .4); breath(E, E.t, .9, false);
-        const fallT = .55, k = E.cl(s / fallT, 0, 1), deck = S.boat.position;
+        const fallT = .7, k = E.easeOut(E.cl(s / fallT, 0, 1)) * .0 + E.cl(s / fallT, 0, 1), deck = S.boat.position;
         if (k < 1) { noRipples(); S.p.root.position.set(E.lp(deck.x + .6, PX, k), E.lp(deck.y + .68, -1.3, k * k), E.lp(deck.z + 2.6, PZ, k)); S.p.root.rotation.set(-k * 1.2, -1.9 + k * 2.2, k * .6); S.p.pose('fall', E.t); S.p.face('shock', E.t); }
         else inWater(E, E.t, 'panic', 'shock', 1);
-        splash(E, 0, s - fallT); if (s > fallT) { E.shake = 1.1 * Math.exp(-(s - fallT) * 3); E.flash = .35 * Math.exp(-(s - fallT) * 12); }
+        splash(E, 0, s - fallT); if (s > fallT) { E.shake = .4 * Math.exp(-(s - fallT) * 4); }
         E.look(5, 2, 5.6, 1.4, .5, 0, 50); }
     ],
     [ // instantly: the gasp
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .02); mood(E, .05); snow(E, E.t, .45); splash(E, 0, s + 1.2);
-        inWater(E, E.t, 'panic', 'shock', 1); breath(E, E.t, 3.2, true); E.shake = .35;
+        inWater(E, E.t, 'panic', 'shock', 1); breath(E, E.t, 3.2, true);
         E.move([2.2, 1.2, 3.2], [1.8, 1.1, 2.8], [0, .55, 0], [0, .6, 0], E.ease(u), 50); },
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .03); mood(E, .05); snow(E, E.t, .45); splash(E, 0, -1);
-        inWater(E, E.t, 'panic', 'scared', 1); breath(E, E.t, 3.4, true); E.shake = .3;
+        inWater(E, E.t, 'panic', 'scared', 1); breath(E, E.t, 3.4, true);
         E.move([-3.4, 1.4, 2.6], [-2.9, 1.3, 3.1], [0, .5, 0], [0, .5, 0], E.ease(u), 50); }
     ],
     [ // 1 minute: breathing back under control, the boat drifting away
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .08 + u * .04); mood(E, .12); snow(E, E.t, .5); splash(E, 0, -1);
-        inWater(E, E.t, 'tread', 'cold', 1); breath(E, E.t, 1.1, true);
+        inWater(E, E.t, 'tread', 'cold', 1); blend(E, 'panic', 'tread', 2, 1.6, 'cold'); breath(E, E.t, 1.1, true);
         E.move([-2.4, 1.8, 5], [-2, 1.6, 4.4], [1.5, .9, -6], [1.8, .9, -6], E.ease(u), 52); },
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .12 + u * .04); mood(E, .14); snow(E, E.t, .5); splash(E, 0, -1);
         inWater(E, E.t, 'tread', 'cold', 1); breath(E, E.t, 1, true);
@@ -137,20 +139,20 @@ const SCENE = (() => {
         inWater(E, E.t, 'tread', 'cold', E.lp(.6, .12, u)); S.p.tint('cold', .35 + u * .15); breath(E, E.t, .8, true);
         E.move([2.8, 1.2, 2.6], [2.4, 1.1, 2.2], [0, .55, 0], [0, .55, 0], E.ease(u), 50); },
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .26 + u * .05); mood(E, .28); snow(E, E.t, .7); splash(E, 0, -1);
-        inWater(E, E.t, 'weak', 'tired', .4); S.p.tint('cold', .5); breath(E, E.t, .7, true);
+        inWater(E, E.t, 'weak', 'tired', .4); S.p.mix([['tread', 1 - E.ss(0, 1.5, s)], ['weak', E.ss(0, 1.5, s)]], E.t, .3); S.p.tint('cold', .5); breath(E, E.t, .7, true);
         E.move([0, 6, 7], [0, 8, 9], [0, 0, 0], [0, 0, -1], E.ease(u), 50); }
     ],
     [ // 30 minutes: hypothermia, hard shivering
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .38); mood(E, .4); snow(E, E.t, .9); splash(E, 0, -1);
-        inWater(E, E.t, 'shiver', 'cold', 1); S.p.tint('cold', .6 + u * .1); S.p.tint('frost', .4 + u * .2); breath(E, E.t, .9, true);
-        E.move([-2.3, 1.15, 2.9], [-2, 1.1, 2.5], [0, .6, 0], [0, .6, 0], E.ease(u), 50); E.shake = .12; },
+        inWater(E, E.t, 'shiver', 'cold', 1); blend(E, 'weak', 'shiver', 4, 1.3, 'cold'); S.p.tint('cold', .6 + u * .1); S.p.tint('frost', .4 + u * .2); breath(E, E.t, .9, true);
+        E.move([-2.3, 1.15, 2.9], [-2, 1.1, 2.5], [0, .6, 0], [0, .6, 0], E.ease(u), 50); },
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .45); mood(E, .45); snow(E, E.t, 1); splash(E, 0, -1);
         inWater(E, E.t, 'shiver', 'cold', 1); S.p.tint('cold', .72); S.p.tint('frost', .65); breath(E, E.t, .9, true);
         E.move([5.5, .7, 6], [4.8, .7, 5.2], [0, .4, 0], [0, .5, 0], E.ease(u), 50); }
     ],
     [ // 1 hour: shivering stops, slipping toward unconsciousness
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .7); mood(E, .62 + u * .05); snow(E, E.t, 1); splash(E, 0, -1);
-        inWater(E, E.t, 'weak', 'sleepy', 1); S.p.tint('cold', .85); S.p.tint('frost', .85); breath(E, E.t, .45, true);
+        inWater(E, E.t, 'weak', 'sleepy', 1); blend(E, 'shiver', 'weak', 5, 1.8, 'sleepy'); S.p.tint('cold', .85); S.p.tint('frost', .85); breath(E, E.t, .45, true);
         E.move([2.4, 1.15, 2.8], [2.1, 1.05, 2.4], [0, .55, 0], [0, .5, 0], E.ease(u), 50); },
       (E, u, s) => { E.only('sea'); ocean(E, E.t); boat(E, E.t, .78); mood(E, .7); snow(E, E.t, 1); splash(E, 0, -1);
         inWater(E, E.t, 'weak', 'sleepy', 1); S.p.tint('cold', .9); S.p.tint('frost', .9); breath(E, E.t, .4, true);
