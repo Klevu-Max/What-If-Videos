@@ -1,0 +1,78 @@
+{
+ "title": "What If It Got Too Humid to Sweat? 🥵",
+ "clock": {
+  "label": "Time in the heat"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if it got",
+    "too humid to sweat?"
+   ],
+   "text": "What if it got too humid to sweat?",
+   "time": 0
+  },
+  {
+   "stamp": "Instantly",
+   "time": 10,
+   "text": "At a 35°C wet-bulb temperature, the air is so humid your sweat can't evaporate.",
+   "stat": "Wet-bulb: 35 °C"
+  },
+  {
+   "stamp": "40 minutes",
+   "time": 2400,
+   "text": "Your body can't shed heat. By about 40 minutes, your core hits 38°C. Headache, dizziness.",
+   "stat": {
+    "label": "Core temp",
+    "from": 37,
+    "to": 38,
+    "unit": "°C",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "80 minutes",
+   "time": 4800,
+   "text": "Around 80 minutes, you reach 39°C. You feel weak, clumsy and sick.",
+   "stat": {
+    "label": "Core temp",
+    "from": 38,
+    "to": 39,
+    "unit": "°C",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "2 hours",
+   "time": 7200,
+   "text": "By 2 hours, you pass 40°C. This is heat stroke. You're confused and disoriented.",
+   "stat": {
+    "label": "Core temp",
+    "from": 39,
+    "to": 40,
+    "unit": "°C",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "2 hours 40",
+   "time": 9600,
+   "text": "Above 41°C, your heart, kidneys, liver and brain can be damaged.",
+   "stat": {
+    "label": "Core temp",
+    "from": 40,
+    "to": 41,
+    "unit": "°C",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "Without cooling",
+   "time": 10800,
+   "timeText": "3 HR +",
+   "text": "Seizures or a coma can follow. Without cooling, heat stroke can kill.",
+   "stat": "Heat stroke: emergency"
+  }
+ ]
+}

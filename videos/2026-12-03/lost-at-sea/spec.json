@@ -1,0 +1,70 @@
+{
+ "title": "What If You Were Stranded at Sea With No Water? 🌊",
+ "clock": {
+  "label": "Time adrift"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you were stranded",
+    "at sea with no water?"
+   ],
+   "text": "What if you were stranded at sea with no water?",
+   "time": 0
+  },
+  {
+   "stamp": "14 hours",
+   "time": 50400,
+   "text": "By 14 hours, you've lost 1% of your body weight in water. Your kidneys hold on to every drop.",
+   "stat": {
+    "label": "Water lost",
+    "from": 0,
+    "to": 1,
+    "unit": "%",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "Day 1",
+   "time": 86400,
+   "text": "Don't drink the sea. It's 3.5% salt and only adds to your salt load.",
+   "stat": "Seawater: 3.5% salt"
+  },
+  {
+   "stamp": "Day 3",
+   "time": 259200,
+   "text": "After 3 days, you're down 5%. Headaches, irritability and light-headedness set in.",
+   "stat": {
+    "label": "Water lost",
+    "from": 1,
+    "to": 5,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "Day 5",
+   "time": 432000,
+   "text": "Your blood thickens and your heart works harder. You barely sweat, so you overheat.",
+   "stat": "Blood thickens"
+  },
+  {
+   "stamp": "Day 6",
+   "time": 518400,
+   "text": "Near 10%, you're dizzy and faint, with a racing pulse and shallow breathing.",
+   "stat": {
+    "label": "Water lost",
+    "from": 5,
+    "to": 10,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "Without rescue",
+   "time": 604800,
+   "timeText": "DAY 7 +",
+   "text": "Then come hallucinations and delirium. Losing 15 to 20% of your body weight in water is fatal.",
+   "stat": "15-20% loss is fatal"
+  }
+ ]
+}

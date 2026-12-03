@@ -1,0 +1,54 @@
+{
+ "title": "What If You Drifted Away on a Spacewalk? 🧑‍🚀",
+ "clock": {
+  "label": "Time adrift"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you drifted",
+    "away on a spacewalk?"
+   ],
+   "text": "What if you drifted away on a spacewalk?",
+   "time": 0
+  },
+  {
+   "stamp": "Instantly",
+   "time": 4,
+   "text": "Your tether slips free. You're still racing around Earth at 5 miles per second, like the station.",
+   "stat": "Speed: 5 miles per second"
+  },
+  {
+   "stamp": "1 minute",
+   "time": 60,
+   "text": "You fire your rescue jetpack, but its 1.4 kilograms of gas can't bring you back.",
+   "stat": "SAFER: 1.4 kg of nitrogen"
+  },
+  {
+   "stamp": "45 minutes",
+   "time": 2700,
+   "text": "Night falls fast. The station circles Earth every 90 minutes, so you see 16 sunrises a day.",
+   "stat": "16 sunrises a day"
+  },
+  {
+   "stamp": "6 hours",
+   "time": 21600,
+   "text": "Your suit's main life support lasts about 6 to 8 hours. You're drifting far from help.",
+   "stat": "Life support: 6 to 8 hours"
+  },
+  {
+   "stamp": "8 hours",
+   "time": 28800,
+   "text": "Then it runs out. Your backup oxygen gives you about 30 more minutes.",
+   "stat": "Backup oxygen: ~30 min"
+  },
+  {
+   "stamp": "Without rescue",
+   "time": 30600,
+   "timeText": "8.5 HR +",
+   "text": "Carbon dioxide builds up. Headache, dizziness and poor judgment, then you slip into unconsciousness.",
+   "stat": "Carbon dioxide rising"
+  }
+ ]
+}

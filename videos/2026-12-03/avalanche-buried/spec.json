@@ -1,0 +1,59 @@
+{
+ "title": "What If You Were Buried by an Avalanche? 🏔️",
+ "clock": {
+  "label": "Time under the snow"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you were buried",
+    "by an avalanche?"
+   ],
+   "text": "What if you were buried by an avalanche?",
+   "time": 0
+  },
+  {
+   "stamp": "Instantly",
+   "time": 5,
+   "text": "The slide stops, packing you in. Debris weighs 200 to 600 kilograms per cubic metre.",
+   "stat": "Debris: 200-600 kg per m³"
+  },
+  {
+   "stamp": "10 minutes",
+   "time": 600,
+   "text": "In the first 10 minutes, injuries cause over half the deaths. Unhurt? You're still breathing.",
+   "stat": "Injuries: the early danger"
+  },
+  {
+   "stamp": "18 minutes",
+   "time": 1080,
+   "text": "Up to about 18 minutes, more than 91% of buried people are still alive.",
+   "stat": "Survival: over 91%"
+  },
+  {
+   "stamp": "35 minutes",
+   "time": 2100,
+   "text": "Then your breath fouls the air. By 35 minutes, survival plunges to 34%.",
+   "stat": {
+    "label": "Survival",
+    "from": 91,
+    "to": 34,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "90 minutes",
+   "time": 5400,
+   "text": "With an air pocket, you can hang on. Survival levels out until about 90 minutes.",
+   "stat": "Air pocket = lifeline"
+  },
+  {
+   "stamp": "Without rescue",
+   "time": 7200,
+   "timeText": "90 MIN +",
+   "text": "After that, cold, low oxygen and carbon dioxide take over. Hypothermia sets in.",
+   "stat": "Hypothermia sets in"
+  }
+ ]
+}
