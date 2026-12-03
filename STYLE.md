@@ -39,6 +39,34 @@ Read both before writing a new scene.
   terrain/ice/rock, animated water, sky gradient shaders, fog, weather particles. Things change as time passes
   (light, weather, colour). Reuse the reference scenes' building blocks.
 
+## Model quality: polish everything, not just the person (owner feedback 2026-12-03)
+
+The owner said the environment models still looked "a little trash" (the avalanche video was the worst): smooth grey
+blobs for snow debris, a flat box with a blue ellipse for the snow cross-section, a plain torus for the life raft,
+boxes and cylinders for the space station. Every model on screen must look finished, not like a placeholder.
+
+- **No bare primitives as finished objects.** Never put a lone sphere, box, cylinder, cone or torus on screen as
+  "a rock", "a snow chunk", "a raft" or "a module". Build each prop from several parts (body + trim + detail pieces),
+  with rounded or bevelled edges, and give it surface detail: a canvas texture (panels, seams, grain, stripes, labels,
+  scuffs), a roughness/colour variation, and small attached details (straps, ropes, valves, handrails, bolts, vents).
+- **Natural shapes are noise-displaced and irregular**: snow, ice, rock, debris, terrain, clouds and waves use fbm
+  displacement on subdivided geometry, flattened and non-uniformly scaled, randomly rotated, in several sizes, with a
+  scatter of small bits around the big ones. A perfect sphere or smooth blob never stands in for a natural object.
+- **Cut-aways and cross-sections** must look like real material: an irregular, displaced cut face (not a flat box
+  side), layered/strata texture, a cavity with a ragged edge and depth (inner wall geometry and shadow, not a flat
+  dark disc), embedded chunks and crystals that are noise-shaped.
+- **Recognisable hero props**: anything within about 10 units of the camera (raft, spacecraft, vehicle, shelter, sign)
+  gets the most detail and must be recognisable at a glance from its silhouette. Reference the real object: a life
+  raft has two inflated tubes, a canopy, a boarding ladder, grab lines and a ballast pocket; the space station has
+  truss segments with lattice detail, several modules with rings, radiators and solar arrays with frames.
+- **Depth and layers**: every shot has foreground, midground and background elements. No big flat, untextured planes or
+  walls, and no empty grey or black backgrounds; add distant detail (peaks, skyline, horizon haze, stars, clouds).
+- **Light that shows form**: key light plus a rim/back light or emissive accents so shapes read; avoid flat, even grey.
+- **Model check before the timeline stills**: render 2-3 stills that frame only the environment and props (person
+  hidden, e.g. a temporary shot or a WHATIF_FRAMES run with the person moved away) and look at them. If any object
+  would look cheap or unidentifiable to a viewer, rebuild it before going on. The contact-sheet check below also
+  rejects any plain blob/box/sphere object, untextured flat surface or empty background.
+
 ## spec.json (example)
 
 ```json
@@ -85,7 +113,8 @@ Look and quality rules:
 1. `WHATIF_FRAMES=<14-16 frame numbers across all shots> python3 engine/render2.py spec.json scene.js out.mp4`
    writes `out_<frame>.jpg` stills fast and prints the beat times. Paste them into one contact sheet and **look at it**
    (Read the image). Fix black/empty frames, washed-out frames, the person off-screen, hidden, too small or too close,
-   objects blocking the camera, particles covering the face, text overlapping the subject or cut off.
+   objects blocking the camera, particles covering the face, text overlapping the subject or cut off, and any
+   environment model that looks like a placeholder (see Model quality).
    Repeat until every shot reads clearly.
 2. Full render: same command without WHATIF_FRAMES (about 8 minutes for 40 s). Check the file is 1080x1920,
    has audio, and is under 95 MB.
