@@ -1,0 +1,79 @@
+{
+ "title": "What If You Got Stuck in a Hot Parked Car? 🥵",
+ "clock": {
+  "label": "Time in the car"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you got stuck in",
+    "a hot parked car?"
+   ],
+   "text": "What if you got stuck in a hot parked car?",
+   "time": 0
+  },
+  {
+   "stamp": "10 minutes",
+   "time": 600,
+   "text": "It's 32 °C outside. In just 10 minutes, it's 43 °C in here.",
+   "stat": {
+    "label": "Inside",
+    "from": 32,
+    "to": 43,
+    "unit": "°C"
+   }
+  },
+  {
+   "stamp": "20 minutes",
+   "time": 1200,
+   "text": "By 20 minutes, 48 °C. You're drenched in sweat, head pounding.",
+   "stat": {
+    "label": "Inside",
+    "from": 43,
+    "to": 48,
+    "unit": "°C"
+   }
+  },
+  {
+   "stamp": "30 minutes",
+   "time": 1800,
+   "text": "At 30 minutes, 51 °C. A cracked window barely helps. You feel sick.",
+   "stat": {
+    "label": "Inside",
+    "from": 48,
+    "to": 51,
+    "unit": "°C"
+   }
+  },
+  {
+   "stamp": "1 hour",
+   "time": 3600,
+   "text": "After an hour, about 56 °C. Your body can't cool down. You get confused.",
+   "stat": {
+    "label": "Inside",
+    "from": 51,
+    "to": 56,
+    "unit": "°C"
+   }
+  },
+  {
+   "stamp": "90 minutes",
+   "time": 5400,
+   "text": "Up to 60 °C. If heat stroke hits, your body can reach 41 °C in 10 to 15 minutes.",
+   "stat": {
+    "label": "Inside",
+    "from": 56,
+    "to": 60,
+    "unit": "°C"
+   }
+  },
+  {
+   "stamp": "Without help",
+   "time": 7200,
+   "timeText": "1.5 HR +",
+   "text": "You can pass out. It's an emergency. Never leave anyone in a parked car.",
+   "stat": "Heat stroke: call 911"
+  }
+ ]
+}

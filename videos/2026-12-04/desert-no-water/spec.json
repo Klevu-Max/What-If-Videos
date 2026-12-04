@@ -1,0 +1,88 @@
+{
+ "title": "What If You Were Lost in the Desert With No Water? 🏜️",
+ "clock": {
+  "label": "Time without water"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you were lost in",
+    "the desert with no water?"
+   ],
+   "text": "What if you were lost in the desert with no water?",
+   "time": 0
+  },
+  {
+   "stamp": "15 minutes",
+   "time": 900,
+   "text": "Under the midday sun, you sweat up to 1.5 litres every hour.",
+   "stat": {
+    "label": "Sweat rate",
+    "from": 0,
+    "to": 1.5,
+    "unit": "L/hr",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "1 hour",
+   "time": 3600,
+   "text": "After one hour, about a litre of water has left your body.",
+   "stat": {
+    "label": "Water lost",
+    "from": 0,
+    "to": 1,
+    "unit": "L",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "4 hours",
+   "time": 14400,
+   "text": "By four hours, you've lost 5% of your body weight. Your head pounds.",
+   "stat": {
+    "label": "Body weight lost",
+    "from": 1,
+    "to": 5,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "8 hours",
+   "time": 28800,
+   "text": "Your kidneys hoard water. You barely make urine, and the thirst is intense.",
+   "stat": "Kidneys conserve water"
+  },
+  {
+   "stamp": "Night 1",
+   "time": 50400,
+   "text": "At night it cools, but every dry breath still drains water from you.",
+   "stat": {
+    "label": "Lost by breathing",
+    "from": 0,
+    "to": 2.4,
+    "unit": "L/day",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "Day 2",
+   "time": 115200,
+   "text": "On day 2, nearly 10% of your weight is gone. You're weak and dizzy.",
+   "stat": {
+    "label": "Body weight lost",
+    "from": 5,
+    "to": 10,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "Day 3",
+   "time": 190800,
+   "timeText": "DAY 3 +",
+   "text": "In this heat, losing 15 to 20% of your body water can kill you within 3 days.",
+   "stat": "Life-threatening"
+  }
+ ]
+}

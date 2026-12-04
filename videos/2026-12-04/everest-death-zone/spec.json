@@ -1,0 +1,21 @@
+{
+  "title": "What If You Entered Everest's Death Zone Without Oxygen? 🏔️",
+  "clock": {"label": "Time in the death zone"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if you entered Everest's", "death zone without oxygen?"], "text": "What if you entered Everest's death zone without oxygen?", "time": 0},
+    {"stamp": "8,000 m", "time": 5, "text": "Above 8,000 metres, the air is a third as thick. Every breath falls short.",
+     "stat": {"label": "Air pressure", "from": 100, "to": 35, "unit": "%"}},
+    {"stamp": "7 minutes", "time": 420, "text": "At a minus 45 °C wind chill, bare skin can freeze in 7 minutes.",
+     "stat": {"label": "Wind chill", "from": -20, "to": -45, "unit": "°C"}},
+    {"stamp": "10 minutes", "time": 600, "text": "By 10 minutes, like Edmund Hillary, your fingers turn clumsy and slow.",
+     "stat": "Clumsy and slow"},
+    {"stamp": "1 hour", "time": 3600, "text": "Your blood oxygen sinks to 28, from a normal 90. You're near passing out.",
+     "stat": {"label": "Blood oxygen", "from": 90, "to": 28, "unit": "torr"}},
+    {"stamp": "2 hours", "time": 7200, "text": "Simple tasks take forever. Your memory fades and your judgement slips.",
+     "stat": "Memory fading"},
+    {"stamp": "14 hours", "time": 50400, "text": "A summit push takes 14 to 18 hours. Your body burns muscle.",
+     "stat": "Running on empty"},
+    {"stamp": "Without oxygen", "time": 64800, "timeText": "18 HR +", "text": "Your brain can swell. Drowsy, confused, seeing things, you lose consciousness.",
+     "stat": "Brain swelling (HACE)"}
+  ]
+}

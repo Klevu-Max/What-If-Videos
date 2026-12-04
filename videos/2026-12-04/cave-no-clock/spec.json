@@ -1,0 +1,75 @@
+{
+ "title": "What If You Lived in a Cave With No Clock? 🕳️",
+ "clock": {
+  "label": "Time underground"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you lived in a",
+    "cave with no clock?"
+   ],
+   "text": "What if you lived alone in a dark cave with no clock?",
+   "time": 0
+  },
+  {
+   "stamp": "10 minutes",
+   "time": 600,
+   "text": "Within 10 minutes, your eyes adapt to the dark. Your lamp is the only light.",
+   "stat": "Eyes adapting"
+  },
+  {
+   "stamp": "Day 1",
+   "time": 86400,
+   "text": "It's just above freezing and nearly 100% humid. Nothing down here ever changes.",
+   "stat": "Humidity near 100%"
+  },
+  {
+   "stamp": "Day 3",
+   "time": 172800,
+   "text": "Counting to 120 should take two minutes. You take about five.",
+   "stat": {
+    "label": "Count to 120",
+    "from": 2,
+    "to": 5,
+    "unit": "min"
+   }
+  },
+  {
+   "stamp": "Day 10",
+   "time": 777600,
+   "text": "With no sunlight, your body clock drifts to a day of about 24.5 hours.",
+   "stat": {
+    "label": "Your day",
+    "from": 24,
+    "to": 24.5,
+    "unit": "h",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "Day 30",
+   "time": 2505600,
+   "text": "Your days get longer, so you count fewer of them. The calendar slips away.",
+   "stat": "Losing track of days"
+  },
+  {
+   "stamp": "Day 45",
+   "time": 3801600,
+   "text": "Confusion, memory lapses and trouble focusing set in. Thinking slows down.",
+   "stat": "Memory slipping"
+  },
+  {
+   "stamp": "Day 63",
+   "time": 5356800,
+   "text": "After 63 days underground, you'd swear only a month has passed.",
+   "stat": {
+    "label": "Feels like day",
+    "from": 63,
+    "to": 35,
+    "unit": ""
+   }
+  }
+ ]
+}
