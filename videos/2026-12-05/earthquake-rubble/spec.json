@@ -1,0 +1,65 @@
+{
+ "title": "What If You Were Trapped Under Rubble After an Earthquake? 🏚️",
+ "clock": {
+  "label": "Time trapped"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you were trapped",
+    "under earthquake rubble?"
+   ],
+   "text": "What if you were trapped under rubble after an earthquake?",
+   "time": 0
+  },
+  {
+   "stamp": "1 hour",
+   "time": 3600,
+   "text": "For the badly hurt, the first hour matters most.",
+   "stat": "The golden hour"
+  },
+  {
+   "stamp": "Day 1",
+   "time": 86400,
+   "text": "Most rescues happen in the first 24 hours, mostly by local people.",
+   "stat": "Most rescues: day 1"
+  },
+  {
+   "stamp": "36 hours",
+   "time": 129600,
+   "text": "International teams need at least 24 hours to arrive. Aftershocks shake the rubble.",
+   "stat": "Help still arriving"
+  },
+  {
+   "stamp": "Day 3",
+   "time": 216000,
+   "text": "By day 3, over 90% of survivors have been found.",
+   "stat": {
+    "label": "Survivors found",
+    "from": 0,
+    "to": 90,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "Day 4",
+   "time": 302400,
+   "text": "Without water, many start dying around days 3 to 5. Cold can bring hypothermia.",
+   "stat": "No water"
+  },
+  {
+   "stamp": "Day 7",
+   "time": 561600,
+   "text": "After 5 to 7 days, finding anyone alive becomes rare.",
+   "stat": "Survivors now rare"
+  },
+  {
+   "stamp": "Record",
+   "time": 1296000,
+   "timeText": "DAY 15",
+   "text": "Yet one teenage girl in Haiti was pulled out alive after 15 days.",
+   "stat": "Record: 15 days"
+  }
+ ]
+}

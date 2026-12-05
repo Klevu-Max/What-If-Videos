@@ -1,0 +1,19 @@
+{
+  "title": "What If Your Plane Lost Cabin Pressure? ✈️",
+  "clock": {"label": "Since decompression"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if your plane", "lost cabin pressure?"], "text": "What if your plane lost cabin pressure at 35,000 feet?", "time": 0},
+    {"stamp": "Instantly", "time": 3, "text": "Bang! Air rushes out of your lungs, and fog fills the cabin as the air cools.",
+     "stat": "Air forced from lungs"},
+    {"stamp": "5 seconds", "time": 5, "text": "Oxygen masks drop. Crews are trained to get theirs on in 5 seconds or less.",
+     "stat": "Mask on: 5 s or less"},
+    {"stamp": "10 seconds", "time": 10, "text": "The air outside is about minus 54 °C, and the cabin chills fast.",
+     "stat": "Outside air: -54 °C"},
+    {"stamp": "15 seconds", "time": 15, "text": "Without a mask, hypoxia creeps in. It's painless, so you don't feel it coming.",
+     "stat": "Hypoxia: painless"},
+    {"stamp": "30 seconds", "time": 30, "text": "At this height, useful consciousness lasts only 15 to 30 seconds. Yours is running out.",
+     "stat": "Useful time: 15-30 s"},
+    {"stamp": "1 minute +", "time": 60, "timeText": "1 MIN +", "text": "Without oxygen, you slump unconscious, as the pilots dive below 10,000 feet to breathable air.",
+     "stat": "Diving below 10,000 ft"}
+  ]
+}

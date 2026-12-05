@@ -1,0 +1,21 @@
+{
+  "title": "What If You Got Stuck in Quicksand as the Tide Came In? 🌊",
+  "clock": {"label": "Time stuck"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if you got stuck", "in quicksand at low tide?"], "text": "What if you got stuck in quicksand as the tide came in?", "time": 0},
+    {"stamp": "Seconds", "time": 3, "text": "Your feet sink fast. The more you struggle, the faster you go down.",
+     "stat": "Struggling = sinking faster"},
+    {"stamp": "1 minute", "time": 60, "text": "At your waist, you stop. Quicksand is twice as dense as your body, so you float.",
+     "stat": {"label": "Sand density", "from": 1, "to": 2, "unit": "x yours"}},
+    {"stamp": "5 minutes", "time": 300, "text": "Pulling one leg out at 1 centimetre a second takes the force to lift a car.",
+     "stat": "Force = lifting a car"},
+    {"stamp": "2 hours", "time": 7200, "text": "Hours in the open bring new dangers: sunstroke and dehydration.",
+     "stat": "Sunstroke risk"},
+    {"stamp": "3 hours", "time": 10800, "text": "Then the tide turns. Water creeps back across the flats toward you.",
+     "stat": "Tide rising"},
+    {"stamp": "4.5 hours", "time": 16200, "text": "Cold seawater swirls around your waist. Now hypothermia is a danger too.",
+     "stat": "Hypothermia risk"},
+    {"stamp": "High tide", "time": 22320, "text": "About 6 hours after low tide, high tide arrives. That's the real danger.",
+     "stat": "High tide"}
+  ]
+}

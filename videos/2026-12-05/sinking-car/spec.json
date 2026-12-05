@@ -1,0 +1,21 @@
+{
+  "title": "What If Your Car Plunged Into a Lake? 🚗",
+  "clock": {"label": "Time in the water"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if your car", "plunged into a lake?"], "text": "What if your car plunged into a lake?", "time": 0},
+    {"stamp": "2 seconds", "time": 2, "text": "The car hits the water and floats, but you only have about one minute.",
+     "stat": "Escape window: ~1 min"},
+    {"stamp": "5 seconds", "time": 5, "text": "Seatbelt off first. Don't try the door: water pressure outside holds it shut.",
+     "stat": "Doors won't open"},
+    {"stamp": "15 seconds", "time": 15, "text": "Open the window now. Electric windows usually work for just 30 to 60 seconds.",
+     "stat": "Windows: 30-60 s"},
+    {"stamp": "30 seconds", "time": 30, "text": "Get out through the window. Never wait for the car to fill with water.",
+     "stat": "Out! Children first"},
+    {"stamp": "45 seconds", "time": 45, "text": "Water reaches the side windows. The car tips nose down and starts to go under.",
+     "stat": "Floating ends: 15-63 s"},
+    {"stamp": "1 minute", "time": 60, "text": "Once water rises above the windows, it pins them shut. Anyone still inside is trapped.",
+     "stat": "Windows pinned shut"},
+    {"stamp": "Under", "time": 75, "timeText": "1 MIN +", "text": "Every year, about 400 people in North America die in sinking cars.",
+     "stat": {"label": "Deaths a year", "from": 0, "to": 400, "unit": ""}}
+  ]
+}
