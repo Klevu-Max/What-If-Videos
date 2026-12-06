@@ -1,0 +1,19 @@
+{
+  "title": "What If You Were Stranded on a Desert Island? 🏝️",
+  "clock": {"label": "Time on the island"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if you were stranded", "on a desert island?"], "text": "What if you were stranded on a desert island?", "time": 0},
+    {"stamp": "1 minute", "time": 60, "text": "Seawater is everywhere, but drinking it only dehydrates you faster.",
+     "stat": "Seawater = more thirst"},
+    {"stamp": "3 hours", "time": 10800, "text": "Without shade, the tropical heat turns dangerous. Survival rules give you about 3 hours exposed.",
+     "stat": "~3 h without shelter"},
+    {"stamp": "36 hours", "time": 129600, "text": "After one or two bad nights on the sand, you struggle to focus, plan, or stay motivated.",
+     "stat": "Focus fading"},
+    {"stamp": "Day 3", "time": 259200, "text": "Around 3 days without fresh water, your life is at risk. Young coconuts buy you time.",
+     "stat": "~3 days without water"},
+    {"stamp": "3 weeks", "time": 1814400, "text": "Three weeks is the rough limit without food. One tsunami survivor lived 25 days on coconuts.",
+     "stat": "~3 weeks without food"},
+    {"stamp": "Months", "time": 7776000, "text": "After a few months without vitamin C, scurvy sets in: bleeding gums, bruises, loosening teeth.",
+     "stat": "Scurvy"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "What If Your House Caught Fire? 🔥",
+  "clock": {"label": "Fire burning"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if your house", "caught fire?"], "text": "What if your house caught fire tonight?", "time": 0},
+    {"stamp": "30 seconds", "time": 30, "text": "In under 30 seconds, a small flame can turn into a major fire.",
+     "stat": "Small flame, major fire"},
+    {"stamp": "45 seconds", "time": 45, "text": "The smoke alarm screams. From here, you may have less than 2 minutes to get out.",
+     "stat": "Under 2 min to escape"},
+    {"stamp": "1 minute", "time": 60, "text": "Fire starts bright, but thick black smoke quickly brings complete darkness.",
+     "stat": "Total darkness"},
+    {"stamp": "90 seconds", "time": 90, "text": "A few breaths make you drowsy and confused. Smoke kills more people than flames.",
+     "stat": "Smoke kills more than flames"},
+    {"stamp": "2 minutes", "time": 120, "text": "Air is 100 degrees at the floor, but 600 at eye level. So you crawl, low.",
+     "stat": {"label": "Eye level", "from": 100, "to": 600, "unit": "°F"}},
+    {"stamp": "3 minutes", "time": 180, "text": "Around 3 minutes, flashover: the room gets so hot, everything in it ignites at once.",
+     "stat": "Flashover"},
+    {"stamp": "5 minutes", "time": 300, "text": "By 5 minutes, the whole house can be engulfed. Get out, and never go back in.",
+     "stat": "House engulfed"}
+  ]
+}

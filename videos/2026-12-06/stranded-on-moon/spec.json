@@ -1,0 +1,19 @@
+{
+  "title": "What If You Were Left Behind on the Moon? 🌕",
+  "clock": {"label": "Time on the Moon"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if you were left", "behind on the Moon?"], "text": "What if you were left behind on the Moon?", "time": 0},
+    {"stamp": "Instantly", "time": 5, "text": "Your 38 kg life-support backpack feels like just 6 kg. Every step becomes a bounce.",
+     "stat": {"label": "Backpack feels", "from": 38, "to": 6.4, "unit": "kg", "dec": 1}},
+    {"stamp": "1 minute", "time": 60, "text": "In full sunlight, the ground can reach 120 °C. Only your suit keeps you cool.",
+     "stat": "Ground: up to 120 °C"},
+    {"stamp": "4 hours", "time": 14400, "text": "Four hours in. That was the whole moonwalk limit for Apollo 11 to 14.",
+     "stat": "Apollo 11-14 limit: 4 h"},
+    {"stamp": "8 hours", "time": 28800, "text": "At 8 hours, even the later Apollo backpacks hit their limit. Your oxygen is running out.",
+     "stat": "Backpack limit: 8 h"},
+    {"stamp": "8.5 hours", "time": 30600, "text": "The emergency oxygen system buys about 30 more minutes. And no one is coming.",
+     "stat": "Emergency O2: ~30 min"},
+    {"stamp": "Without rescue", "time": 34200, "timeText": "9 HR +", "text": "Without rescue, you can't last. And the 14-day lunar night drops the ground to minus 130 °C.",
+     "stat": "Night: -130 °C"}
+  ]
+}

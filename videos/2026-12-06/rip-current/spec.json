@@ -1,0 +1,19 @@
+{
+  "title": "What If You Got Caught in a Rip Current? 🌊",
+  "clock": {"label": "Time in the rip"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if you got caught", "in a rip current?"], "text": "What if you got caught in a rip current?", "time": 0},
+    {"stamp": "Instantly", "time": 2, "text": "A narrow channel of fast water grabs you and pulls you away from the beach.",
+     "stat": "Pulled away from shore"},
+    {"stamp": "10 seconds", "time": 10, "text": "Rips can flow up to 8 feet per second. In 10 seconds, you're 80 feet out.",
+     "stat": {"label": "Pulled out", "from": 0, "to": 80, "unit": "ft"}},
+    {"stamp": "30 seconds", "time": 30, "text": "That's faster than an Olympic swimmer. After 30 seconds, you could be 240 feet out.",
+     "stat": {"label": "Pulled out", "from": 80, "to": 240, "unit": "ft"}},
+    {"stamp": "45 seconds", "time": 45, "text": "It won't pull you under. But you swim straight for the shore, and go nowhere.",
+     "stat": "Not pulled under"},
+    {"stamp": "2 minutes", "time": 120, "text": "Some rips run hundreds of yards offshore. Fighting it, your arms and legs turn heavy.",
+     "stat": "Hundreds of yards out"},
+    {"stamp": "3 minutes", "time": 180, "text": "Panicked swimmers who fight it risk drowning from fatigue. About 100 people a year die in U.S. rips.",
+     "stat": "~100 U.S. deaths a year"}
+  ]
+}
