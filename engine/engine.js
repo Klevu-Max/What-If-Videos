@@ -162,7 +162,7 @@ function clockAt(t) {
   const cur = tv(bi) != null ? tv(bi) : 0, prev = bi > 0 && tv(bi - 1) != null ? tv(bi - 1) : 0;
   let nxt = null; for (let j = bi + 1; j < B.length; j++) if (tv(j) != null) { nxt = tv(j); break; }
   const age = t - b.t0, len = b.t1 - b.t0, ff = Math.min(1.1, len * .32);
-  if (bi === 0 && cur === 0) return age; // hook: real time from zero
+  if (bi === 0 && cur === 0) return TL.clock.mode === 'age' ? 0 : age; // hook: real time from zero (age clocks start at 0)
   let v;
   if (age < ff) { // fast-forward from the previous milestone to this one (log scale so seconds -> days reads smoothly)
     const u = E.easeOut(age / ff), a = Math.log(prev + 1), z = Math.log(cur + 1); v = Math.exp(a + (z - a) * u) - 1;
@@ -174,7 +174,8 @@ function clockAt(t) {
 }
 function drawClock(beat, t) {
   const C = TL.clock; if (!C) return false;
-  const v = clockAt(t), f = beat.timeText ? { big: beat.timeText, unit: '' } : fmtClock(v);
+  const v = clockAt(t), age = C.mode === 'age', yrs = Math.floor(v);
+  const f = beat.timeText ? { big: beat.timeText, unit: '' } : age ? { big: fmtNum(yrs), unit: yrs === 1 ? 'YEAR OLD' : 'YEARS OLD' } : fmtClock(v);
   const x = 56, y = H * .285, w = 500, h = 250;
   g2.save();
   g2.fillStyle = 'rgba(8,12,20,.66)'; rr(x, y, w, h, 22); g2.fill();

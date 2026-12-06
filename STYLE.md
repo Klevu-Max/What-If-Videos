@@ -28,6 +28,29 @@ Read both before writing a new scene.
   topics that don't build. Never repeat a topic in `topics.json`. Nothing gory or unsafe; no self-harm methods; for
   dangerous situations a safety note in the description is good ("wear a life jacket", "don't try this").
 
+## Channel series rules (owner request 2026-12-06, based on what is going viral now)
+
+- **Max is the star of every video.** Use `E.max()` (red hoodie, dark jeans, white sneakers, brown hair) as the person,
+  in every video, so viewers recognise him. The narration still says "you"; Max is "you". Only change his outfit
+  when the story needs it, by passing overrides: `E.max({jacket: 0xff6a00})`, `E.max({suit: true})`,
+  `E.max({shirt: 0x3a5a3a})` for a winter coat, etc.
+- **Inside your body.** In every video, at least 2 milestones cut to an X-ray view of Max with `E.xray()` (see-through
+  body with a beating heart, breathing lungs, glowing brain, stomach, ribs and spine): show what is happening inside
+  at that moment with `X.update(E.t, {bpm, breath, lungs, brain, stomach, temp})`, e.g. heart racing, lungs
+  struggling, brain overloaded. Put the X-ray figure in the same environment, or on a dark backdrop for a "scan" look.
+- **Mix of topics each night (4 videos):**
+  1. One **"your whole life"** timeline: "What if you were born on Mars / in the year 1800 / as a [animal] / in
+     [country]?" with `"clock": {"label": "Your age", "mode": "age"}` and each beat's `"time"` in YEARS
+     (0, 5, 18, 40, 75...). Max grows from child to old age (use `scale` and `hairStyle`/hair colour changes).
+  2. Two **survival / extreme situation** timelines in seconds-to-days (the freezing-water format).
+  3. One **body or weird-science** what-if ("What if you never stopped eating sugar?", "What if you had
+     3 hearts?"), heavy on the X-ray view.
+- **Comments.** Every YouTube description and TikTok caption ends with a comment prompt, alternating between:
+  "Comment what should happen to Max next 👇" and an A/B choice for the next video
+  ("Should Max try the desert or the jungle next? A or B 👇"). The video itself still ends without a question.
+- Put "Max's What If #<n>" as the first line of the YouTube description, where n counts up across nights
+  (keep the next number in `series.json` in the repo; create it with {"next": 1} if missing).
+
 ## The person and models
 
 - Use the shared character from `engine/kit.js`: `const p = E.person({shirt, pants, hair, skin, hairStyle, jacket, suit})`,

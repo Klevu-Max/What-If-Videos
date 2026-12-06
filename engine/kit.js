@@ -36,6 +36,8 @@
       hairM = M(o.hair, { roughness: .85 }), whiteM = M(0xfbfbfb, { roughness: .25 }), irisM = M(0x3a2a1c, { roughness: .2 }),
       darkM = M(0x111111, { roughness: .3 }), lipM = M(0x9c4b44, { roughness: .5 }), browM = M(o.hair, { roughness: .9 });
     const baseSkin = new T.Color(o.skin), baseHair = new T.Color(o.hair);
+    if (o.xray) { const xm = new T.MeshStandardMaterial({ color: 0x7cc8ff, emissive: 0x1f5d99, emissiveIntensity: .6, transparent: true, opacity: .16, depthWrite: false, roughness: .3 });
+      [skinM, shirtM, pantsM, shoeM, hairM, whiteM, irisM, darkM, lipM, browM].forEach(m => { m.copy(xm); }); }
     const root = new T.Group(); root.scale.setScalar(o.scale);
     const body = new T.Group(); root.add(body);              // moves for bobbing / falling
     const hips = new T.Group(); hips.position.y = .92; body.add(hips);
@@ -53,6 +55,11 @@
       mesh(G('zip', () => new T.BoxGeometry(.012, .36, .01)), sm, spine, 0, .3, .197);
       [.17, .27].forEach(y => mesh(G('strap', () => new T.TorusGeometry(1, .06, 8, 40)), sm, spine, 0, y, 0, .205, .205, .2 * .8 / .205 * .205).rotation.x = Math.PI / 2);
       mesh(G('vcol', () => new T.TorusGeometry(.11, .04, 10, 24)), jm, spine, 0, .5, -.01).rotation.x = Math.PI / 2;
+    }
+    if (o.hood) { // hoodie: hood resting behind the neck + white drawstrings
+      mesh(G('hood', () => new T.TorusGeometry(.13, .055, 12, 28, Math.PI * 1.3)), shirtM, spine, 0, .52, -.04, 1, 1, 1.1).rotation.set(Math.PI / 2, 0, Math.PI * .85);
+      [-1, 1].forEach(s => mesh(G('str', () => new T.CylinderGeometry(.007, .007, .16, 6)), M(0xf4f4f4), spine, s * .045, .42, .175));
+      mesh(G('pocket', () => new T.BoxGeometry(.22, .09, .02)), shirtM, spine, 0, .14, .19);
     }
     if (o.suit) { // backpack + chest panel for a space suit
       mesh(G('pack', () => new T.BoxGeometry(.34, .4, .16)), M(0xd8dbe2), spine, 0, .3, -.2).geometry;
@@ -222,5 +229,58 @@
     const pts = new T.Points(g, mat); pts.frustumCulled = false;
     const seeds = []; for (let i = 0; i < n; i++) seeds.push([E.rnd(), E.rnd(), E.rnd(), E.rnd()]);
     return { pts, seeds, set(f) { for (let i = 0; i < n; i++) { const p = f(seeds[i], i); pos[i * 3] = p[0]; pos[i * 3 + 1] = p[1]; pos[i * 3 + 2] = p[2]; } g.attributes.position.needsUpdate = true; } };
+  };
+
+  /* Max: the channel's recurring character ("you" in the narration). Same look in every video:
+     red hoodie, dark jeans, white sneakers, messy brown hair. Pass overrides only when the story needs it
+     (a life jacket, a space suit, winter coat colour...). */
+  E.max = function (o) {
+    return E.person(Object.assign({ shirt: 0xd23a2e, pants: 0x2b3a55, shoes: 0xf0f0f0, hair: 0x5a3418, skin: 0xe8b48f, hairStyle: 'short', hood: true }, o || {}));
+  };
+
+  /* X-ray view: a see-through body with working organs, for "inside your body" moments.
+     const X = E.xray({ max: true });  group.add(X.root);  each frame: X.pose('stand', E.t); X.update(E.t, {...})
+     update options: bpm (heart rate), breath (breaths per minute), lungs (0 healthy .. 1 damaged/grey),
+     brain (0 calm .. 1 overloaded glow), stomach (0 empty .. 1 full), temp ('cold'|'hot', k) tint of the organs,
+     muscles (0 normal .. 1 weak, dims the limbs).  Bones and organs glow softly through the shell.            */
+  E.xray = function (o) {
+    o = o || {};
+    const p = (o.max === false ? E.person : E.max)(Object.assign({ xray: true, hood: false }, o));
+    const om = (c, i) => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i == null ? .35 : i, roughness: .4 });
+    const boneM = om(0xf2efe6, .25), heartM = om(0xd6283a, .55), lungM = om(0xf08a9a, .3), brainM = om(0xf0a8b8, .35), stomM = om(0xe8a25c, .3), gutM = om(0xd9875a, .25);
+    const S = p.spine, H = p.head;
+    const vert = []; for (let i = 0; i < 9; i++) vert.push(mesh(sph(.026, 10, 8), boneM, S, 0, .03 + i * .055, -.12));
+    for (let i = 0; i < 6; i++) { const r = mesh(G('rib', () => new T.TorusGeometry(.15, .012, 6, 28, Math.PI * 1.55)), boneM, S, 0, .2 + i * .045, -.02, 1, 1, .75); r.rotation.set(Math.PI / 2, 0, -Math.PI * .77 + Math.PI); r.scale.x = 1 - Math.abs(i - 3) * .06; }
+    mesh(sph(.13, 20, 16), boneM, H, 0, .01, 0, .9, 1.02, .95).material = om(0xf2efe6, .12); // skull hint
+    const skullM = H.children[H.children.length - 1].material; skullM.transparent = true; skullM.opacity = .35; skullM.depthWrite = false;
+    const brain = mesh(sph(.105, 24, 18), brainM, H, 0, .045, -.005, 1, .78, 1.1);
+    const bp = brain.geometry.attributes.position; // wrinkles
+    if (!brain.geometry.userData.w) { brain.geometry = brain.geometry.clone(); const q = brain.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), n = 1 + Math.sin(x * 90) * Math.sin(y * 80) * Math.sin(z * 70) * .06; q.setXYZ(i, x * n, y * n, z * n); } brain.geometry.computeVertexNormals(); brain.geometry.userData.w = 1; }
+    const lungs = [-1, 1].map(s => mesh(sph(.085, 20, 16), lungM, S, s * .085, .33, .01, .85, 1.45, .8));
+    const heart = new T.Group(); heart.position.set(.035, .3, .07); S.add(heart);
+    mesh(sph(.045, 18, 14), heartM, heart, -.018, .01, 0); mesh(sph(.045, 18, 14), heartM, heart, .018, .01, 0);
+    mesh(G('hcone', () => new T.ConeGeometry(.058, .09, 18)), heartM, heart, 0, -.04, 0).rotation.z = Math.PI;
+    const stom = mesh(sph(.07, 18, 14), stomM, S, .05, .15, .06, 1.2, .8, .8);
+    const gut = mesh(G('gut', () => new T.TorusKnotGeometry(.06, .022, 64, 10, 2, 5)), gutM, S, 0, .04, .05, 1.1, .8, .7);
+    const X = {
+      root: p.root, person: p, heart, lungs, brain, stom, gut,
+      pose(name, t, k) { p.pose(name, t, k); p.face('calm', t); return X; },
+      mix(list, t, k) { p.mix(list, t, k); return X; },
+      update(t, s) {
+        s = Object.assign({ bpm: 70, breath: 14, lungs: 0, brain: .2, stomach: .5, muscles: 0 }, s || {});
+        const ph = (t * s.bpm / 60) % 1, beat = Math.exp(-ph * 9) + .5 * Math.exp(-Math.max(0, ph - .18) * 12) * (ph > .18 ? 1 : 0);
+        heart.scale.setScalar(1 + beat * .14); heartM.emissiveIntensity = .4 + beat * .6;
+        const br = .5 + .5 * Math.sin(t * s.breath / 60 * Math.PI * 2);
+        lungs.forEach(l => l.scale.set(.85 + br * .12, 1.45 + br * .2, .8 + br * .1));
+        lungM.color.set(0xf08a9a).lerp(new T.Color(0x6b6b70), s.lungs); lungM.emissive.copy(lungM.color);
+        brainM.emissiveIntensity = .25 + s.brain * (.6 + .4 * Math.sin(t * 9)); brainM.emissive.set(0xf0a8b8).lerp(new T.Color(0xffe070), s.brain * .6);
+        stom.scale.set(.9 + s.stomach * .5, .6 + s.stomach * .35, .7 + s.stomach * .3);
+        if (s.temp) { const c = s.temp[0] === 'cold' ? 0x6fb6ff : 0xff7a3a; [heartM, lungM, brainM, stomM, gutM].forEach(m => m.emissive.lerp(new T.Color(c), s.temp[1] * .5)); }
+        return X;
+      }
+    };
+    p.root.traverse(m => { if (m.isMesh && m.material.transparent) m.castShadow = false; });
+    X.pose('stand', 0); X.update(0);
+    return X;
   };
 })();
