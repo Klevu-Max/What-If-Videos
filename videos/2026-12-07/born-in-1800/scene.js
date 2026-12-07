@@ -92,8 +92,8 @@ const SCENE = (() => {
       b.rotation.set(Math.cos(a) * .7, 0, Math.sin(a) * -.7);
     }
     const leafM = E.std(0x4b6b31, { roughness: .9 });
-    const blob = new T.IcosahedronGeometry(1, 3), bp = blob.attributes.position;
-    for (let i = 0; i < bp.count; i++) { const a = bp.getX(i), b2 = bp.getY(i), c = bp.getZ(i), n = 1 + E.fbm3(a * 2.6, b2 * 2.6, c * 2.6, 4) * .35; bp.setXYZ(i, a * n, b2 * n, c * n); }
+    const blob = new T.SphereGeometry(1, 48, 32), bp = blob.attributes.position;
+    for (let i = 0; i < bp.count; i++) { const a = bp.getX(i), b2 = bp.getY(i), c = bp.getZ(i), n = 1 + E.fbm3(a * 2.6, b2 * 2.6, c * 2.6, 4) * .35 + E.fbm3(a * 9, b2 * 9, c * 9, 2) * .12; bp.setXYZ(i, a * n, b2 * n, c * n); }
     blob.computeVertexNormals();
     S.canopies = S.canopies || [];
     for (let i = 0; i < 7; i++) {
@@ -174,7 +174,7 @@ const SCENE = (() => {
   }
 
   function setup(E) {
-    T = E.THREE; E0 = E;
+    T = E.THREE; E.cam.setViewOffset(1080, 1920, -170, 0, 1080, 1920); /* subject right of the clock panel */ E0 = E;
     const g = E.group('main');
     S.sky = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false,
       uniforms: { top: { value: new T.Color(0x5b84b1) }, hor: { value: new T.Color(0xe8d7b6) }, dusk: { value: 0 } },
@@ -197,7 +197,7 @@ const SCENE = (() => {
       gp.setY(i, E.fbm3(x * .02, 0, z * .02, 4) * 3.4 * Math.min(1, d / 16) + E.fbm3(x * .3, 1, z * .3, 3) * .07); }
     gg.computeVertexNormals();
     const dt = dirtTex(E); dt.wrapS = dt.wrapT = T.RepeatWrapping; dt.repeat.set(40, 40);
-    S.ground = E.mesh(gg, E.std(0x8a8666, { roughness: .95, map: dt }), g, 0, 0, 0);
+    S.ground = E.mesh(gg, E.std(0xc4c096, { roughness: .95, map: dt }), g, 0, 0, 0);
 
     const stoneM = E.std(0x9c9488, { roughness: .9, map: stoneTex(E) });
     // cobbled path toward the cottage
@@ -222,10 +222,10 @@ const SCENE = (() => {
     for (let i = 0; i < 12; i++) { E.mesh(new T.CylinderGeometry(.1, .12, 1.5, 8), wM, g, 11 + i * 1.6, .7, 3.2 + i * .2);
       [.55, 1.05].forEach(y => E.mesh(new T.CylinderGeometry(.05, .05, 1.65, 6), wM, g, 11.8 + i * 1.6, y, 3.3 + i * .2).rotation.set(0, .12, Math.PI / 2)); }
     // haystack + scattered stones for midground depth
-    const hay = new T.IcosahedronGeometry(1, 3), hp = hay.attributes.position;
+    const hay = new T.SphereGeometry(1, 48, 32), hp = hay.attributes.position;
     for (let i = 0; i < hp.count; i++) { const a = hp.getX(i), b = hp.getY(i), c = hp.getZ(i), n = 1 + E.fbm3(a * 2.4, b * 2.4, c * 2.4, 4) * .3; hp.setXYZ(i, a * n, b * n, c * n); }
     hay.computeVertexNormals();
-    const hm = E.mesh(hay, E.std(0xc2a24e, { roughness: 1 }), g, -13.5, 1.5, -2.5); hm.scale.set(2.4, 1.8, 2.4);
+    const hm = E.mesh(hay, E.std(0xb09a5a, { roughness: 1, map: thatchTex(E) }), g, -13.5, 1.5, -2.5); hm.scale.set(2.4, 1.8, 2.4);
     for (let i = 0; i < 26; i++) rock(E, g, E.R2(-24, 24), .1, E.R2(-24, 6), E.R2(.18, .55), stoneM);
     // distant village rooflines
     for (let i = 0; i < 16; i++) {
@@ -241,6 +241,18 @@ const SCENE = (() => {
     S.kid = E.max({ scale: .58 }); S.boy = E.max({ scale: .78 }); S.man = E.max({ scale: 1 });
     S.old = E.max({ scale: .95, hair: 0xdedad2 });
     [S.kid, S.boy, S.man, S.old].forEach(p => { g.add(p.root); p.root.visible = false; });
+    // childhood: bigger heads; the baby sits in a carved wooden cradle
+    S.kid.head.scale.setScalar(1.35); S.boy.head.scale.setScalar(1.15);
+    S.baby = E.max({ scale: .46 }); S.baby.head.scale.setScalar(1.6); g.add(S.baby.root); S.baby.root.visible = false;
+    S.cradle = new T.Group(); g.add(S.cradle); S.cradle.visible = false;
+    { const cw = E.std(0x9a6b3e, { roughness: .8, map: woodTex(E, '#8a6038') }), cloth = E.std(0x968a74, { roughness: 1 });
+      [-1, 1].forEach(q => { const sd = E.mesh(new T.RoundedBoxGeometry(.05, .3, .92, 3, .02), cw, S.cradle, q * .29, .27, .1); sd.rotation.z = -q * .16;
+        for (let i = 0; i < 5; i++) E.mesh(new T.SphereGeometry(.022, 10, 8), cw, S.cradle, q * .33, .44, -.28 + i * .19);
+        const rk = E.mesh(new T.TorusGeometry(.5, .03, 8, 24, 1.5), cw, S.cradle, 0, .52, .1 + q * .34); rk.rotation.z = -Math.PI / 2 - .75; });
+      E.mesh(new T.RoundedBoxGeometry(.6, .5, .05, 3, .02), cw, S.cradle, 0, .34, -.36); E.mesh(new T.RoundedBoxGeometry(.6, .34, .05, 3, .02), cw, S.cradle, 0, .28, .56);
+      E.mesh(new T.RoundedBoxGeometry(.54, .05, .9, 3, .02), cw, S.cradle, 0, .13, .1);
+      const bl = new T.SphereGeometry(1, 32, 20), q = bl.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, q.getY(i) * (1 + E.fbm3(q.getX(i) * 3, 2, q.getZ(i) * 3, 3) * .35)); bl.computeVertexNormals();
+      E.mesh(bl, cloth, S.cradle, 0, .3, .2).scale.set(.27, .15, .36); }
     S.smoke = E.particles(360, { color: 0xd8d4cc, size: .5, opacity: .3 }); g.add(S.smoke.pts);
     S.dust = E.particles(700, { color: 0xffe6b0, size: .055, opacity: .5, additive: true }); g.add(S.dust.pts);
     S.leaves = E.particles(240, { color: 0xc49a3e, size: .13, opacity: .8 }); g.add(S.leaves.pts);
@@ -289,7 +301,9 @@ const SCENE = (() => {
     S.leaves.set(s => { const y = 7 - ((s[1] * 7 + t * (.5 + s[3] * .7)) % 7);
       return [c.x + (s[0] - .5) * 18 + Math.sin(t * .8 + s[2] * 6) * 1.2, y, c.z - 3 - s[2] * 12]; });
   }
-  function hide() { [S.kid, S.boy, S.man, S.old].forEach(p => p.root.visible = false); }
+  function hide() { [S.baby, S.kid, S.boy, S.man, S.old].forEach(p => p.root.visible = false); S.cradle.visible = false; }
+  function baby(E, a, face) { const p = show(S.baby, .4, 1.2), o = p.root.position, y = o.y; p.pose('sit', E.t); p.face(face, E.t); p.root.position.y = y + .02;
+    const ry = Math.atan2(Math.cos(a), Math.sin(a)) + .25; p.root.rotation.y = ry; S.cradle.visible = true; S.cradle.position.set(o.x, y, o.z); S.cradle.rotation.set(0, ry, Math.sin(E.t * 1.8) * .03); return p; }
   // orbit the camera around whoever is on screen, so Max always fills the frame properly
   function around(E, p, a0, d0, h0, a1, d1, h1, u, fov, turn) {
     const o = p.root.position, sc = .52 + .48 * p.root.scale.x, ty = o.y + 1.0 * p.root.scale.x;
@@ -314,27 +328,23 @@ const SCENE = (() => {
 
   /* ---------- shots ---------- */
   const beats = [
-    [ // hook: the yard outside the cottage, morning
-      (E, u, s) => { E.only('main'); mood(E, 0, 0); smoke(E, E.t, .3); dust(E, E.t); leaves(E, E.t, 0); sway(E, E.t);
-        const p = show(S.kid, .4, 1.2, .9); p.pose('stand', E.t); p.face('calm', E.t);
-        around(E, p, .55, 4.6, 1.5, .75, 4.1, 1.35, E.ease(u), 51); },
-      (E, u, s) => { E.only('main'); mood(E, .02, 0); smoke(E, E.t, .3); dust(E, E.t); sway(E, E.t);
-        const p = show(S.kid, .4, 1.2, 2.3); p.pose('stand', E.t); p.face('calm', E.t);
-        around(E, p, 2.6, 4.4, 1.3, 2.35, 4, 1.2, E.ease(u), 50); }
+    [ // hook: a baby in a cradle outside the cottage
+      (E, u) => { E.only('main'); mood(E, 0, 0); smoke(E, E.t, .3); dust(E, E.t); leaves(E, E.t, 0); sway(E, E.t);
+        around(E, baby(E, .85, 'calm'), .9, 3.2, 1.5, .8, 2.8, 1.3, E.ease(u), 50, null); },
+      (E, u) => { E.only('main'); mood(E, .02, 0); smoke(E, E.t, .3); dust(E, E.t); leaves(E, E.t, 0); sway(E, E.t);
+        around(E, baby(E, 1.7, 'happy'), 1.8, 4.2, 2.2, 1.65, 3.6, 1.9, E.ease(u), 50, null); }
     ],
     [ // age 1
-      (E, u, s) => { E.only('main'); mood(E, .05, 0); smoke(E, E.t, .3); dust(E, E.t); sway(E, E.t);
-        const p = show(S.kid, .3, 1.4, .8); p.mix([['sit', 1 - E.ss(0, 1.2, s)], ['stand', E.ss(0, 1.2, s)]], E.t, 1); p.face('calm', E.t);
-        around(E, p, 1.1, 4.3, 1.1, .9, 3.9, 1.05, E.ease(u), 50); },
-      (E, u, s) => { E.only('main'); mood(E, .06, 0); smoke(E, E.t, .35); dust(E, E.t); sway(E, E.t);
-        const p = show(S.kid, .3, 1.4, 3.4); p.pose('stand', E.t); p.face('happy', E.t);
-        around(E, p, 3.9, 4.5, 1.6, 4.15, 4.1, 1.45, E.ease(u), 52); }
+      (E, u) => { E.only('main'); mood(E, .05, 0); smoke(E, E.t, .3); dust(E, E.t); leaves(E, E.t, 0); sway(E, E.t);
+        around(E, baby(E, 1.1, 'happy'), 1.15, 2.9, 1.3, 1, 2.6, 1.2, E.ease(u), 50, null); },
+      (E, u) => { E.only('main'); mood(E, .06, 0); smoke(E, E.t, .35); dust(E, E.t); leaves(E, E.t, 0); sway(E, E.t);
+        around(E, baby(E, .5, 'calm'), .45, 3.6, 1.8, .6, 4.4, 2.2, E.ease(u), 50, null); }
     ],
     [ // age 5: running in the yard
       (E, u, s) => { E.only('main'); mood(E, .12, 0); smoke(E, E.t, .35); dust(E, E.t); sway(E, E.t);
         const x = -1 + Math.sin(E.t * .8) * 1.3, p = show(S.kid, x, 1.6, Math.cos(E.t * .8) > 0 ? 1.1 : -2.1);
         p.pose('run', E.t); p.face('happy', E.t);
-        around(E, p, .5, 4.8, 1.5, .35, 4.4, 1.4, E.ease(u), 52, null); },
+        around(E, p, .5, 4.8, 1.5, .35, 4.4, 1.4, E.ease(u), 52); },
       (E, u, s) => { E.only('main'); mood(E, .13, 0); smoke(E, E.t, .35); dust(E, E.t); sway(E, E.t);
         const p = show(S.kid, 0, 1.3, -1.4); p.pose('wave', E.t); p.face('happy', E.t);
         around(E, p, -1.5, 4, 1.2, -1.3, 3.7, 1.15, E.ease(u), 50); },
@@ -350,8 +360,8 @@ const SCENE = (() => {
         const p = show(S.boy, 2.2, -2.6, .9); p.pose('walk', E.t); p.face('tired', E.t);
         around(E, p, 2.5, 4.4, 1.3, 2.8, 4.1, 1.25, E.ease(u), 51); },
       (E, u, s) => { E.only('main'); mood(E, .32, .22); smoke(E, E.t, 1); dust(E, E.t); sway(E, E.t);
-        const p = show(S.boy, 3, -5.2, .7); p.mix([['walk', 1 - E.ss(0, 1.3, s)], ['slump', E.ss(0, 1.3, s)]], E.t, 1); p.face('tired', E.t);
-        around(E, p, -.6, 5, 1.8, -.45, 4.5, 1.6, E.ease(u), 53); }
+        const p = show(S.boy, 1.4, -1, .7); p.mix([['walk', 1 - E.ss(0, 1.3, s)], ['slump', E.ss(0, 1.3, s)]], E.t, 1); p.face('tired', E.t);
+        around(E, p, 1.75, 5, 1.8, 1.9, 4.5, 1.6, E.ease(u), 53); }
     ],
     [ // age 20: smallpox fever, and the body fighting it
       (E, u, s) => { E.only('main'); mood(E, .45, .3); smoke(E, E.t, .9); dust(E, E.t); sway(E, E.t);

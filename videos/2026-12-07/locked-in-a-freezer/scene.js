@@ -77,7 +77,7 @@ const SCENE = (() => {
   }
   function door(E, parent) {
     const g = new T.Group(); g.position.set(0, 0, 3.98); parent.add(g);
-    E.mesh(new T.RoundedBoxGeometry(1.5, 2.3, .22, 3, .04), E.std(0xdfe5ea, { roughness: .45, metalness: .25, map: panelTex(E) }), g, 0, 1.15, 0);
+    E.mesh(new T.RoundedBoxGeometry(1.5, 2.3, .22, 3, .04), E.std(0x93a5b5, { roughness: .45, metalness: .25, map: panelTex(E) }), g, 0, 1.15, 0);
     E.mesh(new T.RoundedBoxGeometry(1.76, 2.56, .14, 3, .04), E.std(0xaab3bb, { roughness: .5, metalness: .3 }), g, 0, 1.28, -.08);
     // chunky inside release handle, a push plunger and a dead indicator light
     E.mesh(new T.RoundedBoxGeometry(.1, .46, .1, 3, .03), E.std(0xcfd6dc, { metalness: .7, roughness: .25 }), g, -.52, 1.2, -.18);
@@ -90,11 +90,11 @@ const SCENE = (() => {
   }
 
   function setup(E) {
-    T = E.THREE; S.E = E;
+    T = E.THREE; E.cam.setViewOffset(1080, 1920, -170, -110, 1080, 1920); /* subject right of the clock panel */ S.E = E;
     const g = E.group('room');
-    const wallM = E.std(0xd3dae1, { roughness: .55, metalness: .18, map: panelTex(E) });
+    const wallM = E.std(0x7f93a6, { roughness: .55, metalness: .18, map: panelTex(E) });
     wallM.map.wrapS = wallM.map.wrapT = T.RepeatWrapping; wallM.map.repeat.set(2, 1);
-    const flM = E.std(0x9aa3ab, { roughness: .5, metalness: .3, map: floorTex(E) });
+    const flM = E.std(0x76838f, { roughness: .8, metalness: .1, map: floorTex(E) });
     flM.map.wrapS = flM.map.wrapT = T.RepeatWrapping; flM.map.repeat.set(4, 5);
     E.scene.fog = new T.FogExp2(0x9fb3c4, .035);
     // room shell: floor, ceiling and four walls seen from inside
@@ -108,7 +108,7 @@ const SCENE = (() => {
     [-1.6, 1.6].forEach(z => {
       E.mesh(new T.RoundedBoxGeometry(1.5, .12, .34, 3, .03), E.std(0xb9c2ca, { metalness: .5, roughness: .4 }), g, 0, 2.66, z);
       const l = E.mesh(new T.BoxGeometry(1.3, .05, .24), new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdfeeff, emissiveIntensity: 1.1 }), g, 0, 2.58, z);
-      const pl = new T.PointLight(0xdcecff, 1.1, 14, 1.4); pl.position.set(0, 2.45, z); g.add(pl);
+      const pl = new T.PointLight(0xdcecff, .5, 14, 1.4); pl.position.set(0, 2.45, z); g.add(pl);
       S.lights.push({ l, pl });
     });
     S.hemi = new T.HemisphereLight(0xcfe2f2, 0x44525e, .55); g.add(S.hemi);
@@ -136,6 +136,9 @@ const SCENE = (() => {
       const m = E.mesh(new T.ConeGeometry(.03 + E.rnd() * .05, .1 + E.rnd() * .22, 6), rimeM, g, sx * 3.1, E.R2(.2, 2.6), E.R2(-4, 4));
       m.rotation.z = sx * Math.PI / 2 * E.R2(.7, 1.2);
     }
+    S.seat = new T.Group(); g.add(S.seat); S.seat.visible = false; // crate to sit on
+    E.mesh(new T.RoundedBoxGeometry(.56, .36, .5, 3, .03), E.std(0xffffff, { roughness: .85, map: boxTex(E, '#8a6a3a') }), S.seat, 0, .18, -.08);
+    E.mesh(new T.BoxGeometry(.1, .006, .51), E.std(0xcdb98a), S.seat, 0, .363, -.08);
     S.max = E.max(); g.add(S.max.root);
     S.breath = E.particles(150, { color: 0xffffff, size: .09, opacity: .32 }); g.add(S.breath.pts);
     S.frost = E.particles(1400, { color: 0xffffff, size: .035, opacity: .5 }); g.add(S.frost.pts);
@@ -168,11 +171,13 @@ const SCENE = (() => {
     if (turn !== null) p.root.rotation.y = Math.atan2(Math.cos(a), Math.sin(a)) + (turn == null ? .3 : turn);
     look2(E, o.x + Math.cos(a) * d, o.y + h, o.z + Math.sin(a) * d, o.x, ty, o.z, fov || 50);
     S.fill.position.set(o.x + Math.cos(a) * d * 1.4, o.y + h + 1.6, o.z + Math.sin(a) * d * 1.4);
-    S.fill.target.position.set(o.x, ty, o.z);
+    S.fill.target.position.set(o.x, ty, o.z); if (S.seat.visible) S.seat.rotation.y = p.root.rotation.y;
   }
-  function room(E, t, k) { // k 0..1 through the night: colder, dimmer, frostier
+  function sit(E, p, w) { p.pose('sit', E.t); const sh = Math.sin(E.t * 55) * .012 * w; p.spine.rotation.x = .3 + sh; p.head.rotation.x = .12 + (1 - w) * .35 + sh;
+    p.aL.sh.rotation.set(-.8, .4, -.2); p.aR.sh.rotation.set(-.8, -.4, .2); p.aL.el.rotation.x = p.aR.el.rotation.x = -1.65; S.seat.visible = true; S.seat.position.copy(p.root.position); }
+  function room(E, t, k) { S.seat.visible = false; S.seat.rotation.y = 0; // k 0..1 through the night: colder, dimmer, frostier
     S.blades.forEach((b, i) => b.rotation.z = t * (6 - k * 1.4) * (i ? 1 : -1));
-    S.lights.forEach(o => { o.l.material.emissiveIntensity = 1.1 - k * .55; o.pl.intensity = 1.1 - k * .55; });
+    S.lights.forEach(o => { o.l.material.emissiveIntensity = 1.1 - k * .55; o.pl.intensity = .5 - k * .25; });
     S.hemi.intensity = .55 - k * .2; S.key.intensity = .55 - k * .2;
     S.lamp.material.emissiveIntensity = .5 + .35 * Math.sin(t * 2);
     E.scene.fog.density = .035 + k * .05;
@@ -200,8 +205,8 @@ const SCENE = (() => {
   const beats = [
     [ // hook: inside, the door swinging shut behind him
       (E, u, s) => { E.only('room'); room(E, E.t, 0); breath(E, E.t, 1.1, true);
-        const p = P(0, 0, 1.6); p.pose('stand', E.t); p.face('calm', E.t);
-        around(E, p, 1.25, 2.6, 1.5, 1.4, 2.55, 1.45, E.ease(u), 51); },
+        const p = P(0, 0, -.1); p.pose('stand', E.t); p.face('calm', E.t);
+        around(E, p, 1.4, 3.7, 1.7, 1.5, 3.4, 1.6, E.ease(u), 51); },
       (E, u, s) => { E.only('room'); room(E, E.t, .02); breath(E, E.t, 1.1, true);
         const p = P(0, 0, 1.6); p.mix([['walk', .4], ['stand', .6]], E.t, .6); p.face('shock', E.t);
         look2(E, -1.0, 1.65, -.2, .05, 1.3, 3.6, 54);
@@ -240,36 +245,30 @@ const SCENE = (() => {
     ],
     [ // 2.5 hours: down against the rack
       (E, u, s) => { E.only('room'); room(E, E.t, .36); breath(E, E.t, 1.3, true);
-        const p = P(-.5, 0, .1); p.mix([['shiver', .55], ['sit', .45]], E.t, 1); p.face('cold', E.t); p.tint('cold', .5); p.tint('frost', .3);
+        const p = P(-.5, 0, .1); sit(E, p, 1); p.face('cold', E.t); p.tint('cold', .5); p.tint('frost', .3);
         around(E, p, .1, 2.7, 1.2, .25, 2.55, 1.15, E.ease(u), 50); },
       (E, u, s) => { E.only('room'); room(E, E.t, .38); breath(E, E.t, 1.2, true);
-        const p = P(-.5, 0, .1); p.mix([['shiver', .5], ['sit', .5]], E.t, 1); p.face('tired', E.t); p.tint('cold', .55); p.tint('frost', .35);
+        const p = P(-.5, 0, .1); sit(E, p, 1); p.face('tired', E.t); p.tint('cold', .55); p.tint('frost', .35);
         around(E, p, 1.6, 2.9, 2.1, 1.72, 2.55, 1.9, E.ease(u), 52); }
     ],
     [ // 6 hours: speech slurs, memory drops
       (E, u, s) => { E.only('room'); room(E, E.t, .55); breath(E, E.t, 1, true);
-        const p = P(-.5, 0, .1); p.mix([['sit', .5], ['slump', .5]], E.t, 1); p.face('sleepy', E.t); p.tint('cold', .7); p.tint('frost', .5);
+        const p = P(-.5, 0, .1); sit(E, p, .3); p.face('sleepy', E.t); p.tint('cold', .7); p.tint('frost', .5);
         around(E, p, -.55, 2.6, 1.2, -.42, 2.7, 1.15, E.ease(u), 50); },
       (E, u, s) => { E.only('room'); room(E, E.t, .58); breath(E, E.t, .9, true);
-        const p = P(-.5, 0, .1); p.mix([['sit', .45], ['slump', .55]], E.t, 1); p.face('sleepy', E.t); p.tint('cold', .75); p.tint('frost', .55);
+        const p = P(-.5, 0, .1); sit(E, p, .3); p.face('sleepy', E.t); p.tint('cold', .75); p.tint('frost', .55);
         around(E, p, 2.7, 2.55, 1.5, 2.85, 2.6, 1.4, E.ease(u), 51); }
     ],
     [ // 10 hours: shivering stops for good
       (E, u, s) => { E.only('xray');
         xstage(E, E.t, { bpm: 48, breath: 8, lungs: .5, brain: .08, stomach: .2, temp: ['cold', .95] }, 'slump');
         E.move([-2, 1.4, 1.8], [-1.8, 1.35, 1.65], [0, 1, 0], [0, .95, 0], E.ease(u), 50); },
-      (E, u, s) => { E.only('room'); room(E, E.t, .78); breath(E, E.t, .45, true);
-        const p = P(-.5, 0, .1); p.pose('slump', E.t, .4); p.face('sleepy', E.t); p.tint('cold', .9); p.tint('frost', .8);
-        around(E, p, .9, 2.7, 1.3, 1.02, 2.55, 1.25, E.ease(u), 50); }
-    ],
-    [ // 13 hours: found by the door
-      (E, u, s) => { E.only('room'); room(E, E.t, .92); breath(E, E.t, .3, false);
-        const p = P(0, 0, 2.3); p.pose('slump', E.t, .25); p.face('sleepy', E.t); p.tint('cold', 1); p.tint('frost', 1);
-        around(E, p, -1.35, 2.6, 1.3, -1.25, 2.7, 1.25, E.ease(u), 50); },
-      (E, u, s) => { E.only('room'); room(E, E.t, 1); breath(E, E.t, .3, false);
-        const p = P(0, 0, 2.3); p.pose('slump', E.t, .2); p.face('sleepy', E.t); p.tint('cold', 1); p.tint('frost', 1);
-        E.move([-2.3, 1.8, -1.4], [-2.7, 2.3, -2.6], [0, 1.2, 2.2], [0, 1.1, 2.6], E.ease(u), 54);
-        S.fill.position.set(-2.5, 2.6, -1); S.fill.target.position.set(-.1, 1, 2.6); }
+      (E, u, s) => { E.only('room'); room(E, E.t, .75); breath(E, E.t, .45, false);
+        const p = P(-.3, 0, 1.3); p.root.rotation.y = .5; p.pose('lie', 0); p.face('sleepy', 0); p.tint('cold', .9); p.tint('frost', .8);
+        E.move([1.7, 1.9, 3.3], [1.5, 1.7, 3], [-.6, .3, .6], [-.6, .3, .6], E.ease(u), 50); S.fill.position.set(2, 4, 4); S.fill.target.position.set(-.5, 0, .5); },
+      (E, u, s) => { E.only('room'); room(E, E.t, .9); breath(E, E.t, .3, false);
+        const p = P(-.3, 0, 1.3); p.root.rotation.y = .5; p.pose('lie', 0); p.face('sleepy', 0); p.tint('cold', 1); p.tint('frost', 1);
+        E.move([-1.4, 1.9, 2.7], [-1.1, 2.2, 3], [-.5, .3, .3], [-.5, .4, .1], E.ease(u), 54); S.fill.position.set(-2, 4, 4); S.fill.target.position.set(-.5, 0, .5); }
     ]
   ];
   return { setup, beats };

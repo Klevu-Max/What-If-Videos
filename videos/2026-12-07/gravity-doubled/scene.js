@@ -73,8 +73,8 @@ const SCENE = (() => {
     const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
     E.mesh(new T.RoundedBoxGeometry(1.7, .42, 1.7, 4, .08), E.std(0x8d8880, { roughness: .9, map: slabTex(E) }), g, 0, .21, 0);
     E.mesh(new T.CylinderGeometry(.16, .26, 2.6, 12), E.std(0x4b3827, { roughness: .95 }), g, 0, 1.5, 0);
-    const blob = new T.IcosahedronGeometry(1, 3), bp = blob.attributes.position;
-    for (let i = 0; i < bp.count; i++) { const a = bp.getX(i), b = bp.getY(i), c = bp.getZ(i), n = 1 + E.fbm3(a * 2.6, b * 2.6, c * 2.6, 4) * .36; bp.setXYZ(i, a * n, b * n, c * n); }
+    const blob = new T.SphereGeometry(1, 48, 32), bp = blob.attributes.position;
+    for (let i = 0; i < bp.count; i++) { const a = bp.getX(i), b = bp.getY(i), c = bp.getZ(i), n = 1 + E.fbm3(a * 2.6, b * 2.6, c * 2.6, 4) * .36 + E.fbm3(a * 9, b * 9, c * 9, 2) * .12; bp.setXYZ(i, a * n, b * n, c * n); }
     blob.computeVertexNormals();
     S.canopy = [];
     for (let i = 0; i < 6; i++) { const a = E.R2(0, 6.283), r = E.R2(0, .7);
@@ -84,7 +84,7 @@ const SCENE = (() => {
   }
 
   function setup(E) {
-    T = E.THREE;
+    T = E.THREE; E.cam.setViewOffset(1080, 1920, -170, 0, 1080, 1920); /* subject right of the clock panel */
     const g = E.group('city');
     S.sky = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false,
       uniforms: { top: { value: new T.Color(0x3d6a9c) }, hor: { value: new T.Color(0xf0c58a) }, k: { value: 0 } },
@@ -92,14 +92,14 @@ const SCENE = (() => {
       fragmentShader: 'uniform vec3 top,hor;uniform float k;varying vec3 p;void main(){float y=smoothstep(-.05,.5,normalize(p).y);vec3 c=mix(hor,top,y);c=mix(c,mix(vec3(.5,.26,.2),vec3(.06,.07,.13),y),k);gl_FragColor=vec4(c,1.);}' });
     g.add(new T.Mesh(new T.SphereGeometry(900, 32, 16), S.sky));
     E.scene.fog = new T.Fog(0xb9c6d4, 40, 320);
-    S.hemi = new T.HemisphereLight(0xdbe8f4, 0x4e4a44, .62); g.add(S.hemi);
+    S.hemi = new T.HemisphereLight(0xdbe8f4, 0x6e675e, .85); g.add(S.hemi);
     S.sun = new T.DirectionalLight(0xffe8c8, 1); S.sun.position.set(-22, 20, 24); S.sun.castShadow = true;
     S.sun.shadow.mapSize.set(2048, 2048); Object.assign(S.sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, far: 140 }); S.sun.shadow.camera.updateProjectionMatrix();
     g.add(S.sun); g.add(S.sun.target);
     S.fill = new T.DirectionalLight(0xffeedd, .55); g.add(S.fill); g.add(S.fill.target);
 
     // plaza: paving slabs with joints, a kerb and a road
-    const slab = E.std(0xa8a69f, { roughness: .9, map: slabTex(E) });
+    const slab = E.std(0xd6d2c8, { roughness: .9, map: slabTex(E) });
     slab.map.wrapS = slab.map.wrapT = T.RepeatWrapping; slab.map.repeat.set(26, 26);
     E.mesh(new T.BoxGeometry(120, .4, 120), slab, g, 0, -.2, 0);
     S.cracks = [];
@@ -152,7 +152,7 @@ const SCENE = (() => {
   }
   function world(E, t, k) { // k: how far the doubled weight has sunk into everything
     S.sky.uniforms.k.value = Math.max(0, k - .55) * 1.4;
-    S.hemi.intensity = .62 - k * .18; S.sun.intensity = 1 - k * .35;
+    S.hemi.intensity = .85 - k * .18; S.sun.intensity = 1 - k * .35;
     S.lampPole.rotation.z = -k * .17; S.lampPole.children.forEach(c => { });
     S.lampBulb.material.emissiveIntensity = .5 + k * 1.3;
     if (S.car) S.car.position.y = -k * .28;
@@ -172,7 +172,7 @@ const SCENE = (() => {
   }
   function xstage(E, t, st, pose, flow) {
     S.X.root.position.set(0, 0, 0); S.X.root.rotation.y = .3 + Math.sin(t * .12) * .15;
-    S.X.pose(pose || 'stand', t); S.X.update(t, st);
+    S.X.pose(pose || 'stand', t); S.X.person.spine.scale.y = 1; S.X.update(t, st);
     S.flow.pts.visible = !!flow;
     S.flow.set(s => { const per = 1.6, ph = ((t * (.6 + s[3] * .5) + s[0] * per) % per) / per;
       return [(s[1] - .5) * .5, 1.55 - ph * 1.45, (s[2] - .5) * .32]; });
@@ -233,7 +233,7 @@ const SCENE = (() => {
     ],
     [ // 1 day: the bottom of each lung squeezed shut
       (E, u, s) => { E.only('xray');
-        xstage(E, E.t, { bpm: 84, breath: 26, lungs: .75, brain: .3, stomach: .4 }, 'sit', false);
+        xstage(E, E.t, { bpm: 84, breath: 18, lungs: 0, brain: .3, stomach: .4 }, 'stand', false); S.X.root.rotation.y = 2.3; S.X.person.spine.scale.y = 1 - .07 * E.ss(0, 1, u);
         E.move([2.3, 1.25, 1.95], [2.05, 1.2, 1.8], [0, .9, 0], [0, .88, 0], E.ease(u), 50); },
       (E, u, s) => { E.only('city'); world(E, E.t, .72); sweat(E, E.t, .6);
         const p = P(0, 0, 0); p.mix([['sit', .6], ['slump', .4]], E.t, 1); crush(p, 1); p.face('pain', E.t); p.tint('pale', .5);
@@ -247,13 +247,13 @@ const SCENE = (() => {
         const p = P(0, 0, 0); p.pose('slump', E.t); crush(p, .7); p.face('tired', E.t); p.tint('pale', .4);
         around(E, p, 2.6, 4.4, 2.2, 2.72, 4, 2, E.ease(u), 53); }
     ],
-    [ // years later: a body built for 2 g
-      (E, u, s) => { E.only('city'); world(E, E.t, .78 - u * .25); sweat(E, E.t, .25);
-        const p = P(0, 0, 0); p.mix([['slump', 1 - E.ss(0, 2.2, s)], ['stand', E.ss(0, 2.2, s)]], E.t, 1); crush(p, .45 * (1 - E.ss(0, 2.2, s))); p.face('calm', E.t); p.tint('pale', .2);
+    [ // months: every step is a risk
+      (E, u, s) => { E.only('city'); world(E, E.t, .88); sweat(E, E.t, .5);
+        const p = P(0, 0, 0); p.mix([['slump', .5], ['walk', .5]], E.t * .6, 1); crush(p, .4); p.face('tired', E.t); p.tint('pale', .4);
         around(E, p, .8, 4.3, 1.55, .66, 3.9, 1.5, E.ease(u), 51); },
-      (E, u, s) => { E.only('city'); world(E, E.t, .5 - u * .2); sweat(E, E.t, .15);
-        const p = P(0, 0, 0); p.pose('stand', E.t); p.face('calm', E.t); p.tint('pale', .15);
-        around(E, p, 3.9, 4.6, 1.8, 4.05, 7.4, 3.6, E.ease(u), 54); }
+      (E, u, s) => { E.only('city'); world(E, E.t, .95); sweat(E, E.t, .4);
+        const k = E.ss(.3, 1.1, s), p = P(0, 0, 0); p.mix([['slump', 1 - k], ['sit', k]], E.t, 1); crush(p, .5 + k * .5); p.face('pain', E.t); p.tint('pale', .4);
+        around(E, p, 1.9, 4.4, 1.7, 2.05, 6, 3, E.ease(u), 52); if (s > 1) E.shake = .3 * Math.exp(-(s - 1) * 6); }
     ]
   ];
   return { setup, beats };
