@@ -1,0 +1,71 @@
+{
+ "title": "What If You Were Born In 1800? \ud83d\udd6f\ufe0f",
+ "clock": {
+  "label": "Your age",
+  "mode": "age"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you were born",
+    "in the year 1800?"
+   ],
+   "text": "What if you were born in the year 1800?",
+   "time": 0
+  },
+  {
+   "stamp": "Age 1",
+   "time": 1,
+   "text": "You are born. Nowhere on Earth has a life expectancy past 40.",
+   "stat": "No country above 40 years"
+  },
+  {
+   "stamp": "Age 5",
+   "time": 5,
+   "text": "About 43 percent of babies born in 1800 never reach this birthday.",
+   "stat": {
+    "label": "Die before age 5",
+    "from": 0,
+    "to": 43,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "Age 9",
+   "time": 9,
+   "text": "At nine you work the mill. The law caps your day at 12 hours.",
+   "stat": "12-hour day, age 9"
+  },
+  {
+   "stamp": "Age 20",
+   "time": 20,
+   "text": "Smallpox finds you. The severe kind kills about 30 percent of those it infects.",
+   "stat": {
+    "label": "Smallpox deaths",
+    "from": 0,
+    "to": 30,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "Age 46",
+   "time": 46,
+   "text": "You turn 46 before surgery stops hurting. Ether arrives in 1846.",
+   "stat": "First anaesthesia: 1846"
+  },
+  {
+   "stamp": "Age 60",
+   "time": 60,
+   "text": "Reaching five made sixty a coin flip. Half your friends never got here.",
+   "stat": "50:50 chance of age 60"
+  },
+  {
+   "stamp": "Age 83",
+   "time": 83,
+   "timeText": "83",
+   "text": "At 83, the cholera germ is found. You lived your life before germ theory.",
+   "stat": "Germ proven in 1883"
+  }
+ ]
+}

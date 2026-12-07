@@ -1,0 +1,21 @@
+{
+  "title": "What If Gravity Doubled? 🪨",
+  "clock": {"label": "Time at 2 g"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if gravity", "suddenly doubled?"], "text": "What if gravity suddenly doubled?", "time": 0},
+    {"stamp": "1 second", "time": 1, "text": "Everything weighs double. A 70 kilo body now presses down with 140.",
+     "stat": {"label": "Your weight", "from": 70, "to": 140, "unit": "kg-force"}},
+    {"stamp": "6 seconds", "time": 6, "text": "Blood sinks to your feet. Every extra g strips 22 millimetres of pressure from your brain.",
+     "stat": {"label": "Pressure at brain", "from": 78, "to": 56, "unit": "mmHg"}},
+    {"stamp": "1 minute", "time": 60, "text": "Your heart fights back. In centrifuges at 2 g, 62 beats a minute became 90.",
+     "stat": {"label": "Heart rate", "from": 62, "to": 90, "unit": "bpm"}},
+    {"stamp": "10 minutes", "time": 600, "text": "Every beat moves less: at 2 g, stroke volume fell by up to 39 millilitres.",
+     "stat": "Stroke volume -39 mL"},
+    {"stamp": "1 day", "time": 86400, "text": "The base of each lung is squeezed shut, so air and blood stop meeting properly.",
+     "stat": "Lung bases collapse"},
+    {"stamp": "1 month", "time": 2592000, "text": "Your spine never unloads. A sideways fall now reaches the force that snaps a hip.",
+     "stat": "7,200 N breaks a femur"},
+    {"stamp": "Years later", "time": 315576000, "timeText": "10 YR +", "text": "Bodies do adapt: five weeks of centrifuge training raised g tolerance 13 percent.",
+     "stat": {"label": "G tolerance", "from": 0, "to": 13, "unit": "%"}}
+  ]
+}

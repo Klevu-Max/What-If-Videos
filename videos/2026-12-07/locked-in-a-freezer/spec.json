@@ -1,0 +1,21 @@
+{
+  "title": "What If You Were Locked In A Freezer? ❄️",
+  "clock": {"label": "Time in the freezer"},
+  "beats": [
+    {"hook": true, "hookLines": ["What if you were locked", "in a walk-in freezer?"], "text": "What if you were locked in a walk-in freezer?", "time": 0},
+    {"stamp": "10 seconds", "time": 10, "text": "The door seals behind you. The air in here is held at minus 18 degrees.",
+     "stat": {"label": "Air", "from": 20, "to": -18, "unit": "°C"}},
+    {"stamp": "2 minutes", "time": 120, "text": "Your blood pulls back from your skin, and shivering starts stacking up heat.",
+     "stat": {"label": "Heat output", "from": 1, "to": 4.9, "unit": "x resting", "dec": 1}},
+    {"stamp": "30 minutes", "time": 1800, "text": "The fans keep that air moving, so bare skin can freeze in about 30 minutes.",
+     "stat": "Frostbite in 30 min"},
+    {"stamp": "2.5 hours", "time": 9000, "text": "One worker spent two and a half hours in here in a t-shirt, and was carried out.",
+     "stat": "2.5 hours: survived"},
+    {"stamp": "6 hours", "time": 21600, "text": "At 34 degrees your speech slurs and your memory drops. A manager died at six hours.",
+     "stat": {"label": "Core temp", "from": 37, "to": 34, "unit": "°C", "dec": 1}},
+    {"stamp": "10 hours", "time": 36000, "text": "Below 31 degrees the shivering quits for good. Below 28, so does your consciousness.",
+     "stat": {"label": "Core temp", "from": 34, "to": 28, "unit": "°C", "dec": 1}},
+    {"stamp": "13 hours", "time": 46800, "timeText": "13 HR", "text": "A kitchen worker was found after 13 hours, her knuckles worn raw from knocking.",
+     "stat": "13 hours: fatal"}
+  ]
+}

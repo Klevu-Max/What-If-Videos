@@ -1,0 +1,83 @@
+{
+ "title": "What If You Fell Into A Crevasse? \ud83e\uddca",
+ "clock": {
+  "label": "Time in the crevasse"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you fell into",
+    "a glacier crevasse?"
+   ],
+   "text": "What if you fell into a glacier crevasse?",
+   "time": 0
+  },
+  {
+   "stamp": "2 seconds",
+   "time": 2,
+   "text": "A snow bridge gives way. Swiss winter falls average 15 metres deep.",
+   "stat": {
+    "label": "Fall depth",
+    "from": 0,
+    "to": 15,
+    "unit": "m"
+   }
+  },
+  {
+   "stamp": "1 minute",
+   "time": 60,
+   "text": "You survive it: over half of victims are barely hurt. Now you are wedged.",
+   "stat": "55% barely injured"
+  },
+  {
+   "stamp": "3 minutes",
+   "time": 180,
+   "text": "Hanging still in a harness, blood pools in your legs. People faint in minutes.",
+   "stat": "Faint in 2 to 30 min"
+  },
+  {
+   "stamp": "30 minutes",
+   "time": 1800,
+   "text": "Both walls touch you, and they sit near zero. Ice drains heat, not air.",
+   "stat": "Walls near 0 \u00b0C"
+  },
+  {
+   "stamp": "2 hours",
+   "time": 7200,
+   "text": "Shivering burns almost five times your resting heat, and it is losing.",
+   "stat": {
+    "label": "Heat output",
+    "from": 1,
+    "to": 4.9,
+    "unit": "x resting",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "6 hours",
+   "time": 21600,
+   "text": "Below 32 degrees your shivering fades and your thinking blurs.",
+   "stat": {
+    "label": "Core temp",
+    "from": 37,
+    "to": 32,
+    "unit": "\u00b0C",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "16 hours",
+   "time": 57600,
+   "timeText": "16 HR",
+   "text": "One climber was cut out of Denali ice after 16 hours at 26 degrees.",
+   "stat": {
+    "label": "Core temp",
+    "from": 32,
+    "to": 26,
+    "unit": "\u00b0C",
+    "dec": 1
+   }
+  }
+ ]
+}
