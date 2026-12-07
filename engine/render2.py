@@ -17,11 +17,42 @@ FPS, SR = 30, 48000
 rng = np.random.default_rng(7)
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+_UNITS = [  # written unit -> (one, many); longest first
+    ("km/h", "kilometer per hour", "kilometers per hour"), ("m/s", "meter per second", "meters per second"), ("mph", "mile per hour", "miles per hour"),
+    ("mmHg", "millimeter of mercury", "millimeters of mercury"), ("bpm", "beat per minute", "beats per minute"),
+    ("km", "kilometer", "kilometers"), ("cm", "centimeter", "centimeters"), ("mm", "millimeter", "millimeters"), ("kg", "kilogram", "kilograms"),
+    ("mL", "milliliter", "milliliters"), ("ml", "milliliter", "milliliters"), ("ft", "foot", "feet"), ("lb", "pound", "pounds"),
+    ("m", "meter", "meters"), ("g", "gee", "gee")]  # "2 g" means gravity in these videos; write "grams" in full
+_YEAR_BEFORE = (r"(?:in|year|since|until|till|by|before|after|around|early|late|of|from|to|and|the|summer|winter|spring|fall|autumn|"
+                r"january|february|march|april|may|june|july|august|september|october|november|december|\d{1,2},)")
+
+
+def _two(n):
+    return _ONES[n] if n < 20 else _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+
+
+def year_words(y):
+    """1800 -> eighteen hundred, 1846 -> eighteen forty six, 1905 -> nineteen oh five, 2004 -> two thousand four."""
+    hi, lo = divmod(y, 100)
+    if 2000 <= y <= 2009: return "two thousand" + ("" if lo == 0 else " " + _ONES[lo])
+    return _two(hi) + " " + ("hundred" if lo == 0 else "oh " + _ONES[lo] if lo < 10 else _two(lo))
+
+
 def spoken(s):
-    s = re.sub(r"(\d),(\d{3})", r"\1\2", s)
-    s = re.sub(r"(\d)\s?km/h", r"\1 kilometers per hour", s)
-    s = re.sub(r"(\d)\s?km\b", r"\1 kilometers", s)
-    return s.replace("°C", " degrees Celsius").replace("%", " percent").replace("’", "'")
+    """The text the narrator reads: years, units and symbols written out so they are pronounced properly."""
+    dec = lambda m: year_words(int(m[1])) + "s"
+    s = re.sub(r"\b(1[1-9]\d0|20\d0)s\b", lambda m: re.sub(r"ys$", "ies", dec(m)), s)  # the 1800s, the 1960s
+    unit = r"(?!\s*(?:%|°|(?:km/h|m/s|mph|km|cm|mm|kg|mL|ml|ft|lb|m|g)\b|(?:kilo|centi|milli|meter|metre|mile|feet|foot|degree|percent|people|year|day|hour|minute|second|time|pound|calorie|liter|ton)))"
+    s = re.sub(r"(?i)\b(" + _YEAR_BEFORE + r"\s+)(1[1-9]\d\d|20\d\d)\b(?![,.]\d)" + unit, lambda m: m[1] + year_words(int(m[2])), s)
+    s = re.sub(r"(?<=\d),(?=\d{3})", "", s)
+    s = re.sub(r"(^|\s)[-−](?=\d)", r"\1minus ", s)
+    s = re.sub(r"(\d)\s?°\s?([CF])\b", lambda m: m[1] + " degrees " + {"C": "Celsius", "F": "Fahrenheit"}[m[2]], s)
+    s = re.sub(r"\b1 degrees\b", "1 degree", s)
+    for u, one, many in _UNITS:
+        s = re.sub(r"(?<![\d.])(\d+(?:\.\d+)?)\s?" + re.escape(u) + r"(?![\w/])", lambda m: m[1] + " " + (one if m[1] == "1" else many), s)
+    return s.replace("°C", " degrees Celsius").replace("°F", " degrees Fahrenheit").replace("%", " percent").replace("’", "'")
 
 
 def _trim(a):
@@ -57,6 +88,9 @@ def narrate(beats):
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(MODEL_DIR, "kokoro-v1.0.onnx"), os.path.join(MODEL_DIR, "voices-v1.0.bin"))
     clips, t = [], 0.25
+    print("PRONUNCIATION CHECK (what the narrator will say):")
+    for b in beats:
+        say = spoken(b["text"]); print("  -", say, "\n     /" + k.tokenizer.phonemize(say, "en-gb") + "/")
     for i, b in enumerate(beats):
         b["t0"], words, start = t, [], t
         for ph in [p for p in re.split(r"(?<=[,.;:?!])\s+", b["text"].strip()) if p]:

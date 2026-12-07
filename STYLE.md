@@ -131,6 +131,17 @@ Look and quality rules:
 - Keep the subject between 22% and 62% of the frame height and away from the clock panel (left side, 28-42% height)
   and the red stamp (top center, 13-22%). Captions sit at 66%.
 
+## Narrator pronunciation (owner request 2026-12-07, required in every video)
+
+A viewer pointed out that the narrator said "one thousand eight hundred" for the year 1800. Everything must be pronounced right.
+
+- `spoken()` in `engine/render2.py` writes out years (1800 = "eighteen hundred"), units and symbols before the voice reads them.
+- Every render prints a "PRONUNCIATION CHECK": the exact words and their phonetics. In the stills step, **read every line**
+  (do not cut it off with `tail`) and check years, numbers, units, minus signs, abbreviations, place names, people's names,
+  scientific words, and words with two pronunciations (lead, wind, live, tear, close).
+- If anything would sound wrong, fix it before the full render: add a rule to `spoken()`, or reword the narration.
+  Look up names and scientific words you are not sure about.
+
 ## Checking a video before it is used (required)
 
 1. `WHATIF_FRAMES=<14-16 frame numbers across all shots> python3 engine/render2.py spec.json scene.js out.mp4`
