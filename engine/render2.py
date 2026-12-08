@@ -107,6 +107,58 @@ def narrate(beats):
     return clips, t
 
 
+def _tok(w):
+    return re.sub(r"[^A-Za-z0-9%\u00b0']", "", w)
+
+
+def external(spec, beats):
+    """Narration from a premium TTS file (spec.narration = {audio, words}) with its word timings."""
+    nar = spec["narration"]
+    a, sr = sf.read(nar["audio"], always_2d=True); a = a.mean(1)
+    if sr != SR: a = resample_poly(a, SR, sr)
+    ws = [w for w in json.load(open(nar["words"])) if not (w["text"].startswith("[") or w["text"].endswith("]")) and _tok(w["text"])]
+    i = 0
+    for b in beats:
+        n = len([x for x in re.sub(r"\[[^\]]*\]", "", b["text"]).split() if _tok(x)])
+        b["words"] = [[re.sub(r"^[^\w$]+|[.,!?;:\u2014\u2026]+$", "", w["text"]), w["start"], w["end"]] for w in ws[i:i + n]]
+        b["t0"] = max(0.0, ws[i]["start"] - 0.15); i += n
+    assert i == len(ws), f"word count mismatch: script {i} vs audio {len(ws)}"
+    beats[0]["t0"] = 0.0
+    T = ws[-1]["end"] + 1.2
+    for j, b in enumerate(beats): b["t1"] = beats[j + 1]["t0"] if j + 1 < len(beats) else T
+    voice = np.zeros(int(T * SR) + SR); voice[:len(a)] += a[:len(voice)]
+    return voice / (np.abs(voice).max() or 1) * 0.92, T
+
+
+def synth_bright(beats, T, cut_times):
+    """Upbeat bed for build videos: plucky major chords, soft kick, claps, pops on every cut."""
+    n = int(T * SR) + SR; tt = np.arange(n) / SR; out = np.zeros(n)
+    bpm = 112; q = 60 / bpm; e8 = q / 2
+    prog = [(261.6, 329.6, 392.0), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7)]  # C Am F G
+    for k, t0 in enumerate(np.arange(0, T, e8)):
+        ch = prog[int(t0 / (q * 4)) % 4]; f = ch[k % 3] * (2 if k % 4 == 3 else 1)
+        i0 = int(t0 * SR); L = int(0.28 * SR); x = np.arange(L) / SR
+        pl = (np.sin(2 * np.pi * f * x) + .3 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 14) * 0.06
+        out[i0:i0 + L] += pl[: n - i0]
+    for k, t0 in enumerate(np.arange(0, T, q)):
+        ch = prog[int(t0 / (q * 4)) % 4]; i0 = int(t0 * SR)
+        L = int(0.3 * SR); x = np.arange(L) / SR
+        kick = np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-x * 35)) / SR) * np.exp(-x * 11) * 0.3
+        out[i0:i0 + L] += kick[: n - i0]
+        Lb = int(q * SR); xb = np.arange(Lb) / SR
+        bass = np.sin(2 * np.pi * ch[0] / 2 * xb) * np.exp(-xb * 4) * 0.09
+        out[i0:i0 + Lb] += bass[: n - i0]
+        if k % 2 == 1:
+            Lc = int(0.12 * SR); cl = sosfilt(butter(2, [900, 3000], "band", fs=SR, output="sos"), rng.standard_normal(Lc)) * np.exp(-np.arange(Lc) / SR * 40) * 0.12
+            out[i0:i0 + Lc] += cl[: n - i0]
+    for c in cut_times:  # bubbly pop on each cut
+        i0 = int(c * SR); L = int(0.12 * SR); x = np.arange(L) / SR
+        pop = np.sin(2 * np.pi * np.cumsum(400 + 900 * x / 0.12) / SR) * np.exp(-x * 30) * 0.12
+        out[i0:i0 + L] += pop[: n - i0]
+    out *= np.clip((T - tt) / 0.8, 0, 1)
+    return out
+
+
 def synth_audio(beats, T, cut_times):
     n = int(T * SR) + SR
     tt = np.arange(n) / SR
@@ -155,12 +207,16 @@ def synth_audio(beats, T, cut_times):
 def main():
     spec = json.load(open(SPEC))
     beats = spec["beats"]
-    clips, T = narrate(beats)
-    voice = np.zeros(int(T * SR) + SR)
-    for t0, a in clips:
-        i0 = int(t0 * SR); voice[i0:i0 + len(a)] += a
-    voice = voice / (np.abs(voice).max() or 1) * 0.92
-    TLd = {"T": T, "clock": spec.get("clock"), "beats": [{k: b.get(k) for k in ("t0", "t1", "stamp", "sub", "text", "words", "hook", "hookLines", "meter", "time", "timeText", "stat")} for b in beats]}
+    if spec.get("narration"):
+        voice, T = external(spec, beats)
+    else:
+        clips, T = narrate(beats)
+        voice = np.zeros(int(T * SR) + SR)
+        for t0, a in clips:
+            i0 = int(t0 * SR); voice[i0:i0 + len(a)] += a
+        voice = voice / (np.abs(voice).max() or 1) * 0.92
+    TLd = {"T": T, "clock": spec.get("clock"), "style": spec.get("style"), "follow": spec.get("follow_at"),
+           "beats": [{k: b.get(k) for k in ("t0", "t1", "stamp", "sub", "text", "words", "hook", "hookLines", "meter", "time", "timeText", "stat", "labels")} for b in beats]}
 
     tmp = tempfile.mkdtemp()
     silent = os.path.join(tmp, "v.mp4")
@@ -196,10 +252,7 @@ def main():
         if errs: raise SystemExit("page error: " + errs[0])
         nshots = pg.evaluate("SCENE.beats.map(b=>b.length)")
         assert len(nshots) == len(beats), f"scene has {len(nshots)} beats, spec has {len(beats)}"
-        cut_times = []
-        for i, bb in enumerate(beats):
-            d = (bb["t1"] - bb["t0"]) / nshots[i]
-            cut_times += [bb["t0"] + k * d for k in range(nshots[i]) if bb["t0"] + k * d > 0.1]
+        cut_times = pg.evaluate("cutTimes()")
         nfr = int(np.ceil(T * FPS))
         only = os.environ.get("WHATIF_FRAMES")  # e.g. "30,200,400" to render stills only
         if only:
@@ -219,7 +272,7 @@ def main():
         ff.stdin.close(); ff.wait(); b.close()
         if errs: raise SystemExit("page error during render: " + errs[0])
 
-    bed = synth_audio(beats, T, cut_times)
+    bed = (synth_bright if spec.get("music") == "bright" else synth_audio)(beats, T, cut_times)
     m = min(len(bed), len(voice))
     duck = 1 - 0.45 * np.convolve((np.abs(voice[:m]) > 0.02).astype(float), np.ones(4800) / 4800, "same")
     mix = bed[:m] * duck * 0.75 + voice[:m]

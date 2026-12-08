@@ -1,0 +1,171 @@
+{
+ "style": "build",
+ "music": "bright",
+ "follow_at": 0.55,
+ "beats": [
+  {
+   "text": "[excited] Your friend Jacob tapes forty soda bottles together in your backyard. Boom, he has a ROCKET! He lights it... [pause] and it flies straight into your neighbor's pool. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "ROCKET?",
+     "color": "gold",
+     "word": "ROCKET"
+    },
+    {
+     "text": "SPLASH",
+     "color": "red",
+     "word": "pool"
+    }
+   ]
+  },
+  {
+   "text": "[excited] So he builds a real engine that burns fuel and oxygen together. [confidently] This is a combustion chamber. [nervous] But it gets so hot... the engine starts melting itself.",
+   "labels": [
+    {
+     "text": "COMBUSTION CHAMBER",
+     "color": "gold",
+     "word": "combustion"
+    },
+    {
+     "text": "MELTING",
+     "color": "red",
+     "word": "melting"
+    }
+   ]
+  },
+  {
+   "text": "[excited] So he pumps freezing cold fuel through tiny pipes inside the walls before he burns it. This is regenerative cooling. [laughs] The fuel is literally the air conditioning.",
+   "labels": [
+    {
+     "text": "REGENERATIVE COOLING",
+     "color": "gold",
+     "word": "regenerative"
+    },
+    {
+     "text": "ENGINE SAVED",
+     "color": "green",
+     "word": "literally"
+    }
+   ]
+  },
+  {
+   "text": "[sarcastic] But the flames spray out in every direction. It's basically a really expensive leaf blower.",
+   "labels": [
+    {
+     "text": "NO THRUST",
+     "color": "red",
+     "word": "flames"
+    }
+   ]
+  },
+  {
+   "text": "[excited] So he adds a giant bell to the bottom that pushes all the gas one way. This is a nozzle. [excited] And finally... it lifts off!",
+   "labels": [
+    {
+     "text": "NOZZLE",
+     "color": "gold",
+     "word": "nozzle"
+    },
+    {
+     "text": "LIFTOFF",
+     "color": "green",
+     "word": "lifts"
+    }
+   ]
+  },
+  {
+   "text": "[nervous] But it starts tipping over... and heading straight for your house.",
+   "labels": [
+    {
+     "text": "OFF COURSE",
+     "color": "red",
+     "word": "tipping"
+    }
+   ]
+  },
+  {
+   "text": "[excited] So he puts the engine on a hinge so it can steer itself. This is thrust vectoring. Now it flies perfectly straight.",
+   "labels": [
+    {
+     "text": "THRUST VECTORING",
+     "color": "gold",
+     "word": "thrust"
+    }
+   ]
+  },
+  {
+   "text": "[sighs] But halfway up, it runs out of fuel. All those empty tanks are just dead weight.",
+   "labels": [
+    {
+     "text": "FUEL 0%",
+     "color": "red",
+     "word": "fuel"
+    }
+   ]
+  },
+  {
+   "text": "[excited] So he stacks two rockets on top of each other. When the bottom one runs dry, it drops off. This is staging. And the top one shoots into SPACE!",
+   "labels": [
+    {
+     "text": "STAGING",
+     "color": "gold",
+     "word": "staging"
+    },
+    {
+     "text": "SPACE",
+     "color": "green",
+     "word": "SPACE"
+    }
+   ]
+  },
+  {
+   "text": "[nervous] But coming back down, it hits the air so fast the capsule glows like a meteor.",
+   "labels": [
+    {
+     "text": "1,600\u00b0C",
+     "color": "red",
+     "word": "glows"
+    }
+   ]
+  },
+  {
+   "text": "[confidently] So he covers the bottom in a shield that slowly burns away and carries the heat with it. This is an ablative heat shield.",
+   "labels": [
+    {
+     "text": "HEAT SHIELD",
+     "color": "gold",
+     "word": "ablative"
+    }
+   ]
+  },
+  {
+   "text": "[excited] Then the parachutes pop open, and it splashes down gently... [pause] right in your neighbor's pool. [laughs] Again.",
+   "labels": [
+    {
+     "text": "PARACHUTES",
+     "color": "green",
+     "word": "parachutes"
+    },
+    {
+     "text": "AGAIN",
+     "color": "red",
+     "word": "Again"
+    }
+   ]
+  },
+  {
+   "text": "[warmly] Great job, Jacob. You built a rocket.",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

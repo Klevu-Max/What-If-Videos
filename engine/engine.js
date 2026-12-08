@@ -75,7 +75,48 @@ function groupsOf(words) { // 1-3 words per caption chunk, ~18 characters max
   for (const w of words) { const len = cur.map(c => c[0]).join(' ').length + w[0].length; if (cur.length && (cur.length >= 3 || len > 18)) { out.push(cur); cur = []; } cur.push(w); }
   if (cur.length) out.push(cur); return out;
 }
+/* ---------- build style: one big word at a time, colored term labels, follow pop-up ---------- */
+const LCOL = { gold: ['#FFC21A', '#1a1200'], red: ['#E5322D', '#fff'], green: ['#22B14C', '#fff'], blue: ['#2F7BFF', '#fff'] };
+const norm = w => String(w).toLowerCase().replace(/[^a-z0-9]/g, '');
+function drawWord(beat, t) {
+  const ws = beat.words || []; let wi = -1;
+  for (let i = 0; i < ws.length; i++) if (t >= ws[i][1] - 0.03) wi = i;
+  if (wi < 0 || t > ws[wi][2] + 0.35) return;
+  const w = ws[wi][0].toUpperCase(), pop = E.cl((t - ws[wi][1] + .03) / .1, 0, 1), sc = .7 + .3 * E.easeOut(pop) + .06 * Math.sin(pop * Math.PI);
+  g2.save(); g2.translate(W / 2, H * .63); g2.scale(sc, sc);
+  let fs = 132; g2.font = `900 ${fs}px Mont`; const tw = g2.measureText(w).width; if (tw > W * .86) { fs = Math.floor(fs * W * .86 / tw); g2.font = `900 ${fs}px Mont`; }
+  g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.shadowColor = 'rgba(0,0,0,.5)'; g2.shadowBlur = 20;
+  outlined(w, 0, 0, '#fff', '#000', 20); g2.restore();
+}
+function drawLabels(beat, t) {
+  const L = beat.labels; if (!L) return;
+  let cur = null, st = 0;
+  for (const l of L) {
+    const w = (beat.words || []).find(x => norm(x[0]) === norm(l.word));
+    const at = w ? w[1] : beat.t0 + (l.at || 0);
+    if (t >= at - .02) { cur = l; st = at; }
+  }
+  if (!cur) return;
+  const age = t - st, k = E.cl(age / .22, 0, 1), sc = k < 1 ? E.easeOut(k) * (1 + .18 * Math.sin(k * Math.PI)) : 1;
+  const [bg, fg] = LCOL[cur.color] || LCOL.gold;
+  g2.save(); g2.translate(W / 2, H * .2); g2.rotate((cur.color === 'red' ? -.035 : .025) * (1 - .3 * k)); g2.scale(sc, sc);
+  let fs = 92; g2.font = `900 ${fs}px Mont`; let tw = g2.measureText(cur.text).width; if (tw > W * .8) { fs = Math.floor(fs * W * .8 / tw); g2.font = `900 ${fs}px Mont`; tw = g2.measureText(cur.text).width; }
+  const h = fs * 1.5; g2.shadowColor = 'rgba(0,0,0,.35)'; g2.shadowBlur = 24; g2.shadowOffsetY = 8;
+  g2.fillStyle = bg; rr(-tw / 2 - 44, -h / 2, tw + 88, h, h * .3); g2.fill();
+  g2.shadowColor = 'transparent'; g2.lineWidth = 7; g2.strokeStyle = 'rgba(0,0,0,.85)'; g2.stroke();
+  g2.fillStyle = fg; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(cur.text, 0, fs * .06); g2.restore();
+}
+function drawFollow(t) {
+  if (TL.follow == null) return; const t0 = TL.follow * TL.T, age = t - t0; if (age < 0 || age > 2.6) return;
+  const k = E.easeOut(E.cl(age / .25, 0, 1)) * (1 - E.cl((age - 2.3) / .3, 0, 1)), done = age > 1.3;
+  g2.save(); g2.globalAlpha = k; g2.translate(W / 2, H * .83 + 60 * (1 - k)); const tap = Math.exp(-Math.pow((age - 1.25) / .08, 2));
+  g2.scale(1 - .08 * tap, 1 - .08 * tap);
+  g2.shadowColor = 'rgba(0,0,0,.4)'; g2.shadowBlur = 24; g2.fillStyle = done ? '#2b2b2b' : '#FE2C55'; rr(-230, -62, 460, 124, 62); g2.fill(); g2.shadowColor = 'transparent';
+  g2.fillStyle = '#fff'; g2.font = '900 60px Mont'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(done ? '\u2713 FOLLOWING' : '+ FOLLOW', 0, 4);
+  g2.restore();
+}
 function drawCaption(beat, t) {
+  if (TL.style === 'build') return drawWord(beat, t);
   if (beat.hook || !beat.words || !beat.words.length) return;
   const gs = groupsOf(beat.words); let gi = -1;
   for (let i = 0; i < gs.length; i++) if (t >= gs[i][0][1] - 0.02) gi = i;
@@ -198,11 +239,30 @@ function drawClock(beat, t) {
 }
 /* ---------- per-frame ---------- */
 let lastShot = -1, punch = 0;
+/* Shot start times for a beat. Even split by default; SCENE.cuts[bi] = ['word', ...] cuts at those spoken words
+   (one per shot after the first, matched in order), so action can land exactly on the narration. */
+const _starts = {};
+function wordTime(b, word, from) {
+  const ws = b.words || [];
+  for (let i = from || 0; i < ws.length; i++) if (norm(ws[i][0]) === norm(word)) return [ws[i][1], i];
+  return null;
+}
+E.word = (bi, word, nth) => { const b = TL.beats[bi]; let r = null, f = 0; for (let k = 0; k <= (nth || 0); k++) { r = wordTime(b, word, f); if (!r) return b.t0; f = r[1] + 1; } return r[0]; };
+function shotStarts(bi) {
+  if (_starts[bi]) return _starts[bi];
+  const b = TL.beats[bi], n = SCENE.beats[bi].length, C = SCENE.cuts && SCENE.cuts[bi];
+  let st = [];
+  if (C && C.length === n - 1) { st = [b.t0]; let f = 0; for (const w of C) { const r = wordTime(b, w, f); if (!r) { st = null; break; } st.push(r[0] - 0.08); f = r[1] + 1; } }
+  if (!st || !st.length) { st = []; for (let k = 0; k < n; k++) st.push(b.t0 + k * (b.t1 - b.t0) / n); }
+  return (_starts[bi] = st);
+}
+function cutTimes() { const o = []; TL.beats.forEach((b, i) => shotStarts(i).forEach(x => { if (x > .1) o.push(x); })); return o; }
 function shotAt(t) {
   const B = TL.beats; let bi = B.length - 1;
   for (let i = 0; i < B.length; i++) if (t < B[i].t1) { bi = i; break; }
-  const b = B[bi], shots = SCENE.beats[bi], n = shots.length, d = (b.t1 - b.t0) / n;
-  const k = Math.min(n - 1, Math.floor(Math.max(0, t - b.t0) / d)), s0 = b.t0 + k * d;
+  const b = B[bi], shots = SCENE.beats[bi], st = shotStarts(bi);
+  let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i]) k = i;
+  const s0 = st[k], s1 = k + 1 < st.length ? st[k + 1] : b.t1, d = Math.max(.05, s1 - s0);
   return { bi, b, k, fn: shots[k], u: E.cl((t - s0) / d, 0, 1), s: t - s0, id: bi * 10 + k, dur: d };
 }
 function frame(t) {
@@ -230,6 +290,7 @@ function frame(t) {
   cam.fov = fov0;
   g2.globalAlpha = 1; g2.shadowBlur = 0; g2.drawImage(R.domElement, 0, 0, W, H);
   drawStamp(sh.b, t, extra); if (!drawClock(sh.b, t)) drawMeter(sh.b, t); drawCaption(sh.b, t);
+  if (TL.style === 'build') { drawLabels(sh.b, t); drawFollow(t); }
   return oc;
 }
 function frameJPEG(t) { return frame(t).toDataURL('image/jpeg', .92).slice(23); }
