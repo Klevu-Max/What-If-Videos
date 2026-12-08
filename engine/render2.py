@@ -272,10 +272,24 @@ def main():
         ff.stdin.close(); ff.wait(); b.close()
         if errs: raise SystemExit("page error during render: " + errs[0])
 
-    bed = (synth_bright if spec.get("music") == "bright" else synth_audio)(beats, T, cut_times)
+    mf = spec.get("music_file")
+    if mf:  # a real music track: loop it to length, fade out, add soft pops on cuts, duck under the voice
+        mu, msr = sf.read(mf, always_2d=True); mu = mu.mean(1)
+        if msr != SR: mu = resample_poly(mu, SR, msr)
+        need = int(T * SR) + SR; reps = int(np.ceil(need / len(mu))); bed = np.tile(mu, reps)[:need]
+        bed = bed / (np.abs(bed).max() or 1) * 0.5
+        tt = np.arange(need) / SR; bed *= np.clip((T - tt) / 1.2, 0, 1) * np.clip(tt / .3, 0, 1)
+        for c in cut_times:
+            i0 = int(c * SR); L = int(0.1 * SR); x = np.arange(L) / SR
+            pop = np.sin(2 * np.pi * np.cumsum(500 + 1000 * x / 0.1) / SR) * np.exp(-x * 35) * 0.07
+            bed[i0:i0 + L] += pop[: need - i0]
+        gain, depth = float(spec.get("music_gain", 0.32)), 0.5
+    else:
+        bed = (synth_bright if spec.get("music") == "bright" else synth_audio)(beats, T, cut_times)
+        gain, depth = 0.75, 0.45
     m = min(len(bed), len(voice))
-    duck = 1 - 0.45 * np.convolve((np.abs(voice[:m]) > 0.02).astype(float), np.ones(4800) / 4800, "same")
-    mix = bed[:m] * duck * 0.75 + voice[:m]
+    duck = 1 - depth * np.convolve((np.abs(voice[:m]) > 0.02).astype(float), np.ones(4800) / 4800, "same")
+    mix = bed[:m] * duck * gain + voice[:m]
     mix = mix[: int(T * SR)]
     mix /= max(1.0, np.abs(mix).max() / 0.97)
     wav = os.path.join(tmp, "a.wav"); sf.write(wav, np.stack([mix, mix], 1), SR)

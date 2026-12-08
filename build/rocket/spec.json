@@ -4,7 +4,7 @@
  "follow_at": 0.55,
  "beats": [
   {
-   "text": "[excited] Your friend Jacob tapes forty soda bottles together in your backyard. Boom, he has a ROCKET! He lights it... [pause] and it flies straight into your neighbor's pool. [sighs] Jacob. Come on, bro.",
+   "text": "[casually] Your friend Jacob tapes forty soda bottles together in your backyard. Boom, he has a rocket. He lights it... [pause] and it flies straight into your neighbor's pool. [sighs] Jacob. Come on, bro.",
    "labels": [
     {
      "text": "ROCKET?",
@@ -19,7 +19,7 @@
    ]
   },
   {
-   "text": "[excited] So he builds a real engine that burns fuel and oxygen together. [confidently] This is a combustion chamber. [nervous] But it gets so hot... the engine starts melting itself.",
+   "text": "So he builds a real engine that burns fuel and oxygen together. This is a combustion chamber. But it gets so hot... the engine starts melting itself.",
    "labels": [
     {
      "text": "COMBUSTION CHAMBER",
@@ -34,7 +34,7 @@
    ]
   },
   {
-   "text": "[excited] So he pumps freezing cold fuel through tiny pipes inside the walls before he burns it. This is regenerative cooling. [laughs] The fuel is literally the air conditioning.",
+   "text": "So he pumps freezing cold fuel through tiny pipes inside the walls before he burns it. This is regenerative cooling. [chuckles] The fuel is literally the air conditioning.",
    "labels": [
     {
      "text": "REGENERATIVE COOLING",
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "text": "[sarcastic] But the flames spray out in every direction. It's basically a really expensive leaf blower.",
+   "text": "[dryly] But the flames spray out in every direction. It's basically a really expensive leaf blower.",
    "labels": [
     {
      "text": "NO THRUST",
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "text": "[excited] So he adds a giant bell to the bottom that pushes all the gas one way. This is a nozzle. [excited] And finally... it lifts off!",
+   "text": "So he adds a giant bell to the bottom that pushes all the gas one way. This is a nozzle. And finally... it lifts off.",
    "labels": [
     {
      "text": "NOZZLE",
@@ -74,7 +74,7 @@
    ]
   },
   {
-   "text": "[nervous] But it starts tipping over... and heading straight for your house.",
+   "text": "But it starts tipping over... and heading straight for your house.",
    "labels": [
     {
      "text": "OFF COURSE",
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "text": "[excited] So he puts the engine on a hinge so it can steer itself. This is thrust vectoring. Now it flies perfectly straight.",
+   "text": "So he puts the engine on a hinge so it can steer itself. This is thrust vectoring. Now it flies perfectly straight.",
    "labels": [
     {
      "text": "THRUST VECTORING",
@@ -104,7 +104,7 @@
    ]
   },
   {
-   "text": "[excited] So he stacks two rockets on top of each other. When the bottom one runs dry, it drops off. This is staging. And the top one shoots into SPACE!",
+   "text": "So he stacks two rockets on top of each other. When the bottom one runs dry, it drops off. This is staging. And the top one shoots into space.",
    "labels": [
     {
      "text": "STAGING",
@@ -119,7 +119,7 @@
    ]
   },
   {
-   "text": "[nervous] But coming back down, it hits the air so fast the capsule glows like a meteor.",
+   "text": "But coming back down, it hits the air so fast the capsule glows like a meteor.",
    "labels": [
     {
      "text": "1,600\u00b0C",
@@ -129,7 +129,7 @@
    ]
   },
   {
-   "text": "[confidently] So he covers the bottom in a shield that slowly burns away and carries the heat with it. This is an ablative heat shield.",
+   "text": "So he covers the bottom in a shield that slowly burns away and carries the heat with it. This is an ablative heat shield.",
    "labels": [
     {
      "text": "HEAT SHIELD",
@@ -139,7 +139,7 @@
    ]
   },
   {
-   "text": "[excited] Then the parachutes pop open, and it splashes down gently... [pause] right in your neighbor's pool. [laughs] Again.",
+   "text": "Then the parachutes pop open, and it splashes down gently... [pause] right in your neighbor's pool. [chuckles] Again.",
    "labels": [
     {
      "text": "PARACHUTES",
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "text": "[warmly] Great job, Jacob. You built a rocket.",
+   "text": "Great job, Jacob. You built a rocket.",
    "labels": [
     {
      "text": "SEND THIS TO JACOB",
@@ -167,5 +167,7 @@
  "narration": {
   "audio": "narration.mp3",
   "words": "words.json"
- }
+ },
+ "music_file": "../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4
 }
