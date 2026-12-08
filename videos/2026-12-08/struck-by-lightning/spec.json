@@ -1,0 +1,75 @@
+{
+ "title": "What If You Got Struck By Lightning? ⚡",
+ "clock": {
+  "label": "Since the strike"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you got struck",
+    "by lightning?"
+   ],
+   "text": "What if you got struck by lightning?",
+   "time": 0
+  },
+  {
+   "stamp": "1 second",
+   "time": 2,
+   "text": "It's over in a split second. More than 10 million volts, mostly flashing over your skin.",
+   "stat": {
+    "label": "Volts",
+    "from": 0,
+    "to": 10,
+    "unit": "million +"
+   }
+  },
+  {
+   "stamp": "10 seconds",
+   "time": 10,
+   "text": "Your heart can stop, then restart by itself. But your breathing may stay stopped.",
+   "stat": "Breathing stopped"
+  },
+  {
+   "stamp": "1 minute",
+   "time": 60,
+   "text": "You're out cold, but you hold no charge. Someone can safely start CPR.",
+   "stat": "CPR can save you"
+  },
+  {
+   "stamp": "10 minutes",
+   "time": 600,
+   "text": "You come round to muffled sound. At least half of victims have a burst eardrum.",
+   "stat": {
+    "label": "Burst eardrum",
+    "from": 0,
+    "to": 50,
+    "unit": "% or more"
+   }
+  },
+  {
+   "stamp": "1 hour",
+   "time": 3600,
+   "text": "You try to move your legs. Nothing happens. Lightning can paralyze you for hours.",
+   "stat": "Temporary paralysis"
+  },
+  {
+   "stamp": "5 hours",
+   "time": 18000,
+   "text": "Within hours, red fern-shaped marks can spread across your skin. They fade within days.",
+   "stat": "Lichtenberg figures"
+  },
+  {
+   "stamp": "Months",
+   "time": 7776000,
+   "text": "About nine in ten people survive. But many are left with pain and memory problems.",
+   "stat": {
+    "label": "Survive",
+    "from": 0,
+    "to": 90,
+    "unit": "%"
+   },
+   "timeText": "MONTHS +"
+  }
+ ]
+}

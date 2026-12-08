@@ -191,7 +191,7 @@ def main():
         pg.add_init_script("window.TL=" + json.dumps(TLd))
         pg.goto("https://v.local/index.html", wait_until="domcontentloaded")
         pg.wait_for_function("typeof SCENE!=='undefined' && typeof frame==='function'", timeout=60000)
-        pg.evaluate("document.fonts.load('900 80px Mont').then(()=>document.fonts.load('80px Anton'))")
+        pg.evaluate("document.fonts.load('800 32px Mont').then(()=>document.fonts.load('900 80px Mont')).then(()=>document.fonts.load('80px Anton'))")
         pg.evaluate("init()")
         if errs: raise SystemExit("page error: " + errs[0])
         nshots = pg.evaluate("SCENE.beats.map(b=>b.length)")

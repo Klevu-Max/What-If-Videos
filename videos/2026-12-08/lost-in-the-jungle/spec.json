@@ -1,0 +1,70 @@
+{
+ "title": "What If You Got Lost In The Amazon Jungle? 🌴",
+ "clock": {
+  "label": "Time lost"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you got lost",
+    "in the Amazon jungle?"
+   ],
+   "text": "What if you got lost in the Amazon jungle?",
+   "time": 0
+  },
+  {
+   "stamp": "1 hour",
+   "time": 3600,
+   "text": "Only about 2% of sunlight reaches the forest floor. Every direction looks the same.",
+   "stat": {
+    "label": "Sunlight",
+    "from": 100,
+    "to": 2,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "12 hours",
+   "time": 43200,
+   "text": "Night falls. It's so humid that your soaked clothes barely dry.",
+   "stat": {
+    "label": "Humidity",
+    "from": 77,
+    "to": 88,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "2 days",
+   "time": 172800,
+   "text": "After two days in wet shoes, your feet can turn white, swollen and painful.",
+   "stat": "Immersion foot"
+  },
+  {
+   "stamp": "Day 4",
+   "time": 316800,
+   "text": "Your food is gone. One real survivor's candy ran out after four days.",
+   "stat": "Food: gone"
+  },
+  {
+   "stamp": "Day 7",
+   "time": 518400,
+   "text": "So you do what she did: follow the water, weak and covered in bites.",
+   "stat": "Follow the water"
+  },
+  {
+   "stamp": "Day 11",
+   "time": 864000,
+   "text": "By day 11, maggots were living in her cuts. Then, by the river, she found a camp.",
+   "stat": "Rescued on day 11"
+  },
+  {
+   "stamp": "Day 19",
+   "time": 1555200,
+   "text": "Another man lasted 19 days alone, until a friend spotted him on the riverbank.",
+   "stat": "19 days alone",
+   "timeText": "DAY 19"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "title": "What If You Were Born On Mars? 👶",
+ "clock": {
+  "label": "Your age",
+  "mode": "age"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you were",
+    "born on Mars?"
+   ],
+   "text": "What if you were born on Mars?",
+   "time": 0
+  },
+  {
+   "stamp": "Age 1",
+   "time": 1,
+   "text": "You could be the first. Nobody knows if humans can have babies there.",
+   "stat": "No one has done it"
+  },
+  {
+   "stamp": "Age 5",
+   "time": 5,
+   "text": "Five years on the open surface would beat an astronaut's career radiation limit.",
+   "stat": {
+    "label": "Radiation",
+    "from": 0,
+    "to": 1.17,
+    "unit": "sieverts",
+    "dec": 2
+   }
+  },
+  {
+   "stamp": "Age 16",
+   "time": 16,
+   "text": "Dust storms can swallow the whole planet. By 16, you've likely lived through two or three.",
+   "stat": "Planet-wide dust storm"
+  },
+  {
+   "stamp": "Age 25",
+   "time": 25,
+   "text": "You grew up in weak gravity, so your bones may never have become as strong.",
+   "stat": {
+    "label": "Gravity",
+    "from": 100,
+    "to": 38,
+    "unit": "% of Earth"
+   }
+  },
+  {
+   "stamp": "Age 40",
+   "time": 40,
+   "text": "Now imagine visiting Earth. You'd feel over two and a half times heavier.",
+   "stat": {
+    "label": "Your weight on Earth",
+    "from": 1,
+    "to": 2.6,
+    "unit": "x",
+    "dec": 1
+   }
+  },
+  {
+   "stamp": "Age 60",
+   "time": 60,
+   "text": "Earth's germs could be dangerous too. Your immune system has never met most of them.",
+   "stat": "No defense to Earth germs"
+  },
+  {
+   "stamp": "Age 80",
+   "time": 80,
+   "text": "At 80, you've lived only 42 Martian years. You may never set foot on Earth.",
+   "stat": "42 Mars years old",
+   "timeText": "AGE 80"
+  }
+ ]
+}

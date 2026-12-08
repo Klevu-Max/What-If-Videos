@@ -1,0 +1,75 @@
+{
+ "title": "What If You Never Got Out Of Bed? 🛏️",
+ "clock": {
+  "label": "Time in bed"
+ },
+ "beats": [
+  {
+   "hook": true,
+   "hookLines": [
+    "What if you never",
+    "got out of bed?"
+   ],
+   "text": "What if you never got out of bed?",
+   "time": 0
+  },
+  {
+   "stamp": "2 hours",
+   "time": 7200,
+   "text": "After just two hours without moving, constant pressure can start to damage your skin.",
+   "stat": "Pressure sores can start"
+  },
+  {
+   "stamp": "Day 1",
+   "time": 86400,
+   "text": "Within a day, fluid shifts toward your head, and your body starts flushing out salt and water.",
+   "stat": "Fluid moves to your head"
+  },
+  {
+   "stamp": "Day 4",
+   "time": 259200,
+   "text": "By day 4, your peak fitness has already dropped by about 14%.",
+   "stat": {
+    "label": "Fitness",
+    "from": 0,
+    "to": -14,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "3 weeks",
+   "time": 1728000,
+   "text": "After three weeks, your fitness has taken a bigger hit than from 30 years of aging.",
+   "stat": "Worse than 30 years"
+  },
+  {
+   "stamp": "6 weeks",
+   "time": 3542400,
+   "text": "At six weeks, your heart is shrinking. Its main pump has lost about 8% of its muscle.",
+   "stat": {
+    "label": "Heart muscle",
+    "from": 0,
+    "to": -8,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "12 weeks",
+   "time": 7171200,
+   "text": "After 12 weeks, one of your main calf muscles has shrunk by a third.",
+   "stat": {
+    "label": "Calf muscle",
+    "from": 0,
+    "to": -33,
+    "unit": "%"
+   }
+  },
+  {
+   "stamp": "Months",
+   "time": 15552000,
+   "text": "When you finally stand, your legs shake. Your bones may still be weaker six months later.",
+   "stat": "Bones heal last",
+   "timeText": "MONTHS +"
+  }
+ ]
+}
