@@ -12,7 +12,7 @@ const SCENE = (() => {
     E.mesh(new T.BoxGeometry(.6, .04, .5), web, S.chair, 0, .45, 0);
     E.mesh(new T.BoxGeometry(.04, .6, .5), web, S.chair, -.32, .75, 0).rotation.z = .25;
     // pilot (a second Jacob that lives in the plane)
-    S.pilot = E.person({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62 }); p.add(S.pilot.root);
+    S.pilot = K.makeJacob(); p.add(S.pilot.root);
     S.pilot.root.position.set(-.05, .05, 0); S.pilot.root.rotation.y = Math.PI / 2;
     // cardboard wings (flat)
     S.card = E.mesh(new T.BoxGeometry(1.1, .04, 6.4), K.mat(0xc39a63, { roughness: .9 }), p, -.1, .55, 0);
@@ -40,6 +40,7 @@ const SCENE = (() => {
     E.mesh(new T.CylinderGeometry(.04, .04, 2.2, 8), tube, S.tail, -1.45, .65, 0).rotation.z = Math.PI / 2;
     E.mesh(new T.BoxGeometry(.6, .04, 2.0), K.mat(0xf3f3f3), S.tail, -2.4, .66, 0);
     const fin = E.mesh(new T.BoxGeometry(.6, .8, .04), K.mat(0xd8262a), S.tail, -2.45, 1.05, 0);
+    K.outline(p, .02);
     return p;
   }
   function setupPlane(stage) { // stage: 0 cardboard, 1 +engine, 2 airfoil, 3 +tail, 4 +ailerons, 5 +flaps

@@ -69,14 +69,14 @@
     // neck + head
     const neck = new T.Group(); neck.position.y = .53; spine.add(neck);
     capsule(.055, .07, skinM, neck, false);
-    const head = new T.Group(); head.position.y = .2; neck.add(head);
+    const head = new T.Group(); head.position.y = .2 + ((o.head || 1) - 1) * .1; head.scale.setScalar(o.head || 1); neck.add(head);
     mesh(sph(.15, 32, 24), skinM, head, 0, 0, 0, .95, 1.08, 1);
     mesh(sph(.12, 24, 16), skinM, head, 0, -.07, .025, .9, .75, .95); // jaw / cheeks
     [-1, 1].forEach(s => mesh(sph(.035, 12, 10), skinM, head, s * .143, .0, -.005, .55, 1, .8)); // ears
     mesh(sph(.02, 14, 10), skinM, head, 0, -.018, .147, 1, .95, 1.1); // nose
     const eyes = [], lids = [], brows = [];
     [-1, 1].forEach(s => {
-      const e = new T.Group(); e.position.set(s * .055, .03, .118); head.add(e);
+      const e = new T.Group(); e.position.set(s * .055, .03, .118); e.scale.setScalar(o.eyes || 1); head.add(e);
       mesh(sph(.032, 18, 14), whiteM, e, 0, 0, 0, 1, 1, .7);
       const iris = mesh(sph(.017, 14, 10), irisM, e, 0, 0, .019, 1, 1, .5);
       mesh(sph(.006, 8, 6), whiteM, iris, .005, .006, .012);

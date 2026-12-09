@@ -30,14 +30,16 @@ const SCENE = (() => {
     S.beam.geometry.translate(0, -8, 0); S.beam.rotation.z = Math.PI / 2; S.beam.position.set(1.15, .4, 0); S.lights.add(S.beam);
     S.spot = new T.SpotLight(0xfff1d0, 3, 40, .45, .5, 1); S.spot.position.set(1.2, .5, 0); S.spot.target.position.set(10, -1, 0); g.add(S.spot); g.add(S.spot.target);
     // the pilot visible through the dome
-    S.pilot = E.person({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62, scale: .7 }); g.add(S.pilot.root);
+    S.pilot = K.makeJacob({ scale: .7 }); g.add(S.pilot.root);
     S.pilot.root.position.set(.55, -.75, 0); S.pilot.root.rotation.y = Math.PI / 2; S.pilot.pose('sit', 0);
+    K.outline(g, .02);
     return g;
   }
   function tub() {
     const g = K.prop(new T.Group()), m = K.mat(0xf6f6f2, { roughness: .3 });
     E.mesh(new T.RoundedBoxGeometry(1.8, .6, .9, 3, .2), m, g, 0, 0, 0);
     [[-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3]].forEach(q => E.mesh(new T.SphereGeometry(.07, 10, 8), K.mat(0xd4af37, { metalness: .8, roughness: .3 }), g, q[0], .34, q[1]));
+    K.outline(g, .02);
     return g;
   }
   function setSub(stage) { // 1 yellow with tanks, 2 steel, 3 + lights/viewport
@@ -87,7 +89,7 @@ const SCENE = (() => {
     E.mesh(new T.BoxGeometry(.5, .6, 1.4), K.mat(0x3a4048), c, 1.4, .1, 0);
     for (let i = 0; i < 6; i++) E.mesh(new T.BoxGeometry(.05, .08, .08), new T.MeshBasicMaterial({ color: E.pick([0xff3b30, 0x34c759, 0xffcc00]) }), c, 1.14, .3, -.5 + i * .2);
     E.mesh(new T.BoxGeometry(3, .1, 3), K.mat(0x4b5158), c, 0, -.8, 0);
-    S.cpilot = E.person({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62 }); c.add(S.cpilot.root); S.cpilot.root.position.set(.1, -.4, 0); S.cpilot.root.rotation.y = -Math.PI / 2 + .9;
+    S.cpilot = K.makeJacob(); c.add(S.cpilot.root); S.cpilot.root.position.set(.1, -.4, 0); S.cpilot.root.rotation.y = -Math.PI / 2 + .9;
     S.spray = E.particles(500, { color: 0xbfe8ff, size: .06, opacity: .9 }); c.add(S.spray.pts);
     S.co2 = E.particles(400, { color: 0x9aa3ab, size: .25, opacity: .35 }); c.add(S.co2.pts);
     S.flood = E.mesh(new T.CylinderGeometry(2.3, 2.3, 1, 32), new T.MeshStandardMaterial({ color: 0x2f8fd0, transparent: true, opacity: .55, depthWrite: false }), c, 0, -.8, 0);
@@ -198,7 +200,7 @@ const SCENE = (() => {
     [ // 9 Great job, Jacob. You built a submarine.
       (E, u, s) => { surface(); setSub(3); S.pilot.root.visible = false; S.sub.position.set(2, .2 + Math.sin(E.t * 1.5) * .05, 1); S.sub.rotation.set(0, -.4, 0);
         K.j.root.visible = false; S.nb.pose('stand', E.t); S.nb.face('tired', E.t);
-        S.hatchJ = S.hatchJ || (() => { const p = E.person({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62, scale: .7 }); S.sub.add(p.root); p.root.position.set(-.2, .55, 0); return p; })();
+        S.hatchJ = S.hatchJ || (() => { const p = K.makeJacob({ scale: .7 }); S.sub.add(p.root); p.root.position.set(-.2, .55, 0); return p; })();
         S.hatchJ.root.visible = true; S.hatchJ.pose('wave', E.t); S.hatchJ.face('happy', E.t);
         E.move([-3, 2, 9], [-7, 7, 18], [2, 1, 0], [3, .8, -1], ease(u), 46); }
     ]

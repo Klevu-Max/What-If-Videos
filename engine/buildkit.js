@@ -14,7 +14,13 @@
    K.smoke(origin, k, t, spread, rise)   K.splash([x,y,z], age)   K.leaves(fn)   K.dust(origin, k, t)
    K.yardGroup / K.riverGroup / K.water (the pool's water mesh)
    K.V(x,y,z)  K.lathe([[r,y],...], seg)  K.house(g,x,z,body,roof,rot)  K.tree(g,x,z,s)  K.fence(g,[x,z],[x,z])
-   K.mat(color, opts) = E.std.  Keep props as THREE.Groups added with E.scene.add and toggle .visible per shot.  */
+   K.mat(color, opts) = E.std.  Keep props as THREE.Groups added with E.scene.add and toggle .visible per shot.
+   QUALITY HELPERS (use them on everything the story is about):
+   K.makeJacob({scale})  a cartoon Jacob (big head, big eyes, outlined) for pilots / extra copies inside props.
+   K.outline(group, width)  thin dark cartoon outline on every mesh of a prop (width ~.02 small, .04-.06 big props).
+   K.decal(text, w, h, bg, fg) a canvas-texture label plane (signs, logos, numbers on props).
+   K.bolts(parent, positions, r)  little metal rivets; K.stripe(...) see code. Build props from many parts:
+   rounded boxes, bevels, panel lines, rivets, decals, two or three materials; never a single plain box.  */
 (function () {
   const T = THREE;
   E.buildWorld = function (E, opts) {
@@ -22,6 +28,23 @@
     const K = { PAD: [0, 0, 2], POOL: [19, 0, -1], HOUSE: [-2, 0, -20], RIVER: -60, props: [] };
     const V = K.V = (x, y, z) => new T.Vector3(x, y, z);
     K.mat = (c, o) => E.std(c, o);
+    const OL = {};
+    K.outline = function (obj, w, color) {
+      w = w || .02; const key = w + ':' + (color || 0);
+      const mat = OL[key] || (OL[key] = new T.ShaderMaterial({ side: T.BackSide, uniforms: { w: { value: w }, c: { value: new T.Color(color || 0x1b1d22) } },
+        vertexShader: 'uniform float w;void main(){vec3 p=position+normal*w;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+        fragmentShader: 'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);}' }));
+      const list = []; obj.traverse(m => { if (m.isMesh && !m.userData.ol && !m.userData.hasOl && !m.userData.noOutline && m.geometry && m.geometry.attributes.normal && !(m.material && (m.material.transparent || m.material.isShaderMaterial || m.material.side === T.BackSide))) list.push(m); });
+      list.forEach(m => { const o = new T.Mesh(m.geometry, mat); o.userData.ol = true; m.userData.hasOl = true; o.castShadow = o.receiveShadow = false; m.add(o); });
+      return obj;
+    };
+    K.decal = function (text, w, h, bg, fg) {
+      const tex = E.canvasTex(512, Math.round(512 * h / w), (c, cw, ch) => { c.fillStyle = bg || '#ffffff'; c.fillRect(0, 0, cw, ch);
+        c.fillStyle = fg || '#1b1d22'; c.font = `900 ${Math.round(ch * .55)}px Mont`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, cw / 2, ch / 2 + ch * .04); });
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, roughness: .6 })); m.userData.noOutline = true; return m;
+    };
+    K.bolts = function (parent, pos, r) { const g = new T.SphereGeometry(r || .03, 8, 6), m = E.std(0xb9c0c8, { metalness: .9, roughness: .3 });
+      pos.forEach(p => { const b = new T.Mesh(g, m); b.position.set(p[0], p[1], p[2]); b.userData.noOutline = true; parent.add(b); }); };
     K.lathe = (prof, seg) => new T.LatheGeometry(prof.map(p => new T.Vector2(p[0], p[1])), seg || 40);
     K.house = function (g, x, z, body, roof, rot) {
       const h = new T.Group(); h.position.set(x, 0, z); h.rotation.y = rot || 0; g.add(h);
@@ -32,13 +55,23 @@
       [[-3.6, 4.1], [3.6, 4.1], [-3.6, 1.7], [3.6, 1.7]].forEach(p => { E.mesh(new T.BoxGeometry(2.1, 1.5, .1), fr, h, p[0], p[1], 4.02); E.mesh(new T.BoxGeometry(1.8, 1.2, .12), gl, h, p[0], p[1], 4.04); });
       E.mesh(new T.BoxGeometry(1.6, 2.8, .14), E.std(0x8a4b2a, { roughness: .6 }), h, 0, 1.4, 4.03);
       E.mesh(new T.BoxGeometry(1.6, 1.3, .1), fr, h, 0, 4.1, 4.02); E.mesh(new T.BoxGeometry(1.3, 1.0, .12), gl, h, 0, 4.1, 4.04);
+      const sh = E.std(0x2f5d4a, { roughness: .7 });
+      [[-3.6, 4.1], [3.6, 4.1], [-3.6, 1.7], [3.6, 1.7]].forEach(p => [-1, 1].forEach(d => E.mesh(new T.BoxGeometry(.4, 1.5, .08), sh, h, p[0] + d * 1.3, p[1], 4.06)));
+      [-3.6, 3.6].forEach(x => E.mesh(new T.BoxGeometry(2.2, .12, .3), fr, h, x, .95, 4.15));                     // window sills
+      E.mesh(new T.RoundedBoxGeometry(1.2, 2.6, 1.2, 2, .08), E.std(0x9a5a44, { roughness: .9 }), h, 3.5, 8.3, -1.2); // chimney
+      E.mesh(new T.BoxGeometry(3.4, .25, 1.6), E.std(0xd9d2c4, { roughness: .9 }), h, 0, .12, 4.8);               // porch step
+      E.mesh(new T.BoxGeometry(3.6, .15, 2), E.std(roof, { roughness: .7 }), h, 0, 3.1, 4.9);                      // porch roof
+      [-1.6, 1.6].forEach(x => E.mesh(new T.CylinderGeometry(.09, .09, 3, 10), fr, h, x, 1.55, 5.7));
+      E.mesh(new T.CylinderGeometry(.06, .06, .9, 8), E.std(0x2f3a45), h, -5.4, .45, 5.6);                         // mailbox post
+      E.mesh(new T.RoundedBoxGeometry(.35, .3, .55, 2, .1), E.std(0x2f3a45, { metalness: .5 }), h, -5.4, 1, 5.6);
+      [-4.5, 4.5].forEach(x => { for (let i = 0; i < 3; i++) E.mesh(new T.IcosahedronGeometry(.55 + (i % 2) * .15, 1), E.std(i % 2 ? 0x3c8f3a : 0x4aa443, { roughness: .9 }), h, x + (i - 1) * .9, .45, 4.6); });
       return h;
     };
     K.tree = function (g, x, z, s) {
       const t = new T.Group(); t.position.set(x, 0, z); t.scale.setScalar(s || 1); g.add(t);
       E.mesh(new T.CylinderGeometry(.25, .35, 3, 8), E.std(0x6b4a2f, { roughness: .9 }), t, 0, 1.5, 0);
-      const lm = E.std(0x3f9a3a, { roughness: .85 });
-      [[0, 4, 0, 1.9], [1, 3.4, .4, 1.3], [-.9, 3.5, -.3, 1.4], [.2, 5, .2, 1.3]].forEach(q => E.mesh(new T.IcosahedronGeometry(q[3], 1), lm, t, q[0], q[1], q[2]));
+      const lm = [E.std(0x3f9a3a, { roughness: .85, flatShading: true }), E.std(0x4fae45, { roughness: .85, flatShading: true }), E.std(0x358a35, { roughness: .85, flatShading: true })];
+      [[0, 4, 0, 1.9], [1, 3.4, .4, 1.3], [-.9, 3.5, -.3, 1.4], [.2, 5, .2, 1.3], [.6, 4.4, -.8, 1.2], [-.5, 4.6, .8, 1.1], [0, 5.6, -.2, .9]].forEach((q, i) => E.mesh(new T.IcosahedronGeometry(q[3], 1), lm[i % 3], t, q[0], q[1], q[2]));
       return t;
     };
     K.fence = function (g, a, b) {
@@ -58,7 +91,7 @@
       fragmentShader: 'varying vec3 p;void main(){float k=smoothstep(-.05,.6,normalize(p).y);gl_FragColor=vec4(mix(vec3(.78,.9,1.),vec3(.24,.56,.95),k),1.);}' })));
     K.fog = E.scene.fog = new T.Fog(0xc8e2fa, 80, 700);
     g.add(new T.HemisphereLight(0xffffff, 0x6f8a52, .75));
-    K.sun = new T.DirectionalLight(0xfff3dc, 1.05); K.sun.position.set(30, 45, 25); K.sun.castShadow = true;
+    K.sun = new T.DirectionalLight(0xfff3dc, .98); K.sun.position.set(30, 45, 25); K.sun.castShadow = true;
     K.sun.shadow.mapSize.set(2048, 2048); Object.assign(K.sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, far: 180 }); K.sun.shadow.camera.updateProjectionMatrix(); K.sun.shadow.bias = -.0005;
     g.add(K.sun); g.add(K.sun.target);
     const grassT = E.canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#5fb546'; c.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { c.fillStyle = `hsl(${95 + E.R2(-8, 10)},${50 + E.R2(-10, 10)}%,${38 + E.R2(-8, 10)}%)`; c.fillRect(E.R2(0, w), E.R2(0, h), 2, E.R2(3, 7)); } });
@@ -74,7 +107,31 @@
     K.fence(g, [12, 16], [30, 16]); K.fence(g, [30, 16], [30, -10]);
     [[-12, -10, 1.1], [9, -9, .9], [-13, 12, 1.2], [27, 11, 1], [36, -2, 1.3], [-24, 4, 1.2]].forEach(q => K.tree(g, q[0], q[1], q[2]));
     E.mesh(new T.BoxGeometry(11, .25, 8), E.std(0xf4f1ea, { roughness: .7 }), g, K.POOL[0], .12, K.POOL[2]);
-    K.water = E.mesh(new T.BoxGeometry(9, .1, 6), new T.MeshStandardMaterial({ color: 0x35c6ee, roughness: .08, metalness: .1, emissive: 0x0a6f9a, emissiveIntensity: .35 }), g, K.POOL[0], .27, K.POOL[2]);
+    K.water = E.mesh(new T.BoxGeometry(9, .1, 6), new T.MeshStandardMaterial({ color: 0x35c6ee, roughness: .3, metalness: .05, emissive: 0x0a6f9a, emissiveIntensity: .35 }), g, K.POOL[0], .27, K.POOL[2]);
+
+    /* ----- detail: grass tufts, flower beds, distant hills and tree line, rim light ----- */
+    {
+      const n = 5000, tuft = new T.ConeGeometry(.035, .16, 3); tuft.translate(0, .08, 0);
+      const im = new T.InstancedMesh(tuft, new T.MeshStandardMaterial({ roughness: .9, flatShading: true }), n); const mx = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
+      let k = 0; for (let i = 0; i < n * 3 && k < n; i++) { const x = E.R2(-45, 55), z = E.R2(-14, 40); const inPool = Math.abs(x - K.POOL[0]) < 6 && Math.abs(z - K.POOL[2]) < 4.5, inRiver = opts.river && z < -30;
+        if (inPool || inRiver || (Math.abs(x) < 3 && Math.abs(z - 2) < 3)) continue; const sc = E.R2(.6, 1.4);
+        mx.compose(new T.Vector3(x, 0, z), q.setFromAxisAngle(new T.Vector3(0, 1, 0), E.R2(0, 6)), new T.Vector3(sc, sc * E.R2(.8, 1.3), sc)); im.setMatrixAt(k, mx); im.castShadow = false;
+        im.setColorAt(k, c.setHSL(E.R2(.26, .31), E.R2(.5, .62), E.R2(.24, .32))); k++; }
+      im.count = k; im.receiveShadow = true; g.add(im);
+      const fl = new T.InstancedMesh(new T.IcosahedronGeometry(.09, 0), new T.MeshStandardMaterial({ roughness: .6 }), 700); let f = 0;
+      const beds = [[-15.3, -14, -15.3, 16], [-16, 15.3, 12, 15.3], [11.3, 16, 11.3, -14], [29.3, 16, 29.3, -10]];
+      beds.forEach(b => { for (let i = 0; i < 170 && f < 700; i++) { const u = Math.random(), x = E.lp(b[0], b[2], E.rnd()) + E.R2(-.4, .4), z = E.lp(b[1], b[3], E.rnd()) + E.R2(-.4, .4);
+        mx.compose(new T.Vector3(x, E.R2(.2, .5), z), q, new T.Vector3(1, 1, 1)); fl.setMatrixAt(f, mx); fl.setColorAt(f, c.set(E.pick([0xff5d8f, 0xffd23f, 0xffffff, 0xff7a3d, 0xb36bff]))); f++; } });
+      fl.count = f; g.add(fl);
+      const hm = [E.std(0x6fae5a, { roughness: 1, flatShading: true }), E.std(0x5e9e52, { roughness: 1, flatShading: true }), E.std(0x7dbb66, { roughness: 1, flatShading: true })];
+      for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2 + E.R2(-.1, .1), r = E.R2(330, 420); const m = E.mesh(new T.IcosahedronGeometry(1, 2), hm[i % 3], g, Math.cos(a) * r, -8, Math.sin(a) * r);
+        m.scale.set(E.R2(80, 140), E.R2(25, 55), E.R2(60, 100)); m.castShadow = false; }
+      const tl = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshStandardMaterial({ roughness: .9, flatShading: true }), 260); let ti = 0;
+      for (let i = 0; i < 260; i++) { const a = E.R2(0, Math.PI * 2), r = E.R2(140, 220), s2 = E.R2(5, 9); mx.compose(new T.Vector3(Math.cos(a) * r, s2 * .7, Math.sin(a) * r), q, new T.Vector3(s2, s2 * 1.2, s2)); tl.setMatrixAt(ti, mx); tl.setColorAt(ti, c.setHSL(E.R2(.27, .33), .45, E.R2(.24, .34))); ti++; }
+      g.add(tl);
+      const rim = new T.DirectionalLight(0xbfd8ff, .18); rim.position.set(-30, 25, -40); g.add(rim);
+      const sunDisc = new T.Mesh(new T.CircleGeometry(40, 32), new T.MeshBasicMaterial({ color: 0xfff6d8, fog: false, transparent: true, opacity: .9 })); sunDisc.position.set(600, 700, 500); sunDisc.lookAt(0, 0, 0); g.add(sunDisc);
+    }
 
     /* ----- optional river behind your house: ground with a carved channel, moving water ----- */
     if (opts.river) {
@@ -92,7 +149,8 @@
     }
 
     /* ----- Jacob ----- */
-    K.j = E.person({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62 }); g.add(K.j.root);
+    K.makeJacob = (o) => { const p = E.person(Object.assign({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62, head: 1.3, eyes: 1.25 }, o || {})); K.outline(p.root, .012); return p; };
+    K.j = K.makeJacob(); g.add(K.j.root);
     K.jacob = (x, z, ry, pose, face, t, y) => { K.j.root.visible = true; K.j.root.position.set(x, y || 0, z); K.j.root.rotation.set(0, ry, 0); K.j.pose(pose, t); K.j.face(face, t); return K.j; };
 
     /* ----- effects ----- */

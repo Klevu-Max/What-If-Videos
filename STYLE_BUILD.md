@@ -55,6 +55,18 @@ Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-
 - Framing: the subject large and clear, never hidden by fences, trees, wings, the camera inside an object,
   or a blown-out white background. Use E.move/E.look; little shake (only on impacts).
 
+## Model quality bar (the owner wants these to look GOOD, not like placeholder blocks)
+- The invention is the star: build it from many parts (10-40 meshes per stage): rounded boxes and lathe/extrude
+  shapes instead of plain boxes, panel lines, rivets (K.bolts), hinges, pipes (TubeGeometry), windows, lights,
+  decals/numbers (K.decal), 2-3 colors per object (a main color, a trim color, dark metal details).
+- Call K.outline(prop, .02-.06) on every prop group and use K.makeJacob() for any extra Jacob (pilot, driver).
+- Each "fix" must visibly change the model (new part slides/grows into place with E.easeOut, not just appears).
+- Failures are physical and readable: things bend, tilt, crack into pieces, leak particles, catch fire, splash.
+- Effects: use K.flame / K.smoke / K.dust / K.splash, add your own particles for sparks, water, wind lines.
+- Close-ups fill 50-70% of the frame with the part being named; wides show the whole thing plus Jacob for scale.
+- Before rendering, compare your stills side by side with the 2026-12-09 references: if your props look plainer,
+  add detail first.
+
 ## Check, render, post
 - Stills first: WHATIF_FRAMES = 15-18 frames spread over every shot, contact sheet, Read it, fix, repeat (max 3 rounds).
 - Full render: `python3 /home/claude/what-if-videos/engine/render2.py spec.json scene.js video.mp4` (about

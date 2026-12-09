@@ -52,6 +52,7 @@ const SCENE = (() => {
     [[-1, 1.4], [1, 1.4], [-1, -1.4], [1, -1.4]].forEach(q => E.mesh(new T.CylinderGeometry(.38, .38, .3, 18), K.mat(0x222222), S.car, q[0] * 1.05, .38, q[1]).rotation.z = Math.PI / 2);
     E.mesh(new T.TorusGeometry(.55, .22, 12, 24), K.mat(0xff6fb0, { roughness: .4 }), S.car, 0, 1.2, -1.4).rotation.x = Math.PI / 2;
     S.nb = E.person({ shirt: 0xe8902a, pants: 0x3b4b6b, hair: 0x9a9a9a, skin: 0xe2b18c, scale: .85 }); S.car.add(S.nb.root); S.nb.root.position.set(-.45, .25, .1); S.nb.pose('sit', 0);
+    [S.plank, S.pier, S.boat, S.car].forEach(g => K.outline(g, .03)); K.outline(S.br, .05);
     S.wind = E.particles(300, { color: 0xffffff, size: .25, opacity: .6 }); E.scene.add(S.wind.pts); S.wind.pts.visible = false;
   }
   function bridge(opts) { // show the suspension bridge with options
