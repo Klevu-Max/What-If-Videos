@@ -31,6 +31,12 @@ Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-
   that JSON file with Python, take `transcripts[i].words` (match by `source.url` containing the speech
   generation_id) and save it as `words.json`. Download the speech mp3 from the generation's preview/content URL
   with curl (elevenlabsusercontent.com is allowed) as `narration.mp3`.
+- Caption sync: ElevenLabs word timings run ~0.1 s late (up to 0.5 s on sentence ends), so render2.py re-times
+  every word on the real audio with `engine/align.py` (pocketsphinx, installed by setup.sh). The render prints an
+  `[align]` line: it must say "captions re-timed to the audio". If it says "using ElevenLabs timings", the
+  captions will lag: check that narration.mp3 is the same generation as words.json and that the beat texts match
+  what was spoken, fix, and render again (say so in the final message if it still fails). Quick check before
+  rendering: `python3 /home/claude/what-if-videos/engine/align.py narration.mp3 words.json`.
 
 ## spec.json
 ```json

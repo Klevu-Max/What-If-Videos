@@ -117,6 +117,9 @@ def external(spec, beats):
     a, sr = sf.read(nar["audio"], always_2d=True); a = a.mean(1)
     if sr != SR: a = resample_poly(a, SR, sr)
     ws = [w for w in json.load(open(nar["words"])) if not (w["text"].startswith("[") or w["text"].endswith("]")) and _tok(w["text"])]
+    if os.environ.get("WHATIF_ALIGN", "1") != "0":  # ElevenLabs timings lag the audio; re-time words on the real waveform
+        sys.path.insert(0, HERE); from align import retime
+        ws, rep = retime(nar["audio"], ws); print("[align]", rep, flush=True)
     i = 0
     for b in beats:
         n = len([x for x in re.sub(r"\[[^\]]*\]", "", b["text"]).split() if _tok(x)])
