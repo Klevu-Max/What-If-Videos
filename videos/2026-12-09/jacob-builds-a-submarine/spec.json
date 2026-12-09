@@ -1,0 +1,137 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob flips a bathtub upside down and climbs under it in your neighbor's pool. Boom, he has a submarine. [pause] It pops right back up and flips over. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "SUBMARINE?",
+     "color": "gold",
+     "word": "submarine"
+    },
+    {
+     "text": "FLIPPED",
+     "color": "red",
+     "word": "over"
+    }
+   ]
+  },
+  {
+   "text": "So he adds tanks that fill up with water to make it heavier. These are ballast tanks. And finally... it sinks.",
+   "labels": [
+    {
+     "text": "BALLAST TANKS",
+     "color": "gold",
+     "word": "ballast"
+    },
+    {
+     "text": "DIVING",
+     "color": "green",
+     "word": "sinks"
+    }
+   ]
+  },
+  {
+   "text": "But water squeezes in through every gap, and the inside starts flooding.",
+   "labels": [
+    {
+     "text": "LEAKING",
+     "color": "red",
+     "word": "flooding"
+    }
+   ]
+  },
+  {
+   "text": "So he builds the whole thing out of thick steel, and takes it out to the ocean. This is a pressure hull. [dryly] But down deep, it's pitch black. He can't see a thing.",
+   "labels": [
+    {
+     "text": "PRESSURE HULL",
+     "color": "gold",
+     "word": "pressure"
+    },
+    {
+     "text": "PITCH BLACK",
+     "color": "red",
+     "word": "black"
+    }
+   ]
+  },
+  {
+   "text": "So he bolts on floodlights and a round window made of super thick plastic. This is a viewport.",
+   "labels": [
+    {
+     "text": "VIEWPORT",
+     "color": "gold",
+     "word": "viewport"
+    }
+   ]
+  },
+  {
+   "text": "But after a while, he gets a headache. Every breath he lets out fills the cabin with carbon dioxide.",
+   "labels": [
+    {
+     "text": "CO\u2082 RISING",
+     "color": "red",
+     "word": "carbon"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a canister of chemicals that soaks up the carbon dioxide. This is a scrubber. Now he can breathe.",
+   "labels": [
+    {
+     "text": "CO\u2082 SCRUBBER",
+     "color": "gold",
+     "word": "scrubber"
+    },
+    {
+     "text": "AIR OK",
+     "color": "green",
+     "word": "breathe"
+    }
+   ]
+  },
+  {
+   "text": "But when he tries to go back up, the pumps can't empty the tanks.",
+   "labels": [
+    {
+     "text": "STUCK",
+     "color": "red",
+     "word": "pumps"
+    }
+   ]
+  },
+  {
+   "text": "So he blasts high pressure air into the tanks and shoves all the water out. This is an emergency blow. And the sub shoots back to the surface... [pause] right next to your neighbor's fishing boat. [chuckles]",
+   "labels": [
+    {
+     "text": "EMERGENCY BLOW",
+     "color": "gold",
+     "word": "emergency"
+    },
+    {
+     "text": "SURFACED",
+     "color": "green",
+     "word": "surface"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a submarine.",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

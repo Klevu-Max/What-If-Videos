@@ -1,0 +1,146 @@
+/* Build-format kit ("Jacob builds a ___"): the shared sunny suburb, Jacob, and the effects.
+   Loaded after engine.js and kit.js. In a scene's setup: const K = E.buildWorld(E, { river: true });
+   Every shot starts with K.reset() (shows the yard, hides all props, clears effects), then turns on what it needs.
+
+   Layout (metres, y up, camera usually looks toward -z):
+     K.PAD    [0,0,2]     open lawn / build spot in your backyard
+     K.POOL   [19,0,-1]   the neighbor's pool (the running gag: everything ends up in it)
+     K.HOUSE  [-2,0,-20]  your house (back of the yard)
+     K.RIVER  z = -60     optional river behind your house, flowing along x (opts.river), 36 m wide
+   Fences around both yards, trees, other houses, clouds, bright sky.
+
+   K.j               Jacob (E.person). K.jacob(x, z, rotY, pose, face, t) shows and places him.
+   K.flame(origin, dir, mode, k, t)   mode 'jet' | 'spray' | 'small'; k = strength 0..1
+   K.smoke(origin, k, t, spread, rise)   K.splash([x,y,z], age)   K.leaves(fn)   K.dust(origin, k, t)
+   K.yardGroup / K.riverGroup / K.water (the pool's water mesh)
+   K.V(x,y,z)  K.lathe([[r,y],...], seg)  K.house(g,x,z,body,roof,rot)  K.tree(g,x,z,s)  K.fence(g,[x,z],[x,z])
+   K.mat(color, opts) = E.std.  Keep props as THREE.Groups added with E.scene.add and toggle .visible per shot.  */
+(function () {
+  const T = THREE;
+  E.buildWorld = function (E, opts) {
+    opts = opts || {};
+    const K = { PAD: [0, 0, 2], POOL: [19, 0, -1], HOUSE: [-2, 0, -20], RIVER: -60, props: [] };
+    const V = K.V = (x, y, z) => new T.Vector3(x, y, z);
+    K.mat = (c, o) => E.std(c, o);
+    K.lathe = (prof, seg) => new T.LatheGeometry(prof.map(p => new T.Vector2(p[0], p[1])), seg || 40);
+    K.house = function (g, x, z, body, roof, rot) {
+      const h = new T.Group(); h.position.set(x, 0, z); h.rotation.y = rot || 0; g.add(h);
+      E.mesh(new T.RoundedBoxGeometry(12, 6, 8, 2, .15), E.std(body, { roughness: .8 }), h, 0, 3, 0);
+      const rg = new T.CylinderGeometry(5.4, 5.4, 12.8, 3, 1); rg.rotateZ(Math.PI / 2); rg.rotateX(-Math.PI / 2); rg.scale(1, .62, 1);
+      E.mesh(rg, E.std(roof, { roughness: .7 }), h, 0, 6 + 2.7 * .62, 0);
+      const gl = E.std(0x2b4f73, { roughness: .1, metalness: .3 }), fr = E.std(0xffffff, { roughness: .6 });
+      [[-3.6, 4.1], [3.6, 4.1], [-3.6, 1.7], [3.6, 1.7]].forEach(p => { E.mesh(new T.BoxGeometry(2.1, 1.5, .1), fr, h, p[0], p[1], 4.02); E.mesh(new T.BoxGeometry(1.8, 1.2, .12), gl, h, p[0], p[1], 4.04); });
+      E.mesh(new T.BoxGeometry(1.6, 2.8, .14), E.std(0x8a4b2a, { roughness: .6 }), h, 0, 1.4, 4.03);
+      E.mesh(new T.BoxGeometry(1.6, 1.3, .1), fr, h, 0, 4.1, 4.02); E.mesh(new T.BoxGeometry(1.3, 1.0, .12), gl, h, 0, 4.1, 4.04);
+      return h;
+    };
+    K.tree = function (g, x, z, s) {
+      const t = new T.Group(); t.position.set(x, 0, z); t.scale.setScalar(s || 1); g.add(t);
+      E.mesh(new T.CylinderGeometry(.25, .35, 3, 8), E.std(0x6b4a2f, { roughness: .9 }), t, 0, 1.5, 0);
+      const lm = E.std(0x3f9a3a, { roughness: .85 });
+      [[0, 4, 0, 1.9], [1, 3.4, .4, 1.3], [-.9, 3.5, -.3, 1.4], [.2, 5, .2, 1.3]].forEach(q => E.mesh(new T.IcosahedronGeometry(q[3], 1), lm, t, q[0], q[1], q[2]));
+      return t;
+    };
+    K.fence = function (g, a, b) {
+      const m = E.std(0xe9dcc4, { roughness: .8 }), dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), n = Math.floor(L / .5);
+      for (let i = 0; i <= n; i++) { const k = i / n; E.mesh(new T.BoxGeometry(.38, 1.8, .08), m, g, a[0] + dx * k, .9, a[1] + dz * k).rotation.y = -Math.atan2(dz, dx); }
+      [.5, 1.4].forEach(y => { const r = E.mesh(new T.BoxGeometry(L, .12, .06), m, g, (a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2); r.rotation.y = -Math.atan2(dz, dx); });
+    };
+
+    /* ----- look: bright cartoon grade ----- */
+    E.grade.uniforms.uVig.value = .16; E.grade.uniforms.uSat.value = 1.2; E.grade.uniforms.uCon.value = 1.04; E.grade.uniforms.uGrain.value = .015;
+    E.bloom.strength = .3; E.bloom.threshold = .82;
+
+    /* ----- the yard ----- */
+    const g = K.yardGroup = E.group('yard');
+    g.add(new T.Mesh(new T.SphereGeometry(1500, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false,
+      vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'varying vec3 p;void main(){float k=smoothstep(-.05,.6,normalize(p).y);gl_FragColor=vec4(mix(vec3(.78,.9,1.),vec3(.24,.56,.95),k),1.);}' })));
+    K.fog = E.scene.fog = new T.Fog(0xc8e2fa, 80, 700);
+    g.add(new T.HemisphereLight(0xffffff, 0x6f8a52, .75));
+    K.sun = new T.DirectionalLight(0xfff3dc, 1.05); K.sun.position.set(30, 45, 25); K.sun.castShadow = true;
+    K.sun.shadow.mapSize.set(2048, 2048); Object.assign(K.sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, far: 180 }); K.sun.shadow.camera.updateProjectionMatrix(); K.sun.shadow.bias = -.0005;
+    g.add(K.sun); g.add(K.sun.target);
+    const grassT = E.canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#5fb546'; c.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { c.fillStyle = `hsl(${95 + E.R2(-8, 10)},${50 + E.R2(-10, 10)}%,${38 + E.R2(-8, 10)}%)`; c.fillRect(E.R2(0, w), E.R2(0, h), 2, E.R2(3, 7)); } });
+    grassT.wrapS = grassT.wrapT = T.RepeatWrapping; grassT.repeat.set(60, 60);
+    K.grass = new T.MeshStandardMaterial({ map: grassT, roughness: .95 });
+    if (!opts.river) { const ground = E.mesh(new T.PlaneGeometry(1400, 1400), K.grass, g, 0, 0, 0); ground.rotation.x = -Math.PI / 2; }
+    const cm = E.std(0xffffff, { roughness: 1, emissive: 0xffffff, emissiveIntensity: .25 });
+    for (let i = 0; i < 14; i++) { const cg = new T.Group(); cg.position.set(E.R2(-300, 300), E.R2(60, 130), E.R2(-500, -150)); g.add(cg); for (let k = 0; k < 6; k++) { const m = E.mesh(new T.IcosahedronGeometry(E.R2(8, 15), 1), cm, cg, k * 10 - 25 + E.R2(-4, 4), E.R2(-3, 4), E.R2(-5, 5)); m.castShadow = false; } }
+    K.house(g, K.HOUSE[0], K.HOUSE[2], 0xf3e2c3, 0x8b4b3a, 0);
+    K.house(g, 24, -15, 0xc9dff2, 0x46566b, -.15);
+    K.house(g, -30, -12, 0xf2d0c2, 0x5a4636, .2);
+    K.fence(g, [-16, -14], [-16, 16]); K.fence(g, [-16, 16], [12, 16]); K.fence(g, [12, 16], [12, -14]);
+    K.fence(g, [12, 16], [30, 16]); K.fence(g, [30, 16], [30, -10]);
+    [[-12, -10, 1.1], [9, -9, .9], [-13, 12, 1.2], [27, 11, 1], [36, -2, 1.3], [-24, 4, 1.2]].forEach(q => K.tree(g, q[0], q[1], q[2]));
+    E.mesh(new T.BoxGeometry(11, .25, 8), E.std(0xf4f1ea, { roughness: .7 }), g, K.POOL[0], .12, K.POOL[2]);
+    K.water = E.mesh(new T.BoxGeometry(9, .1, 6), new T.MeshStandardMaterial({ color: 0x35c6ee, roughness: .08, metalness: .1, emissive: 0x0a6f9a, emissiveIntensity: .35 }), g, K.POOL[0], .27, K.POOL[2]);
+
+    /* ----- optional river behind your house: ground with a carved channel, moving water ----- */
+    if (opts.river) {
+      const W = 36, D = 7, z0 = K.RIVER;
+      const gg = new T.PlaneGeometry(1400, 1400, 280, 280); gg.rotateX(-Math.PI / 2); const pp = gg.attributes.position;
+      for (let i = 0; i < pp.count; i++) { const z = pp.getZ(i), d = Math.abs(z - z0); const bank = E.ss(W / 2 + 6, W / 2 - 2, d); pp.setY(i, -D * bank); }
+      gg.computeVertexNormals();
+      const ground = new T.Mesh(gg, K.grass); ground.receiveShadow = true; g.add(ground);
+      const bed = E.mesh(new T.PlaneGeometry(1400, W + 4), E.std(0x8a7350, { roughness: 1 }), g, 0, -D + .05, z0); bed.rotation.x = -Math.PI / 2;
+      K.riverWater = new T.Mesh(new T.PlaneGeometry(1400, W + 8, 200, 8), new T.MeshStandardMaterial({ color: 0x2a7fb8, roughness: .12, metalness: .15, emissive: 0x0a3f62, emissiveIntensity: .25, transparent: true, opacity: .9 }));
+      K.riverWater.rotation.x = -Math.PI / 2; K.riverWater.position.set(0, -2.2, z0); g.add(K.riverWater);
+      K.riverY = -2.2; K.RIVER_W = W;
+      K.ripples = E.particles(500, { color: 0xffffff, size: .35, opacity: .5 }); g.add(K.ripples.pts);
+      K.flowRiver = t => K.ripples.set(s => [((s[0] * 300 + t * 3) % 300) - 150, K.riverY + .05, z0 + (s[1] - .5) * W * .9]);
+    }
+
+    /* ----- Jacob ----- */
+    K.j = E.person({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62 }); g.add(K.j.root);
+    K.jacob = (x, z, ry, pose, face, t, y) => { K.j.root.visible = true; K.j.root.position.set(x, y || 0, z); K.j.root.rotation.set(0, ry, 0); K.j.pose(pose, t); K.j.face(face, t); return K.j; };
+
+    /* ----- effects ----- */
+    const P = (n, o) => { const p = E.particles(n, o); E.scene.add(p.pts); p.pts.visible = false; return p; };
+    K.fire = P(1400, { color: 0xffa12a, size: .3, opacity: .9, additive: true });
+    K.core = P(500, { color: 0xfff1b0, size: .18, opacity: 1, additive: true });
+    K.smk = P(500, { color: 0xe9e9e9, size: 1.3, opacity: .4 });
+    K.spl = P(700, { color: 0xe9f8ff, size: .22, opacity: .95 });
+    K.lv = P(400, { color: 0xc7d84a, size: .16, opacity: 1 });
+    K.dst = P(400, { color: 0xc9b48a, size: .8, opacity: .5 });
+    K.fx = [K.fire, K.core, K.smk, K.spl, K.lv, K.dst];
+    K.flame = function (origin, dir, mode, k, t) {
+      const on = k > 0; K.fire.pts.visible = K.core.pts.visible = on; if (!on) return;
+      const d = dir.clone().normalize(), up = Math.abs(d.y) > .9 ? V(1, 0, 0) : V(0, 1, 0), a1 = V().crossVectors(d, up).normalize(), a2 = V().crossVectors(d, a1);
+      const L = mode === 'jet' ? 3.2 : mode === 'small' ? .5 : 1.8, sz = mode === 'small' ? .25 : 1;
+      const place = (s, spread, len, speed) => { const ph = (s[0] + t * speed * (.8 + s[1] * .4)) % 1, ang = s[2] * 6.283;
+        const rr = spread * (.25 + ph * .6) * Math.sqrt(s[3]);
+        if (mode === 'spray') { const out = V(Math.cos(ang), (s[1] - .3) * .8, Math.sin(ang)).normalize(); const p = origin.clone().addScaledVector(out, ph * len * 1.4 * k).addScaledVector(d, ph * .4); return [p.x, p.y, p.z]; }
+        const p = origin.clone().addScaledVector(d, ph * len * k).addScaledVector(a1, Math.cos(ang) * rr).addScaledVector(a2, Math.sin(ang) * rr); return [p.x, p.y, p.z]; };
+      K.fire.set(s => place(s, (mode === 'jet' ? .32 : .5) * sz, L, 2.2));
+      K.core.set(s => place(s, (mode === 'jet' ? .12 : .25) * sz, L * .55, 3));
+      K.fire.pts.material.size = (mode === 'small' ? .12 : mode === 'jet' ? .3 : .26) * (.9 + .1 * Math.sin(t * 40));
+      K.core.pts.material.size = mode === 'small' ? .08 : .16;
+    };
+    K.smoke = function (o, k, t, spread, rise) {
+      K.smk.pts.visible = k > 0; if (!k) return; K.smk.pts.material.opacity = .4 * Math.min(1, k);
+      K.smk.set(s => { const ph = (s[0] + t * .25) % 1, a = s[1] * 6.283, r = (spread || 4) * ph * (.4 + s[2]); return [o.x + Math.cos(a) * r, o.y + ph * (rise || 1.2) + s[3] * .8, o.z + Math.sin(a) * r]; });
+    };
+    K.dust = function (o, k, t) {
+      K.dst.pts.visible = k > 0; if (!k) return; K.dst.pts.material.opacity = .5 * Math.min(1, k);
+      K.dst.set(s => { const ph = (s[0] + t * .6) % 1, a = s[1] * 6.283, r = 2.5 * ph * (.4 + s[2]); return [o.x + Math.cos(a) * r, o.y + ph * .8 * s[3] + .1, o.z + Math.sin(a) * r]; });
+    };
+    K.splash = function (at, age, scale) {
+      K.spl.pts.visible = age > 0 && age < 2.4; if (!K.spl.pts.visible) return; const sc = scale || 1;
+      K.spl.set(q => { const a = q[0] * 6.283, v = (1.5 + q[1] * 3) * sc, up = (4 + q[2] * 6) * Math.sqrt(sc), tt = age * (.7 + q[3] * .5);
+        return [at[0] + Math.cos(a) * v * tt, Math.max(-.1, up * tt - 6 * tt * tt) + (at[1] || 0) + .1, at[2] + Math.sin(a) * v * tt]; });
+    };
+    K.leaves = fn => { K.lv.pts.visible = true; K.lv.set(fn); };
+
+    K.reset = function () {
+      E.only('yard'); E.scene.background = null; E.scene.fog = K.fog;
+      K.j.root.visible = false; K.j.root.rotation.set(0, 0, 0); K.j.root.scale.setScalar(1);
+      K.fx.forEach(p => p.pts.visible = false);
+      K.props.forEach(p => p.visible = false);
+      if (opts.river) K.flowRiver(E.t);
+    };
+    /* register a prop group (added to the scene, hidden by every K.reset()) */
+    K.prop = function (grp) { E.scene.add(grp); grp.visible = false; K.props.push(grp); return grp; };
+    return K;
+  };
+})();

@@ -1,0 +1,137 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob tapes cardboard wings onto a lawn chair. He jumps off the roof... [pause] and drops straight into your neighbor's pool. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "PLANE?",
+     "color": "gold",
+     "word": "jumps"
+    },
+    {
+     "text": "SPLASH",
+     "color": "red",
+     "word": "pool"
+    }
+   ]
+  },
+  {
+   "text": "So he bolts a lawnmower engine to a propeller that pulls him forward. This is thrust. But his flat cardboard wings barely make any lift, and he just skids across the grass.",
+   "labels": [
+    {
+     "text": "THRUST",
+     "color": "gold",
+     "word": "thrust"
+    },
+    {
+     "text": "NO LIFT",
+     "color": "red",
+     "word": "skids"
+    }
+   ]
+  },
+  {
+   "text": "So he gives the wings a curved top, so the air rushes faster over them. This is an airfoil. And finally... the wheels leave the ground.",
+   "labels": [
+    {
+     "text": "AIRFOIL",
+     "color": "gold",
+     "word": "airfoil"
+    },
+    {
+     "text": "LIFTOFF",
+     "color": "green",
+     "word": "wheels"
+    }
+   ]
+  },
+  {
+   "text": "But the plane keeps flipping nose over tail like a pancake.",
+   "labels": [
+    {
+     "text": "UNSTABLE",
+     "color": "red",
+     "word": "flipping"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a little wing and a fin at the back. This is the tail. Now it flies perfectly straight.",
+   "labels": [
+    {
+     "text": "TAIL",
+     "color": "gold",
+     "word": "tail"
+    },
+    {
+     "text": "STABLE",
+     "color": "green",
+     "word": "perfectly"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] But he can't turn. He's just flying in a straight line toward the next town.",
+   "labels": [
+    {
+     "text": "NO STEERING",
+     "color": "red",
+     "word": "turn"
+    }
+   ]
+  },
+  {
+   "text": "So he adds flaps on the wing tips that tilt the whole plane into a turn. These are ailerons.",
+   "labels": [
+    {
+     "text": "AILERONS",
+     "color": "gold",
+     "word": "ailerons"
+    }
+   ]
+  },
+  {
+   "text": "But coming in to land, he's going way too fast.",
+   "labels": [
+    {
+     "text": "TOO FAST",
+     "color": "red",
+     "word": "fast"
+    }
+   ]
+  },
+  {
+   "text": "So he adds panels that slide down from the back of the wings, so it can fly slower without falling. These are flaps. And he touches down gently... [pause] right in your neighbor's pool. [chuckles] Again.",
+   "labels": [
+    {
+     "text": "FLAPS",
+     "color": "gold",
+     "word": "flaps"
+    },
+    {
+     "text": "AGAIN",
+     "color": "red",
+     "word": "Again"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built an airplane.",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

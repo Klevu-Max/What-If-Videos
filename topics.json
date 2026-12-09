@@ -67,5 +67,11 @@
   "what if you never got out of bed",
   "what if you got lost in the Amazon jungle",
   "what if you got struck by lightning"
+ ],
+ "build_used": [
+  "rocket",
+  "airplane",
+  "submarine",
+  "bridge"
  ]
 }

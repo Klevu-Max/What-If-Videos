@@ -1,0 +1,67 @@
+# "Jacob builds a ___" — build format (current format, 3 videos a day)
+
+Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-09 videos in
+`videos/2026-12-09/` (airplane, submarine, bridge). Match their look, pacing, framing and audio.
+
+## The story formula
+- Narrator talks to the viewer about "your friend Jacob". Jacob tries to build something in a dumb way, it fails,
+  then each beat is: **"So he <fix>. This is a <real term>. But <new problem>."** Each problem is caused by the
+  previous fix or by going bigger. 8 to 10 beats. End: **"Great job, Jacob. You built a <thing>."**
+- Beat 1 always: the dumb version ("Boom, he has a <thing>."), it fails, then "[sighs] Jacob. Come on, bro."
+- Running gags: the neighbor's pool (things land in it), the neighbor himself. Keep it light and funny.
+- Every term must be real engineering and correctly explained in plain words (look anything you are unsure of
+  up with WebSearch first). No numbers you have not checked. Nothing dangerous to copy (no "how to make
+  explosives/fuel/weapons" detail; rockets/engines stay at the level of "this is a combustion chamber").
+- Topics: things a curious 12-year-old would love to see built: airplane, submarine, bridge, rocket (done),
+  skyscraper, tunnel, dam, roller coaster, race car, helicopter, hot air balloon, space station, lighthouse,
+  treehouse, volcano-proof house, robot, castle, ship, train, satellite, elevator, ... Never repeat a topic in
+  topics.json "build_used".
+
+## Script and voice (ElevenLabs connector, Elevenlabs_MCP)
+- Whole script as ONE prompt, **900 to 1,150 characters** (about 200 words, 65-75 s). One credit is about one
+  character; the monthly plan only fits 3 videos a day at this length.
+- Tone: calm, dry, casual storyteller, NOT hyped. Start with `[casually]`. Use at most 4 other tags in total,
+  only from: `[sighs]` (before "Jacob. Come on, bro."), `[dryly]` (once), `[chuckles]` (after the pool gag),
+  `[pause]`. No `[excited]`, no ALL CAPS words, almost no exclamation marks.
+- `creative_generate_speech`: model_id `eleven_v4`, voice_id `TtRFBnwQdH1k01vR0hMz` (Arthur), generations_count 1,
+  one flow per night (`creative_create_flow` first, pass its flow_id to every call). Never call it twice for
+  the same video unless the first failed.
+- Word timings: `creative_transcribe_audio` (model eleven_scribe_v1, connect_from = the speech node_id), wait
+  ~20 s, then `creative_get_flow_run_status` for its session. The answer is large and is saved to a file: parse
+  that JSON file with Python, take `transcripts[i].words` (match by `source.url` containing the speech
+  generation_id) and save it as `words.json`. Download the speech mp3 from the generation's preview/content URL
+  with curl (elevenlabsusercontent.com is allowed) as `narration.mp3`.
+
+## spec.json
+```json
+{"style": "build", "follow_at": 0.55, "music_file": "../../../music/playful_pizzicato.mp3", "music_gain": 0.4,
+ "narration": {"audio": "narration.mp3", "words": "words.json"},
+ "beats": [{"text": "<exactly the words of this beat, with its [tags]>",
+            "labels": [{"text": "COMBUSTION CHAMBER", "color": "gold", "word": "combustion"}]}]}
+```
+- The beats' texts joined with spaces must be the exact prompt sent to ElevenLabs (the renderer checks the word count).
+- Labels: gold = the real term (shown on its first word), red = the failure, green = the fix working, last beat
+  gold "SEND THIS TO JACOB". The label word must be spoken in that beat and must not appear earlier in that
+  beat (labels trigger on the first match).
+
+## scene.js (see engine/buildkit.js header for the API)
+- `K = E.buildWorld(E, {river: true|false})` gives the sunny suburb: your house, the neighbor's pool (K.POOL),
+  fences, trees, Jacob (K.jacob(...)), flame/smoke/dust/splash effects, K.prop(group) for props, K.reset().
+- Every shot starts with `K.reset()` (or your own reset for extra sets like underwater/space/cabin, see the
+  submarine scene's wrapper). Build each stage of the invention as parts you can show/hide per beat.
+- `SCENE.cuts[bi]` = list of spoken words where the beat cuts to its next shot (one per extra shot, in order;
+  the word must be spoken after the previous cut word). Put the action on the word (splash on "pool").
+- 2-4 shots per beat, a cut every 2-4 s. Close-up of the part when its term is named; wide when it fails.
+- Framing: the subject large and clear, never hidden by fences, trees, wings, the camera inside an object,
+  or a blown-out white background. Use E.move/E.look; little shake (only on impacts).
+
+## Check, render, post
+- Stills first: WHATIF_FRAMES = 15-18 frames spread over every shot, contact sheet, Read it, fix, repeat (max 3 rounds).
+- Full render: `python3 /home/claude/what-if-videos/engine/render2.py spec.json scene.js video.mp4` (about
+  20-25 min each), then compress for upload: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 27 -c:a copy -movflags +faststart final.mp4`.
+- YouTube: title "Jacob builds a <thing> 🛠️ #Shorts"-style (hook + one emoji, max 100 chars). Description starts
+  "Jacob Builds #<n>" (series.json "build_next"), a one-line summary, "Real engineering in this video:" with
+  each term and a one-line plain explanation, a short "Stylized cartoon, not instructions" note, then
+  "What should Jacob build next? 👇", hashtags #engineering #howitworks #shorts. categoryId "28".
+- TikTok draft: hook line with one emoji, 2-3 of the real terms, "What should Jacob build next? 👇",
+  #engineering #howitworks #science #learnontiktok #fyp.

@@ -220,13 +220,13 @@ def main():
 
     tmp = tempfile.mkdtemp()
     silent = os.path.join(tmp, "v.mp4")
-    files = {"engine.js": "engine.js", "kit.js": "kit.js", "three-bundle.js": "three-bundle.js", "anton.woff2": "anton.woff2",
+    files = {"engine.js": "engine.js", "kit.js": "kit.js", "buildkit.js": "buildkit.js", "three-bundle.js": "three-bundle.js", "anton.woff2": "anton.woff2",
              "mont800.woff2": "mont800.woff2", "mont900.woff2": "mont900.woff2"}
     html = """<!doctype html><html><head><meta charset=utf-8><style>
 @font-face{font-family:Anton;src:url(anton.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(mont800.woff2)}
 @font-face{font-family:Mont;font-weight:900;src:url(mont900.woff2)}html,body{margin:0;background:#000}</style></head>
 <body><div style="font:900 20px Mont">.</div><div style="font:20px Anton">.</div>
-<script src="three-bundle.js"></script><script src="engine.js"></script><script src="kit.js"></script><script src="scene.js"></script></body></html>"""
+<script src="three-bundle.js"></script><script src="engine.js"></script><script src="kit.js"></script><script src="buildkit.js"></script><script src="scene.js"></script></body></html>"""
 
     def route(r):
         name = r.request.url.split("https://v.local/", 1)[-1]

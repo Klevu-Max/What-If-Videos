@@ -1,0 +1,132 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob lays a wooden plank across the river behind your house. Boom, he has a bridge. He takes one step... [pause] and the plank snaps right into the water. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "BRIDGE?",
+     "color": "gold",
+     "word": "bridge"
+    },
+    {
+     "text": "SNAP",
+     "color": "red",
+     "word": "snaps"
+    }
+   ]
+  },
+  {
+   "text": "So he stacks a stone pillar in the middle of the river to hold it up. This is a pier. But the water keeps digging out the mud around it, and the pillar starts to lean.",
+   "labels": [
+    {
+     "text": "PIER",
+     "color": "gold",
+     "word": "pier"
+    },
+    {
+     "text": "LEANING",
+     "color": "red",
+     "word": "lean"
+    }
+   ]
+  },
+  {
+   "text": "So he hammers long steel poles deep into the riverbed. This is a pile foundation. [dryly] But now the boats can't fit underneath.",
+   "labels": [
+    {
+     "text": "PILE FOUNDATION",
+     "color": "gold",
+     "word": "pile"
+    },
+    {
+     "text": "BLOCKED",
+     "color": "red",
+     "word": "boats"
+    }
+   ]
+  },
+  {
+   "text": "So he builds two tall towers and hangs the road from giant steel cables. This is a suspension bridge.",
+   "labels": [
+    {
+     "text": "SUSPENSION BRIDGE",
+     "color": "gold",
+     "word": "suspension"
+    }
+   ]
+  },
+  {
+   "text": "But when the wind picks up, the whole road starts twisting like a ribbon.",
+   "labels": [
+    {
+     "text": "TWISTING",
+     "color": "red",
+     "word": "twisting"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a deep steel frame under the road, so it can't twist. This is a stiffening truss. Now it holds still.",
+   "labels": [
+    {
+     "text": "STIFFENING TRUSS",
+     "color": "gold",
+     "word": "stiffening"
+    },
+    {
+     "text": "STEADY",
+     "color": "green",
+     "word": "still"
+    }
+   ]
+  },
+  {
+   "text": "But on hot days, the steel gets longer, and the road starts to buckle.",
+   "labels": [
+    {
+     "text": "BUCKLING",
+     "color": "red",
+     "word": "buckle"
+    }
+   ]
+  },
+  {
+   "text": "So he leaves little gaps with metal teeth that slide in and out. These are expansion joints.",
+   "labels": [
+    {
+     "text": "EXPANSION JOINTS",
+     "color": "gold",
+     "word": "expansion"
+    }
+   ]
+  },
+  {
+   "text": "And the first car drives across... [pause] it's your neighbor, on his way to fix his pool. [chuckles]",
+   "labels": [
+    {
+     "text": "FIRST CAR",
+     "color": "green",
+     "word": "first"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a bridge.",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}
