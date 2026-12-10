@@ -19,6 +19,8 @@
    K.makeJacob({scale})  a cartoon Jacob (big head, big eyes, outlined) for pilots / extra copies inside props.
    K.outline(group, width)  thin dark cartoon outline on every mesh of a prop (width ~.02 small, .04-.06 big props).
    K.decal(text, w, h, bg, fg) a canvas-texture label plane (signs, logos, numbers on props).
+   K.metal(c) steel/chrome/brass/gold, K.gloss(c) glossy paint, K.glass(c) windows: these reflect a sky environment so hero parts look
+   defined and shiny (plain K.mat with metalness > .5 renders nearly black; never do that).
    K.bolts(parent, positions, r)  little metal rivets; K.stripe(...) see code. Build props from many parts:
    rounded boxes, bevels, panel lines, rivets, decals, two or three materials; never a single plain box.  */
 (function () {
@@ -108,6 +110,21 @@
     [[-12, -10, 1.1], [9, -9, .9], [-13, 12, 1.2], [27, 11, 1], [36, -2, 1.3], [-24, 4, 1.2]].forEach(q => K.tree(g, q[0], q[1], q[2]));
     E.mesh(new T.BoxGeometry(11, .25, 8), E.std(0xf4f1ea, { roughness: .7 }), g, K.POOL[0], .12, K.POOL[2]);
     K.water = E.mesh(new T.BoxGeometry(9, .1, 6), new T.MeshStandardMaterial({ color: 0x35c6ee, roughness: .3, metalness: .05, emissive: 0x0a6f9a, emissiveIntensity: .35 }), g, K.POOL[0], .27, K.POOL[2]);
+
+    /* ----- reflections: a small sky + softbox environment so metal, chrome, glass and glossy paint read as defined, shiny
+       surfaces (without it metalness > .5 renders nearly black). Use K.metal / K.gloss / K.glass for hero props. ----- */
+    {
+      const pm = new T.PMREMGenerator(E.R), es = new T.Scene();
+      { const sg = new T.SphereGeometry(50, 32, 16), pos = sg.attributes.position, col = [], c = new T.Color(), top = new T.Color(.35, .62, .98), hor = new T.Color(.85, .93, 1), gnd = new T.Color(.32, .5, .24);
+        for (let i = 0; i < pos.count; i++) { const y = pos.getY(i) / 50; if (y > 0) c.copy(hor).lerp(top, Math.min(1, y / .7)); else c.copy(hor).lerp(gnd, Math.min(1, -y / .3)); c.multiplyScalar(.55); col.push(c.r, c.g, c.b); }
+        sg.setAttribute('color', new T.Float32BufferAttribute(col, 3)); es.add(new T.Mesh(sg, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); }
+      const sb = new T.MeshBasicMaterial({ color: 0xffffff }); sb.color.multiplyScalar(1.6);
+      [[20, 30, 10, 14, 6], [-25, 18, -15, 10, 5], [5, 12, 35, 18, 3]].forEach(q => { const m = new T.Mesh(new T.PlaneGeometry(q[3], q[4]), sb); m.position.set(q[0], q[1], q[2]); m.lookAt(0, 0, 0); es.add(m); });
+      K.env = pm.fromScene(es, .03).texture; pm.dispose(); E.R.setRenderTarget(null);
+    }
+    K.metal = (c, o) => E.std(c, Object.assign({ metalness: .8, roughness: .25, envMap: K.env, envMapIntensity: 1.05 }, o || {}));   // steel, chrome, brass, gold
+    K.gloss = (c, o) => E.std(c, Object.assign({ metalness: .1, roughness: .3, envMap: K.env, envMapIntensity: .22 }, o || {})); // glossy painted parts
+    K.glass = (c, o) => E.std(c || 0x9fd4f5, Object.assign({ metalness: .35, roughness: .06, envMap: K.env, envMapIntensity: .5 }, o || {}));
 
     /* ----- detail: grass tufts, flower beds, distant hills and tree line, rim light ----- */
     {
