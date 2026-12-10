@@ -6,7 +6,9 @@ Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-
 ## The story formula
 - Narrator talks to the viewer about "your friend Jacob". Jacob tries to build something in a dumb way, it fails,
   then each beat is: **"So he <fix>. This is a <real term>. But <new problem>."** Each problem is caused by the
-  previous fix or by going bigger. 8 to 10 beats. End: **"Great job, Jacob. You built a <thing>."**
+  previous fix or by going bigger. 8 to 10 beats. End: **"Great job, Jacob. You built a <thing>. What should he build next?"** (the spoken
+  question invites comments; it is part of the last beat and counts toward the 900-1,150 characters). The last shot holds a
+  wide hero view with Jacob waving until the question ends.
 - Beat 1 always: the dumb version ("Boom, he has a <thing>."), it fails, then "[sighs] Jacob. Come on, bro."
 - Running gags: the neighbor's pool (things land in it), the neighbor himself. Keep it light and funny.
 - Every term must be real engineering and correctly explained in plain words (look anything you are unsure of
@@ -58,10 +60,24 @@ Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-
 - `SCENE.cuts[bi]` = list of spoken words where the beat cuts to its next shot (one per extra shot, in order;
   the word must be spoken after the previous cut word). Put the action on the word (splash on "pool").
 - 2-4 shots per beat, a cut every 2-4 s. Close-up of the part when its term is named; wide when it fails.
+- Cut words must be unique after the previous cut (e.g. "He" also matches an earlier "he"; pick a word that only appears
+  where the cut should happen).
+- Close-ups: shoot from the open side of the model; nothing in front of the part (Jacob's head, columns, fences, trees).
 - Framing: the subject large and clear, never hidden by fences, trees, wings, the camera inside an object,
   or a blown-out white background. Use E.move/E.look; little shake (only on impacts).
 
-## Model quality bar (the owner wants these to look GOOD, not like placeholder blocks)
+## Model quality bar (the owner wants every model VERY defined and good looking, never placeholder blocks)
+- Materials: K.metal for steel, chrome, brass and gold; K.gloss for painted bodies (cars, carts, engines, hulls); K.glass for
+  windows. They reflect a sky environment so edges and curves catch highlights. Never give a plain K.mat metalness above .5
+  (it renders nearly black). Keep 2-3 strongly different colors per model so parts separate from each other and from the
+  sky and grass (no white-on-sky, no green-on-grass, no dark-on-dark).
+- Shapes: rounded or bevelled everything (RoundedBoxGeometry, bevelled ExtrudeGeometry, lathes, tubes). No plain BoxGeometry
+  for any hero part bigger than about 0.3 m. Real-object details: seams and panel lines, rivets (K.bolts), hinges, handles,
+  lights, small decals or numbers, wheels with hubs, cables with end fittings.
+- Outlines: K.outline on every prop: .03-.05 for big props, .015-.02 for small ones, so silhouettes read on a phone.
+- Hero still check: before the contact sheet, render one close still of each hero model at its final stage and Read it.
+  It must look like a finished toy or product shot: clear silhouette, visible highlights, no blown-out white, no black blobs.
+  If it looks plain, add parts and fix materials before anything else.
 - The invention is the star: build it from many parts (10-40 meshes per stage): rounded boxes and lathe/extrude
   shapes instead of plain boxes, panel lines, rivets (K.bolts), hinges, pipes (TubeGeometry), windows, lights,
   decals/numbers (K.decal), 2-3 colors per object (a main color, a trim color, dark metal details).
