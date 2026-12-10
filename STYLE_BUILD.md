@@ -10,6 +10,12 @@ Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-
   question invites comments; it is part of the last beat and counts toward the 900-1,150 characters). The last shot holds a
   wide hero view with Jacob waving until the question ends.
 - Beat 1 always: the dumb version ("Boom, he has a <thing>."), it fails, then "[sighs] Jacob. Come on, bro."
+- Slang humor: add 2-3 short bits of casual slang per script, said in the same calm, dry voice, for example "lowkey",
+  "highkey", "no cap", "it's giving <thing>", "bro thought he cooked", "this is not it", "for real", "W" / "L"
+  ("that's an L"), "he's so locked in". Write them as words the voice can say: "lowkey", not "lwk"; "for real", not
+  "fr". Use them for reactions and failures, never inside a term's explanation (the engineering stays clear and correct).
+  Nothing mean or crude, no swearing. Example: "Boom, he has a helicopter. Lowkey proud of him. The fan spins up... and
+  the chair spins the other way. Bro thought he cooked."
 - Running gags: the neighbor's pool (things land in it), the neighbor himself. Keep it light and funny.
 - Every term must be real engineering and correctly explained in plain words (look anything you are unsure of
   up with WebSearch first). No numbers you have not checked. Nothing dangerous to copy (no "how to make
