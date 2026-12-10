@@ -1,0 +1,127 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob bolts a giant fan to the top of a lawn chair. Boom, he has a helicopter. [pause] The fan spins up... and the chair spins the other way. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "HELICOPTER?",
+     "color": "gold",
+     "word": "helicopter"
+    },
+    {
+     "text": "SPINNING",
+     "color": "red",
+     "word": "other"
+    }
+   ]
+  },
+  {
+   "text": "So he puts a small propeller on a long tail, pushing against the spin. This is a tail rotor. Now the chair holds still.",
+   "labels": [
+    {
+     "text": "TAIL ROTOR",
+     "color": "gold",
+     "word": "rotor"
+    },
+    {
+     "text": "STABLE",
+     "color": "green",
+     "word": "still"
+    }
+   ]
+  },
+  {
+   "text": "But the flat fan blades barely push any air down. It won't leave the ground.",
+   "labels": [
+    {
+     "text": "NO LIFT",
+     "color": "red",
+     "word": "ground"
+    }
+   ]
+  },
+  {
+   "text": "So he gives the blades a curved shape, like a long skinny wing. This is an airfoil. And slowly... he lifts off.",
+   "labels": [
+    {
+     "text": "AIRFOIL",
+     "color": "gold",
+     "word": "airfoil"
+    },
+    {
+     "text": "LIFTOFF",
+     "color": "green",
+     "word": "lifts"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] But he can only go straight up and down. He can't steer.",
+   "labels": [
+    {
+     "text": "NO STEERING",
+     "color": "red",
+     "word": "steer"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a tilting ring that changes the angle of each blade as it spins around. This is a swashplate. Now he can fly forward.",
+   "labels": [
+    {
+     "text": "SWASHPLATE",
+     "color": "gold",
+     "word": "swashplate"
+    },
+    {
+     "text": "STEERING",
+     "color": "green",
+     "word": "forward"
+    }
+   ]
+  },
+  {
+   "text": "But then the engine quits, and he starts dropping.",
+   "labels": [
+    {
+     "text": "ENGINE OUT",
+     "color": "red",
+     "word": "quits"
+    }
+   ]
+  },
+  {
+   "text": "So he flattens the blades, and the air rushing up keeps them spinning, like a maple seed. This is autorotation. He floats down softly... right into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "AUTOROTATION",
+     "color": "gold",
+     "word": "autorotation"
+    },
+    {
+     "text": "SOFT LANDING",
+     "color": "green",
+     "word": "softly"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a helicopter.",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

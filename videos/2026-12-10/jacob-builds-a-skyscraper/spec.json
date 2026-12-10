@@ -1,0 +1,127 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob stacks fifty cardboard boxes in your backyard. Boom, he has a skyscraper. [pause] The bottom boxes get crushed, and the whole tower folds over. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "SKYSCRAPER?",
+     "color": "gold",
+     "word": "skyscraper"
+    },
+    {
+     "text": "CRUSHED",
+     "color": "red",
+     "word": "crushed"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a grid of steel columns and beams, all bolted together. This is a steel frame. Now it stands tall.",
+   "labels": [
+    {
+     "text": "STEEL FRAME",
+     "color": "gold",
+     "word": "frame"
+    },
+    {
+     "text": "STANDING",
+     "color": "green",
+     "word": "tall"
+    }
+   ]
+  },
+  {
+   "text": "But up top, the wind makes the whole thing sway, and Jacob gets seasick.",
+   "labels": [
+    {
+     "text": "SWAYING",
+     "color": "red",
+     "word": "sway"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs a giant heavy ball near the top that swings against the sway. This is a tuned mass damper. Now the swaying calms down.",
+   "labels": [
+    {
+     "text": "TUNED MASS DAMPER",
+     "color": "gold",
+     "word": "tuned"
+    },
+    {
+     "text": "STEADY",
+     "color": "green",
+     "word": "calms"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] But it takes him an hour to climb the stairs.",
+   "labels": [
+    {
+     "text": "TOO MANY STAIRS",
+     "color": "red",
+     "word": "stairs"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a box on steel ropes, balanced by a heavy weight on the other side. This is an elevator counterweight. Now the motor has way less to lift.",
+   "labels": [
+    {
+     "text": "COUNTERWEIGHT",
+     "color": "gold",
+     "word": "counterweight"
+    },
+    {
+     "text": "EASY LIFT",
+     "color": "green",
+     "word": "less"
+    }
+   ]
+  },
+  {
+   "text": "But then an earthquake hits, and the ground shakes the whole tower.",
+   "labels": [
+    {
+     "text": "EARTHQUAKE",
+     "color": "red",
+     "word": "earthquake"
+    }
+   ]
+  },
+  {
+   "text": "So he sets the building on thick rubber pads, so the ground can shake underneath it. This is base isolation. Now the tower barely moves. Your neighbor's pool, though... [chuckles]",
+   "labels": [
+    {
+     "text": "BASE ISOLATION",
+     "color": "gold",
+     "word": "base"
+    },
+    {
+     "text": "STEADY",
+     "color": "green",
+     "word": "moves"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a skyscraper.",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

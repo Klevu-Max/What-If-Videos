@@ -1,0 +1,127 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob nails a long wooden ramp to a ladder and rides a wagon down it. Boom, he has a roller coaster. [pause] Halfway down, the wagon tips right off the side. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "ROLLER COASTER?",
+     "color": "gold",
+     "word": "coaster"
+    },
+    {
+     "text": "TIPPED OVER",
+     "color": "red",
+     "word": "tips"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a steel track, and adds extra wheels that grip the rails from underneath. These are upstop wheels. Now the cart can't fly off.",
+   "labels": [
+    {
+     "text": "UPSTOP WHEELS",
+     "color": "gold",
+     "word": "upstop"
+    },
+    {
+     "text": "LOCKED ON",
+     "color": "green",
+     "word": "off"
+    }
+   ]
+  },
+  {
+   "text": "But the cart is too slow to get up the first hill.",
+   "labels": [
+    {
+     "text": "TOO SLOW",
+     "color": "red",
+     "word": "slow"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a chain that drags the cart all the way to the top. This is a lift hill. Then gravity does the rest.",
+   "labels": [
+    {
+     "text": "LIFT HILL",
+     "color": "gold",
+     "word": "lift"
+    },
+    {
+     "text": "GRAVITY",
+     "color": "green",
+     "word": "gravity"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] But at the bottom of the round loop, Jacob gets squished flat into his seat.",
+   "labels": [
+    {
+     "text": "SQUISHED",
+     "color": "red",
+     "word": "squished"
+    }
+   ]
+  },
+  {
+   "text": "So he reshapes it like a teardrop, tight at the top and wider at the bottom. This is a clothoid loop. Now the ride is smooth.",
+   "labels": [
+    {
+     "text": "CLOTHOID LOOP",
+     "color": "gold",
+     "word": "clothoid"
+    },
+    {
+     "text": "SMOOTH",
+     "color": "green",
+     "word": "smooth"
+    }
+   ]
+  },
+  {
+   "text": "But at the end, the cart won't stop... and rolls straight into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "NO BRAKES",
+     "color": "red",
+     "word": "stop"
+    }
+   ]
+  },
+  {
+   "text": "So he puts metal fins under the cart and strong magnets along the track. These are magnetic brakes. Now it glides to a gentle stop.",
+   "labels": [
+    {
+     "text": "MAGNETIC BRAKES",
+     "color": "gold",
+     "word": "magnetic"
+    },
+    {
+     "text": "STOPPED",
+     "color": "green",
+     "word": "gentle"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a roller coaster.",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}
