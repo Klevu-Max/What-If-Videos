@@ -1,0 +1,122 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob holds a hair dryer under a giant trash bag, tied to a laundry basket. Boom, he has a hot air balloon. [pause] The bag floats up... without him. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "HOT AIR BALLOON?",
+     "color": "gold",
+     "word": "balloon"
+    },
+    {
+     "text": "NO JACOB",
+     "color": "red",
+     "word": "without"
+    }
+   ]
+  },
+  {
+   "text": "So he sews a huge bag out of tough nylon, open at the bottom. This is the envelope. It holds way more air.",
+   "labels": [
+    {
+     "text": "ENVELOPE",
+     "color": "gold",
+     "word": "envelope"
+    }
+   ]
+  },
+  {
+   "text": "But a hair dryer can't heat that much air. It's giving sad pancake.",
+   "labels": [
+    {
+     "text": "TOO COLD",
+     "color": "red",
+     "word": "heat"
+    }
+   ]
+  },
+  {
+   "text": "So he mounts a big gas flame under the opening. This is a burner. Hot air is lighter than cool air, so up he goes.",
+   "labels": [
+    {
+     "text": "BURNER",
+     "color": "gold",
+     "word": "burner"
+    },
+    {
+     "text": "LIFTOFF",
+     "color": "green",
+     "word": "up"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] But now he just keeps rising, and he can't get back down.",
+   "labels": [
+    {
+     "text": "CAN'T LAND",
+     "color": "red",
+     "word": "down"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a round flap at the very top that opens when he pulls a cord, letting hot air out. This is a parachute vent. Now he can come down.",
+   "labels": [
+    {
+     "text": "PARACHUTE VENT",
+     "color": "gold",
+     "word": "parachute"
+    },
+    {
+     "text": "DESCENDING",
+     "color": "green",
+     "word": "come"
+    }
+   ]
+  },
+  {
+   "text": "But he comes down a bit fast, and the plastic basket cracks in half. Lowkey rough landing.",
+   "labels": [
+    {
+     "text": "CRACKED",
+     "color": "red",
+     "word": "cracks"
+    }
+   ]
+  },
+  {
+   "text": "So he weaves a new basket out of wicker, which bends instead of breaking. This is a wicker gondola. Now he lands soft, no cap... right next to your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "WICKER GONDOLA",
+     "color": "gold",
+     "word": "wicker"
+    },
+    {
+     "text": "SOFT LANDING",
+     "color": "green",
+     "word": "soft"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a hot air balloon. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob straps a leaf blower to the back of a shopping cart. Boom, he has a race car. [pause] He hits the first corner... and the cart flips right over. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "RACE CAR?",
+     "color": "gold",
+     "word": "car"
+    },
+    {
+     "text": "FLIPPED",
+     "color": "red",
+     "word": "flips"
+    }
+   ]
+  },
+  {
+   "text": "So he welds a low, wide cage of steel tubes, all joined in triangles. This is a space frame. Now it stays flat in the corners.",
+   "labels": [
+    {
+     "text": "SPACE FRAME",
+     "color": "gold",
+     "word": "space"
+    },
+    {
+     "text": "STABLE",
+     "color": "green",
+     "word": "flat"
+    }
+   ]
+  },
+  {
+   "text": "But at top speed, air sneaks under the nose and lifts the front wheels. It's giving airplane.",
+   "labels": [
+    {
+     "text": "LIFTING OFF",
+     "color": "red",
+     "word": "lifts"
+    }
+   ]
+  },
+  {
+   "text": "So he bolts on a wing, flipped upside down, so the air pushes the car into the road. This is downforce. Now the tires stay planted.",
+   "labels": [
+    {
+     "text": "DOWNFORCE",
+     "color": "gold",
+     "word": "downforce"
+    },
+    {
+     "text": "PLANTED",
+     "color": "green",
+     "word": "planted"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] But his hard plastic wheels just spin and smoke. Bro thought he cooked.",
+   "labels": [
+    {
+     "text": "NO GRIP",
+     "color": "red",
+     "word": "spin"
+    }
+   ]
+  },
+  {
+   "text": "So he fits wide, soft rubber tires with no tread at all. These are slicks. More rubber touches the road, so they grip.",
+   "labels": [
+    {
+     "text": "SLICKS",
+     "color": "gold",
+     "word": "slicks"
+    },
+    {
+     "text": "GRIP",
+     "color": "green",
+     "word": "grip"
+    }
+   ]
+  },
+  {
+   "text": "But after a few laps, the brakes get so hot they glow and stop working... and he slides straight into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "BRAKES FADE",
+     "color": "red",
+     "word": "glow"
+    }
+   ]
+  },
+  {
+   "text": "So he adds big discs with air channels inside, so they cool down as they spin. These are ventilated disc brakes. No cap, now he stops on a dime.",
+   "labels": [
+    {
+     "text": "VENTILATED DISCS",
+     "color": "gold",
+     "word": "ventilated"
+    },
+    {
+     "text": "STOPPED",
+     "color": "green",
+     "word": "stops"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a race car. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}
