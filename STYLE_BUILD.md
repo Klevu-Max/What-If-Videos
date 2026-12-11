@@ -74,8 +74,12 @@ more toy-like than the owner now wants: the hero models must follow the REALISTI
   or a blown-out white background. Use E.move/E.look; little shake (only on impacts).
 
 ## Model quality bar: REALISTIC models (owner's request, Dec 11 2026)
-The owner wants the models to look like the real thing, not like toys. Jacob and the sunny suburb stay cartoon; every
-prop the story is about (the invention at each stage, the failed first version, tools, structures) is modelled realistically.
+The owner wants every model to look like the real thing, not like toys: the inventions, AND Jacob and the world. The look
+stays stylised (bright cartoon colours and grade, flat-shaded foliage, thin outline on Jacob), but every model has realistic
+proportions and real construction detail. engine/buildkit.js already gives a realistic-proportion Jacob (normal head and eyes),
+houses with lap siding, shingles, trimmed windows, shutters, gutters and a porch, branching trees, picket fences with posts,
+and a pool with coping, ladder and loungers. Any extra people, sets or props you add must match that: real proportions,
+real parts, stylised colours.
 - Research first: before modelling, WebSearch the real object (its real parts, layout and typical dimensions) and write the
   key measurements as a comment at the top of scene.js. Build to real scale and real proportions (a race car is ~4 m long
   and ~1 m tall with ~0.65 m wheels, not a chunky go-kart; a dam is tall and long, not a box). No cartoon-inflated parts.
@@ -92,7 +96,7 @@ prop the story is about (the invention at each stage, the failed first version, 
   vents and grilles, hoses and cables with end fittings, warning labels and small text decals (K.decal), lights with
   lenses, mounting brackets, welds, tread or texture where real parts have it. Every part the narration names must
   look exactly like the real part (look it up).
-- Outlines: no cartoon outline on realistic hero models (or at most K.outline(prop, .006)). Outlines stay on Jacob only.
+- Outlines: no cartoon outline on hero models (or at most K.outline(prop, .006)). Only Jacob keeps his thin outline.
 - Hero still check: before the contact sheet, render one close still of each hero model at its final stage and Read it.
   It must look like a real product or press photo of the real object: correct proportions, believable materials, visible
   surface texture, no toy look, no blown-out white, no black blobs. If it looks like a toy or a placeholder, fix the
