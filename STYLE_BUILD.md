@@ -1,7 +1,8 @@
 # "Jacob builds a ___" — build format (current format, 3 videos a day)
 
 Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-09 videos in
-`videos/2026-12-09/` (airplane, submarine, bridge). Match their look, pacing, framing and audio.
+`videos/2026-12-09/` (airplane, submarine, bridge). Match their pacing, framing, story beats and audio. Their models are
+more toy-like than the owner now wants: the hero models must follow the REALISTIC model bar below.
 
 ## The story formula
 - Narrator talks to the viewer about "your friend Jacob". Jacob tries to build something in a dumb way, it fails,
@@ -72,28 +73,37 @@ Approved reference: `build/rocket` (spec.json + scene.js) and the three 2026-12-
 - Framing: the subject large and clear, never hidden by fences, trees, wings, the camera inside an object,
   or a blown-out white background. Use E.move/E.look; little shake (only on impacts).
 
-## Model quality bar (the owner wants every model VERY defined and good looking, never placeholder blocks)
-- Materials: K.metal for steel, chrome, brass and gold; K.gloss for painted bodies (cars, carts, engines, hulls); K.glass for
-  windows. They reflect a sky environment so edges and curves catch highlights. Never give a plain K.mat metalness above .5
-  (it renders nearly black). Keep 2-3 strongly different colors per model so parts separate from each other and from the
-  sky and grass (no white-on-sky, no green-on-grass, no dark-on-dark).
-- Shapes: rounded or bevelled everything (RoundedBoxGeometry, bevelled ExtrudeGeometry, lathes, tubes). No plain BoxGeometry
-  for any hero part bigger than about 0.3 m. Real-object details: seams and panel lines, rivets (K.bolts), hinges, handles,
-  lights, small decals or numbers, wheels with hubs, cables with end fittings.
-- Outlines: K.outline on every prop: .03-.05 for big props, .015-.02 for small ones, so silhouettes read on a phone.
+## Model quality bar: REALISTIC models (owner's request, Dec 11 2026)
+The owner wants the models to look like the real thing, not like toys. Jacob and the sunny suburb stay cartoon; every
+prop the story is about (the invention at each stage, the failed first version, tools, structures) is modelled realistically.
+- Research first: before modelling, WebSearch the real object (its real parts, layout and typical dimensions) and write the
+  key measurements as a comment at the top of scene.js. Build to real scale and real proportions (a race car is ~4 m long
+  and ~1 m tall with ~0.65 m wheels, not a chunky go-kart; a dam is tall and long, not a box). No cartoon-inflated parts.
+- Materials: use K.real(kind, color) for every hero surface: 'paint' (clearcoat car/aircraft paint), 'metal' (brushed steel or
+  aluminium), 'chrome', 'rubber', 'plastic', 'concrete', 'asphalt', 'wood', 'fabric', 'wicker', 'rust', 'leather', 'carbon'. Set
+  opts.repeat so the texture scale matches the part's size, and opts.dirt (.2-.5) on things that live outside. K.glass for
+  windows. K.metal / K.gloss only for tiny details. Never a plain K.mat with metalness above .5.
+- Colours: real-world colours, not toy primaries: real paint schemes (e.g. deep metallic blue with white and carbon, safety
+  orange, concrete grey, aged galvanised steel, natural wicker brown). One accent colour at most. Keep enough contrast
+  that the model separates from sky and grass, but never candy-coloured.
+- Shapes: real silhouettes. Lathe, extrude with bevels, tubes along curves, K.bevelBox for panels. Many segments on round
+  parts (32+). No plain BoxGeometry for anything bigger than about 0.2 m. Thin real parts stay thin (cables, rails, struts).
+- Detail density: 40-150 meshes per final stage. Panel gaps (K.panelLine), bolts and rivets (K.bolts), hinges, latches,
+  vents and grilles, hoses and cables with end fittings, warning labels and small text decals (K.decal), lights with
+  lenses, mounting brackets, welds, tread or texture where real parts have it. Every part the narration names must
+  look exactly like the real part (look it up).
+- Outlines: no cartoon outline on realistic hero models (or at most K.outline(prop, .006)). Outlines stay on Jacob only.
 - Hero still check: before the contact sheet, render one close still of each hero model at its final stage and Read it.
-  It must look like a finished toy or product shot: clear silhouette, visible highlights, no blown-out white, no black blobs.
-  If it looks plain, add parts and fix materials before anything else.
-- The invention is the star: build it from many parts (10-40 meshes per stage): rounded boxes and lathe/extrude
-  shapes instead of plain boxes, panel lines, rivets (K.bolts), hinges, pipes (TubeGeometry), windows, lights,
-  decals/numbers (K.decal), 2-3 colors per object (a main color, a trim color, dark metal details).
-- Call K.outline(prop, .02-.06) on every prop group and use K.makeJacob() for any extra Jacob (pilot, driver).
+  It must look like a real product or press photo of the real object: correct proportions, believable materials, visible
+  surface texture, no toy look, no blown-out white, no black blobs. If it looks like a toy or a placeholder, fix the
+  proportions, materials and detail before anything else.
+- Use K.makeJacob() for any extra Jacob (pilot, driver).
 - Each "fix" must visibly change the model (new part slides/grows into place with E.easeOut, not just appears).
 - Failures are physical and readable: things bend, tilt, crack into pieces, leak particles, catch fire, splash.
 - Effects: use K.flame / K.smoke / K.dust / K.splash, add your own particles for sparks, water, wind lines.
 - Close-ups fill 50-70% of the frame with the part being named; wides show the whole thing plus Jacob for scale.
-- Before rendering, compare your stills side by side with the 2026-12-09 references: if your props look plainer,
-  add detail first.
+- Before rendering, check every still: if a prop looks plainer, more toy-like or less real than the object it
+  represents, add detail and fix materials first.
 
 ## Check, render, post
 - Stills first: WHATIF_FRAMES = 15-18 frames spread over every shot, contact sheet, Read it, fix, repeat (max 3 rounds).

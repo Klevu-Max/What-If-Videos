@@ -21,6 +21,8 @@
    K.decal(text, w, h, bg, fg) a canvas-texture label plane (signs, logos, numbers on props).
    K.metal(c) steel/chrome/brass/gold, K.gloss(c) glossy paint, K.glass(c) windows: these reflect a sky environment so hero parts look
    defined and shiny (plain K.mat with metalness > .5 renders nearly black; never do that).
+   K.real(kind, color, opts)  REALISTIC textured PBR materials (paint, metal, chrome, rubber, plastic, concrete, asphalt, wood, fabric, wicker, rust, leather, carbon)
+   K.bevelBox(w,h,d,r), K.panelLine(parent,a,b)  bevelled boxes and seam grooves for real-looking panels.
    K.bolts(parent, positions, r)  little metal rivets; K.stripe(...) see code. Build props from many parts:
    rounded boxes, bevels, panel lines, rivets, decals, two or three materials; never a single plain box.  */
 (function () {
@@ -125,6 +127,53 @@
     K.metal = (c, o) => E.std(c, Object.assign({ metalness: .8, roughness: .25, envMap: K.env, envMapIntensity: 1.05 }, o || {}));   // steel, chrome, brass, gold
     K.gloss = (c, o) => E.std(c, Object.assign({ metalness: .1, roughness: .3, envMap: K.env, envMapIntensity: .22 }, o || {})); // glossy painted parts
     K.glass = (c, o) => E.std(c || 0x9fd4f5, Object.assign({ metalness: .35, roughness: .06, envMap: K.env, envMapIntensity: .5 }, o || {}));
+
+    /* ----- REALISTIC materials: K.real(kind, color, opts) -> a textured PBR material (colour map + roughness map + bump map, all procedural,
+       cached per kind+colour). Use these for hero models so surfaces read as real stuff, not plastic toys.
+       kinds: 'paint' (car/aircraft paint, clearcoat), 'metal' (brushed steel/aluminium), 'chrome', 'rubber' (tyres, hoses), 'plastic' (moulded, slightly
+       textured), 'concrete', 'asphalt', 'wood', 'fabric' (nylon/canvas, fine weave), 'wicker', 'rust' (weathered steel), 'leather', 'carbon' (carbon fibre).
+       opts.repeat = [u, v] texture repeat (default by kind), opts.dirt = 0..1 grime, any MeshStandard/Physical option to override.
+       Textures are UV-mapped: on Box/RoundedBox/Cylinder/Lathe/Extrude geometry set opts.repeat to roughly the part's size in metres / tile size. */
+    const RT = {};
+    const tex = (key, f, rep) => { const t = RT[key] || (RT[key] = E.canvasTex(512, 512, f)); const c = t.clone(); c.needsUpdate = true; c.wrapS = c.wrapT = T.RepeatWrapping; c.repeat.set(rep[0], rep[1]); return c; };
+    const noise = (c, w, h, n, a, sz) => { for (let i = 0; i < n; i++) { const v = Math.floor(E.R2(0, 255)); c.fillStyle = `rgba(${v},${v},${v},${a})`; const s = E.R2(sz[0], sz[1]); c.fillRect(E.R2(0, w), E.R2(0, h), s, s); } };
+    const GEN = {
+      paint:    { rep: [1, 1], rough: [.18, .3], bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, 6000, .05, [1, 2]); }, bs: .002, metal: .25, clear: 1 },
+      metal:    { rep: [1, 1], rough: [.25, .45], bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y++) { const v = 110 + Math.floor(E.R2(0, 40)); c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(0, y, w, 1); } }, bs: .004, metal: .9 },
+      chrome:   { rep: [1, 1], rough: [.05, .12], bump: null, metal: 1 },
+      rubber:   { rep: [2, 2], rough: [.75, .95], bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, 9000, .25, [1, 3]); }, bs: .01, metal: 0 },
+      plastic:  { rep: [2, 2], rough: [.4, .6], bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, 12000, .12, [1, 2]); }, bs: .004, metal: 0 },
+      concrete: { rep: [.5, .5], rough: [.8, 1], col: (c, w, h, b) => { c.fillStyle = b; c.fillRect(0, 0, w, h); noise(c, w, h, 14000, .08, [1, 4]); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(40,35,30,${E.R2(.03, .1)})`; c.beginPath(); c.arc(E.R2(0, w), E.R2(0, h), E.R2(10, 60), 0, 7); c.fill(); } },
+                  bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, 16000, .3, [1, 4]); }, bs: .02, metal: 0 },
+      asphalt:  { rep: [.5, .5], rough: [.85, 1], col: (c, w, h, b) => { c.fillStyle = b; c.fillRect(0, 0, w, h); noise(c, w, h, 30000, .25, [1, 3]); }, bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, 30000, .5, [1, 3]); }, bs: .02, metal: 0 },
+      wood:     { rep: [1, 1], rough: [.55, .8], col: (c, w, h, b) => { c.fillStyle = b; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 2) { c.fillStyle = `rgba(60,35,15,${(.5 + .5 * Math.sin(y * .09 + Math.sin(y * .013) * 4)) * .25})`; c.fillRect(0, y, w, 2); } },
+                  bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) { const v = 100 + Math.floor(E.R2(0, 60)); c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(0, y, w, 1); } }, bs: .01, metal: 0 },
+      fabric:   { rep: [6, 6], rough: [.7, .85], bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < w; i += 4) { c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(i, 0, 2, h); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, i, w, 2); } }, bs: .006, metal: 0, sheen: 1 },
+      wicker:   { rep: [3, 1.5], rough: [.7, .9], col: (c, w, h, b) => { c.fillStyle = '#4a2e14'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 32) { const o = (y / 16) % 2 ? 16 : 0, g = c.createLinearGradient(0, y, 0, y + 16); g.addColorStop(0, b); g.addColorStop(.5, '#e6c58c'); g.addColorStop(1, '#7a4c22'); c.fillStyle = g; c.fillRect(x + o + 1, y + 1, 28, 14); } },
+                  bump: (c, w, h) => { c.fillStyle = '#202020'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 32) { const o = (y / 16) % 2 ? 16 : 0, g = c.createLinearGradient(0, y, 0, y + 16); g.addColorStop(0, '#606060'); g.addColorStop(.5, '#ffffff'); g.addColorStop(1, '#606060'); c.fillStyle = g; c.fillRect(x + o + 1, y + 1, 28, 14); } }, bs: .03, metal: 0 },
+      rust:     { rep: [1, 1], rough: [.6, .95], col: (c, w, h, b) => { c.fillStyle = b; c.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(${E.R2(120, 170)},${E.R2(55, 80)},20,${E.R2(.05, .25)})`; c.beginPath(); c.arc(E.R2(0, w), E.R2(0, h), E.R2(4, 30), 0, 7); c.fill(); } },
+                  bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, 12000, .3, [1, 5]); }, bs: .01, metal: .5 },
+      leather:  { rep: [2, 2], rough: [.45, .65], bump: (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, 8000, .2, [2, 5]); }, bs: .008, metal: 0 },
+      carbon:   { rep: [8, 8], rough: [.2, .35], col: (c, w, h, b) => { c.fillStyle = '#111317'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 16) { c.fillStyle = ((x + y) / 16) % 2 ? '#2a2e35' : '#16181c'; c.fillRect(x, y, 16, 16); } }, bump: null, metal: .2, clear: 1 },
+    };
+    K.real = function (kind, color, o) {
+      o = Object.assign({}, o || {}); const g = GEN[kind] || GEN.plastic, rep = o.repeat || g.rep, dirt = o.dirt || 0; delete o.repeat; delete o.dirt;
+      const base = '#' + new T.Color(color == null ? 0x9aa0a6 : color).getHexString();
+      const m = { color: g.col ? 0xffffff : (color == null ? 0x9aa0a6 : color), metalness: g.metal, envMap: K.env, envMapIntensity: g.metal > .5 ? 1.1 : .35 };
+      if (g.col) m.map = tex(kind + base, (c, w, h) => g.col(c, w, h, base), rep);
+      else if (dirt > 0) m.map = tex('dirt' + base + dirt, (c, w, h) => { c.fillStyle = base; c.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(50,40,30,${E.R2(0, .08) * dirt})`; c.beginPath(); c.arc(E.R2(0, w), E.R2(0, h), E.R2(5, 40), 0, 7); c.fill(); } }, rep);
+      if (m.map) m.color = 0xffffff;
+      m.roughnessMap = tex('r' + kind, (c, w, h) => { const a = g.rough; c.fillStyle = `rgb(${a[0] * 255},${a[0] * 255},${a[0] * 255})`; c.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const v = Math.floor(E.R2(a[0], a[1]) * 255); c.fillStyle = `rgba(${v},${v},${v},.5)`; c.fillRect(E.R2(0, w), E.R2(0, h), 3, 3); } }, rep);
+      m.roughness = 1;
+      if (g.bump) { m.bumpMap = tex('b' + kind, g.bump, rep); m.bumpScale = g.bs; }
+      if (g.clear) { m.clearcoat = 1; m.clearcoatRoughness = .08; }
+      return g.clear ? new T.MeshPhysicalMaterial(Object.assign(m, o)) : new T.MeshStandardMaterial(Object.assign(m, o));
+    };
+    /* K.bevelBox(w, h, d, r) rounded/bevelled box with clean UVs; K.panelLine(parent, a, b) a thin dark seam groove between two points */
+    K.bevelBox = (w, h, d, r) => new T.RoundedBoxGeometry(w, h, d, 3, Math.min(r || .02, Math.min(w, h, d) / 2 - .001));
+    K.panelLine = (parent, a, b, mat) => { const v = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = v.length();
+      const m = E.mesh(new T.CylinderGeometry(.004, .004, L, 4), mat || E.std(0x15171a, { roughness: .9 }), parent, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize()); m.userData.noOutline = true; m.castShadow = false; return m; };
 
     /* ----- detail: grass tufts, flower beds, distant hills and tree line, rim light ----- */
     {
