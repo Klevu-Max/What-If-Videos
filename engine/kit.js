@@ -22,6 +22,11 @@
     [c, a, b].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
     return g;
   }
+  function limb(prof, mat, parent, len) { // realistic tapered limb from the joint downward: prof = [[radius, 0..1 along], ...]
+    const g = new T.Group(); parent.add(g); const pts = prof.map(q => new T.Vector2(q[0], -q[1] * len));
+    const geo = new T.LatheGeometry(pts.reverse(), 24); const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m);
+    const a = new T.Mesh(sph(prof[0][0], 16, 12), mat); a.castShadow = true; g.add(a); return g;
+  }
   function M(color, o) { return new T.MeshStandardMaterial(Object.assign({ color, roughness: .62, metalness: .02 }, o || {})); }
   function mesh(geo, mat, parent, x, y, z, sx, sy, sz) {
     const m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); if (sx != null) m.scale.set(sx, sy, sz);
@@ -41,13 +46,25 @@
     const root = new T.Group(); root.scale.setScalar(o.scale);
     const body = new T.Group(); root.add(body);              // moves for bobbing / falling
     const hips = new T.Group(); hips.position.y = .92; body.add(hips);
-    mesh(G('pelvis', () => new T.SphereGeometry(.17, 24, 16)), pantsM, hips, 0, .02, 0, 1.08, .8, .78);
+    if (o.real) { mesh(G('rpelvis', () => new T.SphereGeometry(.15, 28, 18)), pantsM, hips, 0, .0, 0, 1.0, .72, .68);
+      mesh(G('belt', () => new T.TorusGeometry(.15, .016, 8, 40)), M(0x3b2a1c, { roughness: .5 }), hips, 0, .085, 0, 1, 1, .7).rotation.x = Math.PI / 2;
+      mesh(G('buckle', () => new T.BoxGeometry(.04, .03, .01)), M(0xc0c4c8, { metalness: .8, roughness: .3 }), hips, 0, .085, .107);
+      [-1, 1].forEach(s2 => mesh(G('pock', () => new T.BoxGeometry(.004, .08, .05)), M(new T.Color(o.pants).multiplyScalar(.75).getHex()), hips, s2 * .13, .03, .06).rotation.y = s2 * .5); }
+    else mesh(G('pelvis', () => new T.SphereGeometry(.17, 24, 16)), pantsM, hips, 0, .02, 0, 1.08, .8, .78);
     const spine = new T.Group(); spine.position.y = .06; hips.add(spine);
     // torso: smooth lathe shape (narrow waist, broad chest)
     const torsoG = G('torso', () => { const pts = []; const prof = [[.0, .15], [.08, .17], [.2, .19], [.34, .215], [.44, .2], [.5, .14], [.53, .06], [.535, 0]];
       prof.forEach(p => pts.push(new T.Vector2(p[1], p[0]))); const g = new T.LatheGeometry(pts, 28); g.scale(1, 1, .72); return g; });
-    mesh(torsoG, shirtM, spine, 0, 0, 0);
-    if (!o.suit) mesh(G('collar', () => new T.TorusGeometry(.085, .025, 10, 24)), shirtM, spine, 0, .5, 0).rotation.x = Math.PI / 2;
+    if (o.real && !o.suit) { // athletic teen torso: narrow waist, flat front/back, sloped shoulders, a t-shirt with hem and ribbed collar
+      const rt = G('rtorso', () => { const pts = []; [[.0, .142], [.06, .138], [.16, .14], [.26, .158], [.36, .17], [.43, .168], [.48, .14], [.52, .09], [.54, .05], [.545, 0]].forEach(q => pts.push(new T.Vector2(q[1], q[0])));
+        const g = new T.LatheGeometry(pts, 32); g.scale(1.18, 1, .64); const p = g.attributes.position;
+        for (let k = 0; k < p.count; k++) { const y = p.getY(k), z = p.getZ(k); if (z > 0 && y > .22 && y < .46) p.setZ(k, z * (1 + .1 * Math.sin((y - .22) / .24 * Math.PI))); } // chest
+        g.computeVertexNormals(); return g; });
+      mesh(rt, shirtM, spine, 0, 0, 0);
+      mesh(G('hem', () => new T.TorusGeometry(.162, .01, 6, 40)), shirtM, spine, 0, .01, 0, 1.03, 1, .66).rotation.x = Math.PI / 2;
+      mesh(G('rcollar', () => new T.TorusGeometry(.062, .012, 8, 28)), M(new T.Color(o.shirt).multiplyScalar(.82).getHex(), { roughness: .8 }), spine, 0, .535, .008, 1, 1, .85).rotation.x = Math.PI / 2 - .15;
+    } else mesh(torsoG, shirtM, spine, 0, 0, 0);
+    if (!o.suit && !o.real) mesh(G('collar', () => new T.TorusGeometry(.085, .025, 10, 24)), shirtM, spine, 0, .5, 0).rotation.x = Math.PI / 2;
     if (o.jacket) { // life vest: a padded shell over the chest, a front zip and two straps
       const jm = M(o.jacket, { roughness: .45 }), sm = M(0x1d1d1d, { roughness: .6 });
       const vestG = G('vest', () => { const pts = []; [[.1, .205], [.2, .225], [.3, .245], [.4, .235], [.47, .19], [.5, .13]].forEach(p => pts.push(new T.Vector2(p[1], p[0]))); const g = new T.LatheGeometry(pts, 28); g.scale(1, 1, .8); return g; });
@@ -68,7 +85,7 @@
     }
     // neck + head
     const neck = new T.Group(); neck.position.y = .53; spine.add(neck);
-    capsule(.055, .07, skinM, neck, false);
+    if (o.real) { const nk = capsule(.046, .09, skinM, neck, false); nk.position.y = -.02; } else capsule(.055, .07, skinM, neck, false);
     const head = new T.Group(); head.position.y = .2 + ((o.head || 1) - 1) * .1; head.scale.setScalar(o.head || 1); neck.add(head);
     if (!o.real) {
     mesh(sph(.15, 32, 24), skinM, head, 0, 0, 0, .95, 1.08, 1);
@@ -114,9 +131,11 @@
       [-1, 1].forEach(s => { const ear = new T.Group(); ear.position.set(s * .126, -.005, -.01); ear.rotation.y = s * .3; head.add(ear);
         mesh(sph(.03, 16, 12), skinM, ear, 0, 0, 0, .32, 1, .65); noOl(mesh(G('earin', () => new T.TorusGeometry(.017, .0045, 6, 16)), skinD, ear, s * .008, .002, 0, 1, 1.3, 1)).rotation.y = Math.PI / 2; });
       // nose: a sculpted bridge into a rounded tip with nostril wings
-      noOl(mesh(sph(.016, 16, 12), skinM, head, 0, -.005, .138, .62, 1.9, .75)).rotation.x = -.25;
-      noOl(mesh(sph(.016, 16, 12), skinM, head, 0, -.034, .152, 1.05, .85, 1));
-      [-1, 1].forEach(s => { noOl(mesh(sph(.0105, 12, 8), skinM, head, s * .015, -.04, .143, 1, .8, .9)); noOl(mesh(sph(.0045, 8, 6), darkM, head, s * .008, -.047, .148, 1.4, .55, 1)); });
+      noOl(mesh(sph(.015, 20, 14), skinM, head, 0, -.006, .139, .55, 2.0, .7)).rotation.x = -.3;                      // bridge
+      noOl(mesh(sph(.0145, 20, 14), skinM, head, 0, -.034, .151, 1.0, .85, .95));                                         // tip
+      [-1, 1].forEach(s => { noOl(mesh(sph(.0095, 14, 10), skinM, head, s * .0135, -.039, .143, 1, .8, .9)); noOl(mesh(sph(.0038, 8, 6), M(0x4a2a20), head, s * .0075, -.046, .147, 1.5, .5, 1)); });
+      noOl(mesh(sph(.006, 10, 8), skinD, head, 0, -.058, .142, 1, 1.6, .5));                                              // philtrum
+
       // eyes
       [-1, 1].forEach(s => {
         const e = new T.Group(); e.position.set(s * .046, .024, .128); head.add(e);
@@ -126,6 +145,7 @@
         const lid = new T.Group(); e.add(lid);
         noOl(mesh(G('rlid', () => new T.SphereGeometry(.0215, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2)), skinM, lid, 0, 0, 0, 1.15, .82, .82));
         const lash = noOl(mesh(G('lash', () => new T.TorusGeometry(.0215, .0018, 4, 20, Math.PI)), lashM, lid, 0, 0, 0, 1.15, .82, 1)); lash.rotation.x = Math.PI / 2;
+        noOl(mesh(G('crease', () => new T.TorusGeometry(.024, .0016, 4, 20, Math.PI)), skinD, e, 0, .006, .004, 1.1, .7, 1)).rotation.x = Math.PI / 2 - .2;
         noOl(mesh(G('rlow', () => new T.SphereGeometry(.0215, 20, 8, 0, Math.PI * 2, Math.PI * .66, Math.PI * .34)), skinM, e, 0, 0, .0005, 1.15, .82, .82));
         lids.push(lid); eyes.push(iris);
         const b = noOl(mesh(G('rbrow', () => { const c = new T.QuadraticBezierCurve3(new T.Vector3(-.024, -.003, .004), new T.Vector3(0, .007, .004), new T.Vector3(.026, -.003, -.006)); return new T.TubeGeometry(c, 12, .0042, 6); }), browM, head, s * .047, .054, .136));
@@ -133,14 +153,18 @@
       });
       // mouth
       mouth = new T.Group(); mouth.position.set(0, -.077, .136); head.add(mouth);
-      noOl(mesh(sph(.019, 16, 10), lipM, mouth, 0, .005, -.004, 1.4, .3, .5)); noOl(mesh(sph(.02, 16, 10), lipM, mouth, 0, -.007, -.005, 1.25, .4, .5));
+      const lipR = M(new T.Color(o.skin).lerp(new T.Color(0xb0524a), .55).getHex(), { roughness: .45 });
+      [-1, 1].forEach(s => noOl(mesh(sph(.012, 14, 10), lipR, mouth, s * .008, .005, -.003, 1.25, .38, .55)));        // upper lip (two lobes)
+      noOl(mesh(sph(.019, 16, 10), lipR, mouth, 0, -.007, -.004, 1.2, .45, .55));                                                       // lower lip
+      [-1, 1].forEach(s => noOl(mesh(sph(.003, 8, 6), skinD, mouth, s * .026, -.001, -.004)));
       smile = noOl(mesh(G('rsmile', () => new T.TorusGeometry(.028, .0025, 6, 20, Math.PI)), M(0x5a2a26), mouth, 0, .012, .003)); smile.rotation.z = Math.PI;
-      ohm = noOl(mesh(sph(.017, 14, 10), darkM, mouth, 0, -.004, .002, 1.1, 1.2, .5)); ohm.visible = false;
+      ohm = noOl(mesh(sph(.016, 14, 10), M(0x3a1512, { roughness: .8 }), mouth, 0, -.004, -.003, 1.05, 1.15, .28)); ohm.visible = false;
       if (o.hairStyle !== 'bald' && !o.suit) {
         const hM = hairM, hM2 = M(new T.Color(o.hair).multiplyScalar(1.4).getHex(), { roughness: .8 });
-        mesh(G('rcap', () => new T.SphereGeometry(.153, 32, 20, 0, Math.PI * 2, 0, Math.PI * .42)), hM, hairG, 0, .03, -.012, .89, 1.04, 1.02).rotation.x = -.45;
+        mesh(G('rcap', () => new T.SphereGeometry(.153, 32, 20, 0, Math.PI * 2, 0, Math.PI * .42)), hM, hairG, 0, .03, -.006, .9, 1.05, 1.03).rotation.x = -.22;
         mesh(sph(.15, 28, 18), hM, hairG, 0, .02, -.04, .89, 1.0, .82);
         for (let i = 0; i < 9; i++) { const x = -.066 + i * .0165, c = noOl(mesh(sph(.028, 10, 8), i % 3 ? hM : hM2, hairG, x, .112 - Math.abs(x) * .3, .092 - Math.abs(x) * .35, 1.35, .38, .9)); c.rotation.set(-.4, 0, .5); }
+        for (let i = 0; i < 18; i++) { const a = i * 2.4, r = .03 + (i % 5) * .014, c = noOl(mesh(sph(.03, 10, 8), i % 4 ? hM : hM2, hairG, Math.cos(a) * r * .9, .148 - r * .25, Math.sin(a) * r - .02, 1.5, .45, .9)); c.rotation.set(-.3 + (i % 3) * .2, a, .4); } // volume on top
         [-1, 1].forEach(s => noOl(mesh(G('sburn', () => new T.BoxGeometry(.01, .04, .022)), hM, hairG, s * .123, -.005, .03)));
         if (o.hairStyle === 'long') mesh(sph(.15, 20, 14), hM, hairG, 0, -.1, -.07, .95, 1.3, .7);
       }
@@ -153,10 +177,12 @@
     // arms
     function arm(s) {
       const sh = new T.Group(); sh.position.set(s * .225, .44, 0); spine.add(sh);
-      mesh(sph(o.real ? .06 : .085, 16, 12), shirtM, sh, 0, 0, 0);
-      const up = capsule(o.real ? .052 : .068, .27, shirtM, sh);
+      if (o.real) sh.position.set(s * .2, .455, 0);
+      mesh(sph(o.real ? .058 : .085, 16, 12), shirtM, sh, 0, 0, 0);
+      const up = o.real && !o.suit ? limb([[.05, 0], [.047, .35], [.043, .7], [.036, 1]], skinM, sh, .27) : capsule(o.real ? .052 : .068, .27, shirtM, sh);
+      if (o.real && !o.suit) { mesh(G('sleeve', () => new T.CylinderGeometry(.058, .062, .14, 20, 1, true)), shirtM, sh, 0, -.06, 0).material.side = T.DoubleSide; mesh(G('cuff', () => new T.TorusGeometry(.061, .007, 6, 24)), shirtM, sh, 0, -.13, 0).rotation.x = Math.PI / 2; }
       const el = new T.Group(); el.position.y = -.27; up.add(el);
-      const fo = capsule(o.suit ? .062 : o.real ? .043 : .055, .25, o.suit ? shirtM : skinM, el);
+      const fo = o.real && !o.suit ? limb([[.036, 0], [.04, .25], [.034, .7], [.026, 1]], skinM, el, .25) : capsule(o.suit ? .062 : .055, .25, o.suit ? shirtM : skinM, el);
       const wr = new T.Group(); wr.position.y = -.25; fo.add(wr);
       const hand = mesh(sph(.055, 16, 12), o.suit ? M(0xd8dbe2) : skinM, wr, 0, -.045, 0, .8, 1.05, .55);
       mesh(sph(.022, 10, 8), o.suit ? M(0xd8dbe2) : skinM, wr, s * -.04, -.03, .02, .8, 1.4, .8); // thumb
@@ -165,11 +191,18 @@
     }
     function leg(s) {
       const hp = new T.Group(); hp.position.set(s * .1, -.02, 0); hips.add(hp);
-      const th = capsule(.08, .42, pantsM, hp);
+      const th = o.real ? limb([[.078, 0], [.072, .3], [.058, .8], [.048, 1]], pantsM, hp, .42) : capsule(.08, .42, pantsM, hp);
       const kn = new T.Group(); kn.position.y = -.42; th.add(kn);
-      const sh = capsule(.065, .4, pantsM, kn);
+      const sh = o.real ? limb([[.048, 0], [.052, .3], [.042, .75], [.04, 1]], pantsM, kn, .4) : capsule(.065, .4, pantsM, kn);
       const an = new T.Group(); an.position.y = -.4; sh.add(an);
-      mesh(G('shoe', () => new T.SphereGeometry(.075, 18, 12)), shoeM, an, 0, -.04, .05, .95, .65, 1.75);
+      if (o.real) { // sneaker: rubber sole, shaped upper, toe cap, laces, heel tab; jeans hem
+        mesh(G('jhem', () => new T.TorusGeometry(.043, .008, 6, 20)), pantsM, an, 0, .02, 0).rotation.x = Math.PI / 2;
+        mesh(G('sole', () => new T.RoundedBoxGeometry(.095, .028, .27, 3, .012)), M(0xf4f4f0, { roughness: .6 }), an, 0, -.068, .055);
+        mesh(G('upper', () => new T.SphereGeometry(.06, 20, 14)), shoeM, an, 0, -.035, .055, .82, .62, 2.05);
+        mesh(G('toe', () => new T.SphereGeometry(.04, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2)), M(0xe6e6e2, { roughness: .5 }), an, 0, -.054, .15, 1.1, .7, 1.1).rotation.x = Math.PI / 2;
+        for (let k = 0; k < 4; k++) mesh(G('lace', () => new T.BoxGeometry(.04, .005, .008)), M(0xdedede), an, 0, -.004 - k * .004, .04 + k * .02).rotation.x = -.5;
+        mesh(G('swoosh', () => new T.BoxGeometry(.003, .012, .08)), M(new T.Color(o.shirt).getHex()), an, s * .049, -.045, .05);
+      } else mesh(G('shoe', () => new T.SphereGeometry(.075, 18, 12)), shoeM, an, 0, -.04, .05, .95, .65, 1.75);
       return { hp, kn, an };
     }
     const L = { aL: arm(-1), aR: arm(1), lL: leg(-1), lR: leg(1) };
