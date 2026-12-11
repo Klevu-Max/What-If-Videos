@@ -76,7 +76,8 @@ more toy-like than the owner now wants: the hero models must follow the REALISTI
 ## Model quality bar: REALISTIC models (owner's request, Dec 11 2026)
 The owner wants every model to look like the real thing, not like toys: the inventions, AND Jacob and the world. The look
 stays stylised (bright cartoon colours and grade, flat-shaded foliage, thin outline on Jacob), but every model has realistic
-proportions and real construction detail. engine/buildkit.js already gives a realistic-proportion Jacob (normal head and eyes),
+proportions and real construction detail. engine/buildkit.js already gives a realistic Jacob (E.person real: true: sculpted skull and jaw, almond eyes in lids, shaped
+nose, lips, real ears, styled hair, slimmer arms with fingers; K.makeJacob uses it, and any extra person should pass real: true too),
 houses with lap siding, shingles, trimmed windows, shutters, gutters and a porch, branching trees, picket fences with posts,
 and a pool with coping, ladder and loungers. Any extra people, sets or props you add must match that: real proportions,
 real parts, stylised colours.

@@ -266,7 +266,7 @@
     }
 
     /* ----- Jacob ----- */
-    K.makeJacob = (o) => { const p = E.person(Object.assign({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62, head: 1.0, eyes: 1.0 }, o || {})); K.outline(p.root, .008); return p; };   // realistic proportions (head 1.0), stylised colours
+    K.makeJacob = (o) => { const p = E.person(Object.assign({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62, head: .9, real: true }, o || {})); K.outline(p.root, .008); return p; };   // realistic proportions (head 1.0), stylised colours
     K.j = K.makeJacob(); g.add(K.j.root);
     K.jacob = (x, z, ry, pose, face, t, y) => { K.j.root.visible = true; K.j.root.position.set(x, y || 0, z); K.j.root.rotation.set(0, ry, 0); K.j.pose(pose, t); K.j.face(face, t); return K.j; };
 

@@ -70,11 +70,15 @@
     const neck = new T.Group(); neck.position.y = .53; spine.add(neck);
     capsule(.055, .07, skinM, neck, false);
     const head = new T.Group(); head.position.y = .2 + ((o.head || 1) - 1) * .1; head.scale.setScalar(o.head || 1); neck.add(head);
+    if (!o.real) {
     mesh(sph(.15, 32, 24), skinM, head, 0, 0, 0, .95, 1.08, 1);
     mesh(sph(.12, 24, 16), skinM, head, 0, -.07, .025, .9, .75, .95); // jaw / cheeks
     [-1, 1].forEach(s => mesh(sph(.035, 12, 10), skinM, head, s * .143, .0, -.005, .55, 1, .8)); // ears
     mesh(sph(.02, 14, 10), skinM, head, 0, -.018, .147, 1, .95, 1.1); // nose
+    }
     const eyes = [], lids = [], brows = [];
+    let mouth, smile, ohm; const hairG = new T.Group(); head.add(hairG);
+    if (!o.real) {
     [-1, 1].forEach(s => {
       const e = new T.Group(); e.position.set(s * .055, .03, .118); e.scale.setScalar(o.eyes || 1); head.add(e);
       mesh(sph(.032, 18, 14), whiteM, e, 0, 0, 0, 1, 1, .7);
@@ -86,17 +90,60 @@
       const b = mesh(G('brow', () => new T.CylinderGeometry(.009, .009, .055, 8)), browM, head, s * .057, .082, .13);
       b.rotation.z = Math.PI / 2; brows.push(b);
     });
-    const mouth = new T.Group(); mouth.position.set(0, -.07, .128); head.add(mouth);
-    const smile = mesh(G('smile', () => new T.TorusGeometry(.032, .009, 8, 20, Math.PI)), lipM, mouth, 0, .012, 0); smile.rotation.z = Math.PI;
-    const ohm = mesh(sph(.022, 14, 10), darkM, mouth, 0, 0, -.004, 1, 1.25, .5); ohm.visible = false;
+    mouth = new T.Group(); mouth.position.set(0, -.07, .128); head.add(mouth);
+    smile = mesh(G('smile', () => new T.TorusGeometry(.032, .009, 8, 20, Math.PI)), lipM, mouth, 0, .012, 0); smile.rotation.z = Math.PI;
+    ohm = mesh(sph(.022, 14, 10), darkM, mouth, 0, 0, -.004, 1, 1.25, .5); ohm.visible = false;
     // hair
-    const hairG = new T.Group(); head.add(hairG);
     if (o.hairStyle !== 'bald' && !o.suit) {
       mesh(G('hcap', () => new T.SphereGeometry(.16, 28, 18, 0, Math.PI * 2, 0, Math.PI * .4)), hairM, hairG, 0, .03, -.01, .98, 1.05, 1.04).rotation.x = -.38;
       mesh(sph(.15, 24, 16), hairM, hairG, 0, .02, -.045, .98, 1.02, .82); // back of the head
       mesh(sph(.05, 14, 10), hairM, hairG, -.05, .125, .1, 1.3, .42, .6).rotation.z = .35; // fringe
       mesh(sph(.05, 14, 10), hairM, hairG, .045, .13, .1, 1.2, .38, .6).rotation.z = -.3;
       if (o.hairStyle === 'long') mesh(sph(.15, 20, 14), hairM, hairG, 0, -.1, -.07, 1.02, 1.3, .7);
+    }
+
+    } else { // realistic head: one smooth sculpted skull+jaw, almond eyes set in lids, sculpted nose, lips, real ears, styled hair
+      const lashM = M(0x1a120c, { roughness: .6 }), irisR = M(o.iris || 0x5a3a1e, { roughness: .25 }), skinD = M(new T.Color(o.skin).multiplyScalar(.88).getHex(), { roughness: .6 }), noOl = m => { m.userData.noOutline = true; return m; };
+      const hg = G('rhead', () => { const g = new T.SphereGeometry(.15, 56, 44), p = g.attributes.position, v = new T.Vector3();
+        for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k); const yn = v.y / .15, low = E.ss(.1, -.9, yn);
+          let sx = .86 * (1 - .3 * low), sz = 1 - .08 * low; if (v.z > 0) sz *= 1 + .06 * E.ss(-.2, -.75, yn);       // jaw narrows, chin comes forward
+          if (v.z > 0 && yn > .05 && yn < .3) sz *= 1 - .05 * E.ss(.25, .05, Math.abs(v.x) / .15 - .25);              // gentle brow ridge / eye area
+          p.setXYZ(k, v.x * sx, v.y * (v.y < 0 ? 1.12 : 1.0), v.z * sz); }
+        g.computeVertexNormals(); return g; });
+      mesh(hg, skinM, head, 0, .01, 0);
+      [-1, 1].forEach(s => { const ear = new T.Group(); ear.position.set(s * .126, -.005, -.01); ear.rotation.y = s * .3; head.add(ear);
+        mesh(sph(.03, 16, 12), skinM, ear, 0, 0, 0, .32, 1, .65); noOl(mesh(G('earin', () => new T.TorusGeometry(.017, .0045, 6, 16)), skinD, ear, s * .008, .002, 0, 1, 1.3, 1)).rotation.y = Math.PI / 2; });
+      // nose: a sculpted bridge into a rounded tip with nostril wings
+      noOl(mesh(sph(.016, 16, 12), skinM, head, 0, -.005, .138, .62, 1.9, .75)).rotation.x = -.25;
+      noOl(mesh(sph(.016, 16, 12), skinM, head, 0, -.034, .152, 1.05, .85, 1));
+      [-1, 1].forEach(s => { noOl(mesh(sph(.0105, 12, 8), skinM, head, s * .015, -.04, .143, 1, .8, .9)); noOl(mesh(sph(.0045, 8, 6), darkM, head, s * .008, -.047, .148, 1.4, .55, 1)); });
+      // eyes
+      [-1, 1].forEach(s => {
+        const e = new T.Group(); e.position.set(s * .046, .024, .128); head.add(e);
+        noOl(mesh(sph(.02, 20, 16), whiteM, e, 0, 0, 0, 1.15, .82, .8));
+        const iris = noOl(mesh(sph(.0102, 16, 12), irisR, e, 0, 0, .0138, 1, 1, .45)); noOl(mesh(sph(.0048, 10, 8), darkM, iris, 0, 0, .004));
+        noOl(mesh(sph(.002, 8, 6), whiteM, iris, .0028, .0028, .0062));
+        const lid = new T.Group(); e.add(lid);
+        noOl(mesh(G('rlid', () => new T.SphereGeometry(.0215, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2)), skinM, lid, 0, 0, 0, 1.15, .82, .82));
+        const lash = noOl(mesh(G('lash', () => new T.TorusGeometry(.0215, .0018, 4, 20, Math.PI)), lashM, lid, 0, 0, 0, 1.15, .82, 1)); lash.rotation.x = Math.PI / 2;
+        noOl(mesh(G('rlow', () => new T.SphereGeometry(.0215, 20, 8, 0, Math.PI * 2, Math.PI * .66, Math.PI * .34)), skinM, e, 0, 0, .0005, 1.15, .82, .82));
+        lids.push(lid); eyes.push(iris);
+        const b = noOl(mesh(G('rbrow', () => { const c = new T.QuadraticBezierCurve3(new T.Vector3(-.024, -.003, .004), new T.Vector3(0, .007, .004), new T.Vector3(.026, -.003, -.006)); return new T.TubeGeometry(c, 12, .0042, 6); }), browM, head, s * .047, .054, .136));
+        b.scale.x = s; brows.push(b);
+      });
+      // mouth
+      mouth = new T.Group(); mouth.position.set(0, -.077, .136); head.add(mouth);
+      noOl(mesh(sph(.019, 16, 10), lipM, mouth, 0, .005, -.004, 1.4, .3, .5)); noOl(mesh(sph(.02, 16, 10), lipM, mouth, 0, -.007, -.005, 1.25, .4, .5));
+      smile = noOl(mesh(G('rsmile', () => new T.TorusGeometry(.028, .0025, 6, 20, Math.PI)), M(0x5a2a26), mouth, 0, .012, .003)); smile.rotation.z = Math.PI;
+      ohm = noOl(mesh(sph(.017, 14, 10), darkM, mouth, 0, -.004, .002, 1.1, 1.2, .5)); ohm.visible = false;
+      if (o.hairStyle !== 'bald' && !o.suit) {
+        const hM = hairM, hM2 = M(new T.Color(o.hair).multiplyScalar(1.4).getHex(), { roughness: .8 });
+        mesh(G('rcap', () => new T.SphereGeometry(.153, 32, 20, 0, Math.PI * 2, 0, Math.PI * .42)), hM, hairG, 0, .03, -.012, .89, 1.04, 1.02).rotation.x = -.45;
+        mesh(sph(.15, 28, 18), hM, hairG, 0, .02, -.04, .89, 1.0, .82);
+        for (let i = 0; i < 9; i++) { const x = -.066 + i * .0165, c = noOl(mesh(sph(.028, 10, 8), i % 3 ? hM : hM2, hairG, x, .112 - Math.abs(x) * .3, .092 - Math.abs(x) * .35, 1.35, .38, .9)); c.rotation.set(-.4, 0, .5); }
+        [-1, 1].forEach(s => noOl(mesh(G('sburn', () => new T.BoxGeometry(.01, .04, .022)), hM, hairG, s * .123, -.005, .03)));
+        if (o.hairStyle === 'long') mesh(sph(.15, 20, 14), hM, hairG, 0, -.1, -.07, .95, 1.3, .7);
+      }
     }
     let helmet = null;
     if (o.suit) {
@@ -106,13 +153,14 @@
     // arms
     function arm(s) {
       const sh = new T.Group(); sh.position.set(s * .225, .44, 0); spine.add(sh);
-      mesh(sph(.085, 16, 12), shirtM, sh, 0, 0, 0);
-      const up = capsule(.068, .27, shirtM, sh);
+      mesh(sph(o.real ? .06 : .085, 16, 12), shirtM, sh, 0, 0, 0);
+      const up = capsule(o.real ? .052 : .068, .27, shirtM, sh);
       const el = new T.Group(); el.position.y = -.27; up.add(el);
-      const fo = capsule(o.suit ? .062 : .055, .25, o.suit ? shirtM : skinM, el);
+      const fo = capsule(o.suit ? .062 : o.real ? .043 : .055, .25, o.suit ? shirtM : skinM, el);
       const wr = new T.Group(); wr.position.y = -.25; fo.add(wr);
       const hand = mesh(sph(.055, 16, 12), o.suit ? M(0xd8dbe2) : skinM, wr, 0, -.045, 0, .8, 1.05, .55);
       mesh(sph(.022, 10, 8), o.suit ? M(0xd8dbe2) : skinM, wr, s * -.04, -.03, .02, .8, 1.4, .8); // thumb
+      if (o.real && !o.suit) { hand.scale.set(.75, .85, .5); for (let f = 0; f < 4; f++) { const fg = capsule(.0085, .05 - Math.abs(f - 1.5) * .006, skinM, wr); fg.position.set(s * (-.022 + f * .0145), -.085, .004); } }
       return { sh, el, wr, up, fo, hand };
     }
     function leg(s) {
@@ -198,9 +246,9 @@
         else if (name === 'happy') { lid = .1; brow = .01; smileK = 1; }
         lid = Math.max(lid, blink * .95);
         lids.forEach(l => { l.rotation.x = E.lp(-1.35, 1.45, E.cl(lid, 0, 1)); l.visible = true; });
-        brows.forEach((b, i) => { b.position.y = .082 + brow; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * browR; });
+        brows.forEach((b, i) => { if (o.real) { b.position.y = .056 + brow * .7; b.rotation.z = (i ? -1 : 1) * browR * .6; } else { b.position.y = .082 + brow; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * browR; } });
         ohm.visible = mouthO > 0; smile.visible = mouthO === 0;
-        smile.rotation.z = smileK >= 0 ? Math.PI : 0; smile.scale.set(1, Math.max(.15, Math.abs(smileK)), 1); smile.position.y = smileK >= 0 ? .012 : -.012;
+        smile.rotation.z = smileK >= 0 ? Math.PI : 0; smile.scale.set(1, Math.max(.15, Math.abs(smileK)) * (o.real ? .45 : 1), 1); smile.position.y = (smileK >= 0 ? .012 : -.012) * (o.real ? .5 : 1);
         eyes.forEach(e => { e.position.x = look * .006; });
         return P;
       },
