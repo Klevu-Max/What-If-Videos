@@ -104,6 +104,9 @@ real parts, stylised colours.
   surface texture, no toy look, no blown-out white, no black blobs. If it looks like a toy or a placeholder, fix the
   proportions, materials and detail before anything else.
 - Use K.makeJacob() for any extra Jacob (pilot, driver).
+- Jacob's model (Dec 12): one sculpted head mesh (brow ridge, eye sockets, cheekbones, nose, lips, chin, jaw) with painted skin
+  tones, textured irises with catchlights, hair-tuft brows, detailed ears, strand-textured hair locks, skin with sheen and pores,
+  jointed fingers with nails, knit t-shirt and denim jeans with seams and pockets. Check one close face still per video.
 - Each "fix" must visibly change the model (new part slides/grows into place with E.easeOut, not just appears).
 - Failures are physical and readable: things bend, tilt, crack into pieces, leak particles, catch fire, splash.
 - Effects: use K.flame / K.smoke / K.dust / K.splash, add your own particles for sparks, water, wind lines.
