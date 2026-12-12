@@ -52,6 +52,21 @@ const E = {
   ss(a, b, x) { const u = E.cl((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); },
   ease: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2,
   easeOut: u => 1 - Math.pow(1 - u, 3),
+  /* natural-motion helpers (all pure functions of time, so frames render independently):
+     E.easeOutBack(u, k)  ease out with a small overshoot (parts snapping into place)
+     E.spring(t, f, z)    0 -> 1 step response of a damped spring started at t = 0 (f = Hz, z = damping 0..1): overshoot and settle
+     E.wobble(t, amp, f, decay)  a decaying vibration after an impact (thing hits, then rings down)
+     E.anticip(u, k)      goes slightly backwards before moving forward (wind-up before a jump, swing or launch)
+     E.fallY(t, h0, e, g) height of an object dropped from h0 at t = 0 with real gravity and bounces (restitution e)
+     E.smooth(u)          smootherstep (zero velocity and acceleration at both ends) for camera moves */
+  easeOutBack: (u, k) => { k = k == null ? 1.4 : k; u = Math.min(Math.max(u, 0), 1) - 1; return 1 + (k + 1) * u * u * u + k * u * u; },
+  spring(t, f, z) { if (t <= 0) return 0; f = f || 2.2; z = z == null ? .45 : z; const w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)); },
+  wobble(t, amp, f, decay) { return t <= 0 ? 0 : amp * Math.exp(-t * (decay || 5)) * Math.sin(t * (f || 9) * 2 * Math.PI); },
+  anticip(u, k) { k = k == null ? .12 : k; u = Math.min(Math.max(u, 0), 1); return u < .25 ? -k * Math.sin(u / .25 * Math.PI / 2) : -k + (1 + k) * (1 - Math.pow(1 - (u - .25) / .75, 3)); },
+  fallY(t, h0, e, g) { g = g || 9.81; e = e == null ? .35 : e; if (t <= 0) return h0; let v = Math.sqrt(2 * g * h0), T0 = v / g, tt = t;
+    if (tt < T0) return h0 - .5 * g * tt * tt; tt -= T0; v *= e; for (let i = 0; i < 6 && v > .05; i++) { const T1 = 2 * v / g; if (tt < T1) return v * tt - .5 * g * tt * tt; tt -= T1; v *= e; } return 0; },
+  smooth: u => { u = Math.min(Math.max(u, 0), 1); return u * u * u * (u * (u * 6 - 15) + 10); },
   groups: {},
   group(name) { const g = new THREE.Group(); g.visible = false; scene.add(g); E.groups[name] = g; return g; },
   only(...names) { for (const k in E.groups) E.groups[k].visible = names.includes(k); },
@@ -269,6 +284,7 @@ function frame(t) {
   const sh = shotAt(t);
   E.shake = 0; E.drift = 1; E.tint = [1, 1, 1]; E.fade = 0; E.flash = 0; E.beat = sh.bi; E.t = t; E.intensity = sh.bi / Math.max(1, TL.beats.length - 1);
   const extra = sh.fn(E, sh.u, sh.s, sh.dur) || {};
+  (E._post || []).forEach(f => f(t, sh));   // per-frame post-steps (natural joint blending on people)
   // framing guard: never tighter than minFov (videos were coming out too zoomed in), plus a gentle widen
   const fov0 = cam.fov;
   cam.fov = Math.max(cam.fov, E.minFov || 50) * (E.widen || 1.18);
@@ -276,11 +292,13 @@ function frame(t) {
   const pz = 1 - 0.035 * Math.exp(-sh.s * 9);
   cam.fov *= pz; cam.updateProjectionMatrix();
   // gentle handheld drift: slow and small, makes every shot feel alive
-  { const n = E.noise, d = E.drift == null ? 1 : E.drift; cam.position.x += n.noise(t * .35, 3) * .05 * d; cam.position.y += n.noise(t * .3, 9) * .035 * d; cam.rotation.z += n.noise(t * .25, 21) * .006 * d; }
+  // as angles (a camera operator's hands), so close-ups and wides move the same amount on screen; a slow breathing float, no jitter
+  { const n = E.noise, d = E.drift == null ? 1 : E.drift; cam.rotateY(n.noise(t * .22, 3) * .0045 * d); cam.rotateX(n.noise(t * .19, 9) * .0035 * d); cam.rotation.z += n.noise(t * .17, 21) * .004 * d;
+    cam.position.y += n.noise(t * .25, 31) * .008 * d; }
   // camera shake, stronger as things escalate (kept subtle)
   const amp = Math.min(.18, E.shake * .3);
-  if (amp > 0) {
-    const n = E.noise; cam.position.x += n.noise(t * 9, 1) * amp; cam.position.y += n.noise(t * 9, 7) * amp; cam.rotation.z += n.noise(t * 7, 13) * amp * .02;
+  if (amp > 0) {   // impact shake: rotational, fast noise with a little roll, so it reads like a jolt and not like the world sliding
+    const n = E.noise; cam.rotateX(n.noise(t * 14, 1) * amp * .09); cam.rotateY(n.noise(t * 14, 7) * amp * .09); cam.rotation.z += n.noise(t * 11, 13) * amp * .05; cam.position.y += n.noise(t * 12, 17) * amp * .15;
   }
   grade.uniforms.uTime.value = t; grade.uniforms.uTint.value.set(...E.tint);
   const end = E.cl((t - (TL.T - .35)) / .35, 0, 1);

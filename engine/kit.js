@@ -43,6 +43,7 @@
     const baseSkin = new T.Color(o.skin), baseHair = new T.Color(o.hair);
     if (o.xray) { const xm = new T.MeshStandardMaterial({ color: 0x7cc8ff, emissive: 0x1f5d99, emissiveIntensity: .6, transparent: true, opacity: .16, depthWrite: false, roughness: .3 });
       [skinM, shirtM, pantsM, shoeM, hairM, whiteM, irisM, darkM, lipM, browM].forEach(m => { m.copy(xm); }); }
+    const seed = ((E._pid = (E._pid || 0) + 1) * .6180339) % 1;   // per-person phase so two people never blink or breathe in sync
     const root = new T.Group(); root.scale.setScalar(o.scale);
     const body = new T.Group(); root.add(body);              // moves for bobbing / falling
     const hips = new T.Group(); hips.position.y = .92; body.add(hips);
@@ -216,23 +217,31 @@
         [a, b].forEach(x => { x.sh.rotation.set(0, 0, 0); x.el.rotation.set(0, 0, 0); x.wr.rotation.set(0, 0, 0); });
         [l, r].forEach(x => { x.hp.rotation.set(0, 0, 0); x.kn.rotation.set(0, 0, 0); x.an.rotation.set(0, 0, 0); });
         spine.rotation.set(0, 0, 0); neck.rotation.set(0, 0, 0); head.rotation.set(0, 0, 0); body.position.set(0, 0, 0); body.rotation.set(0, 0, 0); hips.rotation.set(0, 0, 0);
-        const br = Sb(t * 2.2) * .02; spine.rotation.x = br; // breathing
-        a.sh.rotation.z = -.12; b.sh.rotation.z = .12; a.el.rotation.x = -.15; b.el.rotation.x = -.15;
-        if (name === 'walk' || name === 'run') {
-          const f = name === 'run' ? 9 : 5.5, A = name === 'run' ? .9 : .5, w = Sb(t * f);
-          l.hp.rotation.x = w * A; r.hp.rotation.x = -w * A; l.kn.rotation.x = Math.max(0, -w) * A * 1.4; r.kn.rotation.x = Math.max(0, w) * A * 1.4;
-          a.sh.rotation.x = -w * A * .9; b.sh.rotation.x = w * A * .9; a.el.rotation.x = b.el.rotation.x = -.4 - (name === 'run' ? .8 : 0);
-          body.position.y = Math.abs(Sb(t * f)) * (name === 'run' ? .06 : .03); spine.rotation.x = name === 'run' ? .25 : .05;
+        // breathing: ~15 breaths a minute, chest rises and the shoulders lift a touch on the in-breath
+        const bph = t * 1.65 + seed * 3, br = Sb(bph) * .5 + .5; spine.rotation.x = -.012 * br; neck.rotation.x = .01 * br;
+        a.sh.rotation.z = -.1 - .015 * br; b.sh.rotation.z = .1 + .015 * br; a.el.rotation.x = -.18; b.el.rotation.x = -.18; a.sh.rotation.x = b.sh.rotation.x = .04;
+        a.wr.rotation.x = b.wr.rotation.x = -.08;
+        if (name === 'walk' || name === 'run') {   // a real gait cycle: hip flexion, knee bend in swing, ankle roll, pelvis twist and bob, counter-swinging arms
+          const run = name === 'run', f = run ? 9.5 : 5.6, A = run ? .78 : .42, ph = t * f, w = Sb(ph), c = Math.cos(ph);
+          l.hp.rotation.x = -w * A; r.hp.rotation.x = w * A;
+          l.kn.rotation.x = .06 + Math.max(0, Sb(ph + 1.1)) * A * (run ? 2.0 : 1.55); r.kn.rotation.x = .06 + Math.max(0, -Sb(ph + 1.1)) * A * (run ? 2.0 : 1.55);
+          l.an.rotation.x = -.15 * Math.max(0, -c) + .2 * Math.max(0, Sb(ph + 2)); r.an.rotation.x = -.15 * Math.max(0, c) + .2 * Math.max(0, -Sb(ph + 2));
+          hips.rotation.y = w * (run ? .12 : .09); hips.rotation.z = c * .035; spine.rotation.y = -w * (run ? .16 : .12);
+          a.sh.rotation.x = w * A * .75; b.sh.rotation.x = -w * A * .75;
+          a.el.rotation.x = -(run ? 1.45 : .25) - Math.max(0, -w) * (run ? .2 : .35); b.el.rotation.x = -(run ? 1.45 : .25) - Math.max(0, w) * (run ? .2 : .35);
+          body.position.y = -Math.abs(c) * (run ? .045 : .022) + (run ? .02 : .0); spine.rotation.x = run ? .2 : .04; head.rotation.x = run ? -.12 : -.02; head.rotation.y = w * .06;
         } else if (name === 'tread') { // treading water: sculling arms (figure-eight) and alternating leg kicks, synced bob
           const f = 2.1, w = Sb(t * f), w2 = Sb(t * f * 2 + .6), q = k;
           a.sh.rotation.set(-.45 + w2 * .12 * q, w * .45 * q, -1.05 + w * .22 * q); b.sh.rotation.set(-.45 - w2 * .12 * q, -w * .45 * q, 1.05 - w * .22 * q);
           a.el.rotation.set(-.55 - w * .2 * q, 0, 0); b.el.rotation.set(-.55 + w * .2 * q, 0, 0); a.wr.rotation.z = w * .3 * q; b.wr.rotation.z = -w * .3 * q;
           l.hp.rotation.set(-.35 + w * .35 * q, 0, -.12); r.hp.rotation.set(-.35 - w * .35 * q, 0, .12); l.kn.rotation.x = .75 + Sb(t * f + 1.2) * .35 * q; r.kn.rotation.x = .75 - Sb(t * f + 1.2) * .35 * q;
           body.position.y = Sb(t * f * 2) * .025 * q; spine.rotation.x = .08 + Sb(t * f * 2 + 1) * .03 * q; head.rotation.x = -.12; head.rotation.y = Sb(t * .4) * .25;
-        } else if (name === 'panic') {
-          const w = Sb(t * 11), v = Sb(t * 9 + 1);
-          a.sh.rotation.set(-2.2 + w * .5, 0, -.5 + v * .3); b.sh.rotation.set(-2.2 - w * .5, 0, .5 - v * .3); a.el.rotation.x = b.el.rotation.x = -.6 + w * .3;
-          l.hp.rotation.x = w * .6; r.hp.rotation.x = -w * .6; l.kn.rotation.x = r.kn.rotation.x = .7; head.rotation.x = -.25 + v * .05; body.position.y = Sb(t * 7) * .05;
+        } else if (name === 'panic') {   // flailing driven by layered noise (organic, never a clean sine), shoulders hunched, knees bent
+          const N = (f, o2) => E.noise.noise(t * f, seed * 50 + o2), n1 = N(2.6, 1), n2 = N(2.9, 2), n3 = N(3.3, 3), n4 = N(2.2, 4);
+          a.sh.rotation.set(-1.9 + n1 * .7, n3 * .3, -.55 + n2 * .35); b.sh.rotation.set(-1.9 + n2 * .7, -n4 * .3, .55 + n1 * .35);
+          a.el.rotation.x = -.7 + n3 * .45; b.el.rotation.x = -.7 + n4 * .45; a.wr.rotation.x = n2 * .5; b.wr.rotation.x = n1 * .5;
+          l.hp.rotation.x = -.35 + n4 * .45; r.hp.rotation.x = -.35 - n4 * .45; l.kn.rotation.x = .75 + n1 * .25; r.kn.rotation.x = .75 - n1 * .25;
+          spine.rotation.x = -.08 + n2 * .06; spine.rotation.z = n3 * .06; head.rotation.x = -.22 + n1 * .08; body.position.y = -.06 + Math.abs(N(4, 5)) * .05;
         } else if (name === 'shiver' || name === 'weak') {
           const sh = name === 'shiver' ? (Sb(t * 61) * .012 + Sb(t * 43 + 1) * .008) * k : 0;
           a.sh.rotation.set(-.9, .4, -.25); b.sh.rotation.set(-.9, -.4, .25); a.el.rotation.set(-1.7, 0, 0); b.el.rotation.set(-1.7, 0, 0); // hugging the chest
@@ -242,23 +251,35 @@
         } else if (name === 'float') {
           a.sh.rotation.set(0, 0, -1.2 + Sb(t) * .1); b.sh.rotation.set(0, 0, 1.2 - Sb(t) * .1); l.hp.rotation.z = -.25; r.hp.rotation.z = .25;
           body.rotation.x = -1.3 * k; head.rotation.x = .4;
-        } else if (name === 'sit') {
-          l.hp.rotation.x = r.hp.rotation.x = -1.5; l.kn.rotation.x = r.kn.rotation.x = 1.5; body.position.y = -.45; a.sh.rotation.x = b.sh.rotation.x = -.5; a.el.rotation.x = b.el.rotation.x = -.8;
+        } else if (name === 'sit') {   // relaxed seated: slight slouch, legs a little apart, hands resting on the thighs
+          l.hp.rotation.set(-1.5, 0, -.06); r.hp.rotation.set(-1.5, 0, .06); l.kn.rotation.x = 1.45; r.kn.rotation.x = 1.55; l.an.rotation.x = r.an.rotation.x = .05; body.position.y = -.45;
+          spine.rotation.x = .1 - .012 * br; neck.rotation.x = .06; a.sh.rotation.set(-.45, .1, -.12); b.sh.rotation.set(-.42, -.1, .12); a.el.rotation.x = -.85; b.el.rotation.x = -.8; a.wr.rotation.x = b.wr.rotation.x = .25;
         } else if (name === 'lie') {
-          body.rotation.x = -Math.PI / 2; body.position.set(0, .15, -.9); a.sh.rotation.z = -.3; b.sh.rotation.z = .3;
+          body.rotation.x = -Math.PI / 2; body.position.set(0, .15, -.9); a.sh.rotation.set(-.1, 0, -.28); b.sh.rotation.set(-.1, 0, .28); a.el.rotation.x = b.el.rotation.x = -.35;
+          l.hp.rotation.z = -.05; r.hp.rotation.set(-.15, 0, .05); r.kn.rotation.x = .3; head.rotation.y = .25; spine.rotation.x = -.02 * br;
         } else if (name === 'slump') {
           spine.rotation.x = .5; head.rotation.x = .6; a.sh.rotation.set(.2, 0, -.15); b.sh.rotation.set(.2, 0, .15); l.kn.rotation.x = r.kn.rotation.x = .3;
-        } else if (name === 'wave') {
-          b.sh.rotation.set(0, 0, 2.6); b.el.rotation.set(0, 0, .3 + Sb(t * 8) * .4);
-        } else if (name === 'fall') {
-          const w = Sb(t * 8);
-          a.sh.rotation.set(-2.6 + w * .4, 0, -.8); b.sh.rotation.set(-2.6 - w * .4, 0, .8); l.hp.rotation.x = -.6 + w * .3; r.hp.rotation.x = .2 - w * .3; l.kn.rotation.x = .9; r.kn.rotation.x = .4; head.rotation.x = -.3;
-        } else { // stand
-          a.sh.rotation.z = -.12 - Sb(t * 1.1) * .02; b.sh.rotation.z = .12 + Sb(t * 1.1) * .02;
+        } else if (name === 'wave') {   // a friendly wave: raised arm bent at the elbow, forearm swings with the wrist lagging behind (follow-through), weight on one leg
+          const sw = Sb(t * 7.5), lag = Sb(t * 7.5 - .9);
+          b.sh.rotation.set(-.25, -.2, 2.35 + Sb(t * 7.5 - .3) * .06); b.el.rotation.set(-.15, 0, .55 + sw * .42); b.wr.rotation.set(0, 0, lag * .35);
+          a.sh.rotation.set(.05, 0, -.14); a.el.rotation.x = -.22; spine.rotation.z = -.05 + sw * .01; hips.rotation.z = .035; head.rotation.z = .07; head.rotation.x = -.04;
+          l.kn.rotation.x = .02; r.kn.rotation.x = .12; r.hp.rotation.x = -.05;
+        } else if (name === 'fall') {   // falling: arms reach out for balance (noise, not a loop), legs scramble
+          const N = (f, o2) => E.noise.noise(t * f, seed * 50 + o2);
+          a.sh.rotation.set(-2.4 + N(2.2, 1) * .5, 0, -.9 + N(2, 2) * .3); b.sh.rotation.set(-2.4 + N(2.4, 3) * .5, 0, .9 + N(2.1, 4) * .3); a.el.rotation.x = -.4 + N(3, 5) * .3; b.el.rotation.x = -.4 + N(3, 6) * .3;
+          l.hp.rotation.x = -.6 + N(2.5, 7) * .4; r.hp.rotation.x = .15 + N(2.5, 8) * .4; l.kn.rotation.x = .9 + N(3, 9) * .3; r.kn.rotation.x = .45 + N(3, 10) * .3; head.rotation.x = -.3; spine.rotation.x = -.1;
+        } else { // stand: relaxed contrapposto, the weight drifts slowly from one leg to the other
+          const ws = E.noise.noise(t * .16, seed * 40) * 1.4, wl = Math.max(0, ws), wr2 = Math.max(0, -ws);
+          hips.rotation.z = ws * .045; spine.rotation.z = -ws * .035; body.position.x = ws * .02;
+          l.kn.rotation.x = .02 + wr2 * .12; r.kn.rotation.x = .02 + wl * .12; l.hp.rotation.x = -wr2 * .06; r.hp.rotation.x = -wl * .06; l.hp.rotation.z = -.03 - ws * .03; r.hp.rotation.z = .03 - ws * .03;
+          a.sh.rotation.x += E.noise.noise(t * .3, seed * 30 + 2) * .05; b.sh.rotation.x += E.noise.noise(t * .3, seed * 30 + 3) * .05;
         }
-        // secondary motion: slow look-around and sway (smaller when weak)
-        const life = (name === 'weak' || name === 'lie' || name === 'slump') ? .3 : 1;
-        head.rotation.y += Sb(t * .37) * .12 * life; head.rotation.z += Sb(t * .29 + 1) * .04 * life; spine.rotation.z += Sb(t * .5) * .015 * life;
+        // secondary motion: the head looks around in small, held glances (eyes lead, head follows) and the body sways a little
+        const life = (name === 'weak' || name === 'lie' || name === 'slump') ? .3 : 1, gl = Math.floor(t * .7 + seed * 5), gk = E.ss(0, .35, (t * .7 + seed * 5) % 1);
+        const hr = q => (Math.sin(q * 127.1 + seed * 311.7) * 43758.5453) % 1;
+        P._gaze = [E.lp(hr(gl), hr(gl + 1), gk) * .2, E.lp(hr(gl + 9), hr(gl + 10), gk) * .08];
+        head.rotation.y += P._gaze[0] * life; head.rotation.x += P._gaze[1] * .5 * life; head.rotation.z += E.noise.noise(t * .25, seed * 20 + 7) * .035 * life;
+        spine.rotation.z += E.noise.noise(t * .3, seed * 20 + 8) * .012 * life;
         return P;
       },
       // Blend between poses: p.mix([['panic', 1 - w], ['tread', w]], t, k). Rotations are interpolated per joint.
@@ -270,7 +291,12 @@
         return P;
       },
       face(name, t) {
-        t = t || 0; const blink = (t % 3.7) < .12 ? 1 : 0;
+        t = t || 0;
+        // natural blinks: irregular 2-5 s gaps, quick close (60 ms) and slower open (110 ms), sometimes a double blink
+        const hsh = q => { const v = Math.sin(q * 91.7 + seed * 517.3) * 43758.5453; return v - Math.floor(v); };
+        let blink = 0; { const iv = 3.4, k0 = Math.floor((t + seed * 7) / iv);
+          for (let k = k0 - 1; k <= k0; k++) { const tb = k * iv + hsh(k) * 2.2 - seed * 7; [0, hsh(k + .5) < .2 ? .28 : -9].forEach(off => { const d = t - tb - off;
+            if (d >= 0 && d < .17) blink = Math.max(blink, d < .06 ? E.ss(0, .06, d) : 1 - E.ss(.06, .17, d)); }); } }
         let lid = .0, brow = 0, browR = 0, mouthO = 0, smileK = .6, look = 0;
         if (name === 'shock' || name === 'scared') { lid = -.2; brow = .03; browR = name === 'scared' ? .35 : 0; mouthO = 1; }
         else if (name === 'cold') { lid = .25; brow = -.005; browR = .3; smileK = -.5; }
@@ -282,7 +308,9 @@
         brows.forEach((b, i) => { if (o.real) { b.position.y = .056 + brow * .7; b.rotation.z = (i ? -1 : 1) * browR * .6; } else { b.position.y = .082 + brow; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * browR; } });
         ohm.visible = mouthO > 0; smile.visible = mouthO === 0;
         smile.rotation.z = smileK >= 0 ? Math.PI : 0; smile.scale.set(1, Math.max(.15, Math.abs(smileK)) * (o.real ? .45 : 1), 1); smile.position.y = (smileK >= 0 ? .012 : -.012) * (o.real ? .5 : 1);
-        eyes.forEach(e => { e.position.x = look * .006; });
+        // eyes: small saccades that lead the head's glances, plus micro-movements
+        const gz = P._gaze || [0, 0], mx = E.noise.noise(t * 1.7, seed * 60) * .0012;
+        eyes.forEach(e => { e.position.x = (look + gz[0] * 2.2) * (o.real ? .0035 : .006) + mx; e.position.y = gz[1] * (o.real ? .012 : .02); if (o.real) e.position.z = .0138; });
         return P;
       },
       tint(kind, k) {
@@ -296,6 +324,16 @@
         return P;
       }
     };
+    /* Natural transitions: every rendered frame, each joint eases toward the pose the scene set (critically damped, ~0.15 s to
+       settle), so switching pose or snapping a limb mid-shot blends instead of popping. Reset on every cut and on stills. */
+    { const SJ = joints(); let prev = null, lastT = -9, lastId = -1;
+      (E._post = E._post || []).push((t, sh) => {
+        let vis = root.visible && !!root.parent; for (let q = root.parent; vis && q; q = q.parent) vis = q.visible;
+        const dt = t - lastT, cont = vis && prev && sh.id === lastId && dt > 0 && dt < .1;
+        if (cont && !P.noSmooth) { const a = 1 - Math.exp(-dt / .055);
+          SJ.forEach((j, i) => { const p = prev[i]; j.rotation.set(p[0] + (j.rotation.x - p[0]) * a, p[1] + (j.rotation.y - p[1]) * a, p[2] + (j.rotation.z - p[2]) * a);
+            if (j === body) j.position.set(p[3] + (j.position.x - p[3]) * a, p[4] + (j.position.y - p[4]) * a, p[5] + (j.position.z - p[5]) * a); }); }
+        prev = vis ? SJ.map(j => [j.rotation.x, j.rotation.y, j.rotation.z, j.position.x, j.position.y, j.position.z]) : null; lastT = t; lastId = sh.id; }); }
     P.pose('stand', 0); P.face('calm', 0);
     return P;
   };

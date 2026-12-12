@@ -10,6 +10,8 @@
    Fences around both yards, trees, other houses, clouds, bright sky.
 
    K.j               Jacob (E.person). K.jacob(x, z, rotY, pose, face, t) shows and places him.
+   K.walk(p, [x0,z0], [x1,z1], s, {speed, start, faceTo, end, run})  walk (or run) a person across the set, steps locked to distance.
+   Natural motion helpers live on E: E.easeOutBack, E.spring, E.wobble, E.anticip, E.fallY, E.smooth (see engine.js).
    K.flame(origin, dir, mode, k, t)   mode 'jet' | 'spray' | 'small'; k = strength 0..1
    K.smoke(origin, k, t, spread, rise)   K.splash([x,y,z], age)   K.leaves(fn)   K.dust(origin, k, t)
    K.yardGroup / K.riverGroup / K.water (the pool's water mesh)
@@ -269,6 +271,16 @@
     K.makeJacob = (o) => { const p = E.person(Object.assign({ shirt: 0x2fae57, pants: 0x3a3f4a, shoes: 0xf2f2f2, hair: 0x2a1a10, skin: 0xc98d62, head: .9, real: true }, o || {})); K.outline(p.root, .008); return p; };   // realistic proportions (head 1.0), stylised colours
     K.j = K.makeJacob(); g.add(K.j.root);
     K.jacob = (x, z, ry, pose, face, t, y) => { K.j.root.visible = true; K.j.root.position.set(x, y || 0, z); K.j.root.rotation.set(0, ry, 0); K.j.pose(pose, t); K.j.face(face, t); return K.j; };
+    /* K.walk(p, a, b, s, opts): walk person p (K.j or a K.makeJacob) from a [x,z] to b [x,z], starting s0 = opts.start seconds into the
+       shot, at opts.speed m/s (default 1.2). The step cycle is locked to the distance covered (no foot sliding), the body eases in and
+       out of the walk, turns to face where it goes, then stands (or opts.end pose) and faces opts.faceTo (rad) when it arrives. */
+    K.walk = (p, a, b, s, o) => { o = o || {}; const sp = o.speed || 1.2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), dur = L / sp + .5, tt = Math.max(0, s - (o.start || 0));
+      const k = E.smooth(Math.min(1, tt / dur)), d = k * L, h = Math.atan2(b[0] - a[0], b[1] - a[1]), moving = tt > 0 && tt < dur;
+      p.root.visible = true; p.root.position.set(E.lp(a[0], b[0], k), o.y || 0, E.lp(a[1], b[1], k));
+      const arr = E.cl((tt - dur + .4) / .5, 0, 1), fh = o.faceTo == null ? h : o.faceTo; let dh = ((fh - h + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+      p.root.rotation.set(0, h + dh * E.smooth(arr), 0);
+      if (moving) p.pose(o.run ? 'run' : 'walk', d / (o.run ? 2.2 : 1.45) * 2 * Math.PI / (o.run ? 9.5 : 5.6)); else p.pose(tt <= 0 ? (o.startPose || 'stand') : (o.end || 'stand'), E.t);
+      p.face(o.face || 'calm', E.t); return p; };
 
     /* ----- effects ----- */
     const P = (n, o) => { const p = E.particles(n, o); E.scene.add(p.pts); p.pts.visible = false; return p; };

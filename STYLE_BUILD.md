@@ -111,6 +111,31 @@ real parts, stylised colours.
 - Before rendering, check every still: if a prop looks plainer, more toy-like or less real than the object it
   represents, add detail and fix materials first.
 
+## Animation quality bar: NATURAL, REALISTIC motion (owner's request, Dec 12 2026)
+Every movement must look like it obeys real physics and real body mechanics. Nothing teleports, pops, moves at constant speed or
+stops dead. The engine helps (engine.js / kit.js / buildkit.js), but each scene must use it:
+- People: E.person / K.makeJacob now breathe, shift their weight in 'stand', blink irregularly (with the odd double blink), glance
+  around (eyes lead, head follows), walk and run with a real gait cycle, wave with follow-through, and flail with organic noise in
+  'panic' / 'fall'. Every joint also eases toward the pose a scene sets (~0.15 s), so pose switches blend instead of snapping; this
+  resets on every cut. Set `p.noSmooth = true` only for a deliberate instant snap.
+- Moving Jacob across the set: use `K.walk(K.j, [x0, z0], [x1, z1], s, { speed, start, faceTo, end, run })`. The step cycle is locked
+  to the distance covered (no foot sliding), he eases in and out of the walk and turns to face where he goes. Never slide a standing
+  Jacob across the ground.
+- Building parts slide or drop into place with overshoot and settle: `E.easeOutBack(u)` or `E.spring(s - t0, 2.2, .45)`, never a
+  linear lerp. Heavy parts land with a short `E.wobble(...)` ring-down, a little dust and a tiny camera jolt (E.shake .05-.1).
+- Things that fall use real gravity with bounces: `E.fallY(t, h0, restitution)`; things that tip rotate about their real pivot (a
+  wheel, an edge) and accelerate, then bounce and settle with `E.wobble`.
+- Wind-ups: before a jump, swing, launch or throw use a small anticipation (`E.anticip(u)`), and let loose parts follow through
+  (antennas, hoses, branches and ropes lag and overshoot by a few degrees).
+- Vehicles accelerate and brake (ease, don't snap to speed); wheels and tracks turn exactly with the distance travelled; bodies
+  pitch slightly when they start and squat when they stop, and roll slightly in turns.
+- Particles (dust, splashes, chips, sparks, smoke) spread out, slow down, fall under gravity and fade; never a looping cloud
+  that freezes.
+- Camera: moves start and end gently (E.ease / E.smooth on u), never jump mid-shot; the engine adds a subtle handheld float (as
+  rotation, so close-ups don't shake more than wides) and a rotational jolt for E.shake. Keep E.shake for impacts only.
+- Check motion, not just poses: in the stills round, render 3 consecutive frames (e.g. f, f+3, f+6) for every shot with movement
+  and confirm the change between them is smooth and plausible.
+
 ## Check, render, post
 - Stills first: WHATIF_FRAMES = 15-18 frames spread over every shot, contact sheet, Read it, fix, repeat (max 3 rounds).
 - Full render: `python3 /home/claude/what-if-videos/engine/render2.py spec.json scene.js video.mp4` (about
