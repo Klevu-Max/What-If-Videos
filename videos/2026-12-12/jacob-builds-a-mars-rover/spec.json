@@ -1,0 +1,132 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob tapes a webcam to a remote control car. Boom, he has a Mars rover. [pause] It hits one small rock... and flips onto its back. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "MARS ROVER?",
+     "color": "gold",
+     "word": "rover"
+    },
+    {
+     "text": "FLIPPED",
+     "color": "red",
+     "word": "flips"
+    }
+   ]
+  },
+  {
+   "text": "So he gives it six wheels on linked rocking arms, so the wheels climb over rocks while the body stays level. This is a rocker-bogie suspension.",
+   "labels": [
+    {
+     "text": "ROCKER-BOGIE",
+     "color": "gold",
+     "word": "rocker-bogie"
+    },
+    {
+     "text": "STAYS LEVEL",
+     "color": "green",
+     "word": "level"
+    }
+   ]
+  },
+  {
+   "text": "But his plastic wheels spin in the sand, and sharp rocks tear them open. That's an L.",
+   "labels": [
+    {
+     "text": "WHEELS TORN",
+     "color": "red",
+     "word": "tear"
+    }
+   ]
+  },
+  {
+   "text": "So he mills each wheel from one solid block of aluminum, with raised zigzag ridges. These are grousers. They carry the weight and grip the sand.",
+   "labels": [
+    {
+     "text": "GROUSERS",
+     "color": "gold",
+     "word": "grousers"
+    },
+    {
+     "text": "GRIP",
+     "color": "green",
+     "word": "grip"
+    }
+   ]
+  },
+  {
+   "text": "But Mars is so far away that every command takes minutes to arrive. He says stop... and it rolls straight into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "SIGNAL DELAY",
+     "color": "red",
+     "word": "minutes"
+    },
+    {
+     "text": "SPLASH",
+     "color": "red",
+     "word": "pool"
+    }
+   ]
+  },
+  {
+   "text": "So he adds cameras and a small computer, so it spots rocks and steers around them by itself. This is autonomous navigation.",
+   "labels": [
+    {
+     "text": "AUTONOMOUS NAVIGATION",
+     "color": "gold",
+     "word": "autonomous"
+    },
+    {
+     "text": "SELF-DRIVING",
+     "color": "green",
+     "word": "navigation"
+    }
+   ]
+  },
+  {
+   "text": "But a dust storm covers his solar panels, and the battery dies. Bro thought he cooked.",
+   "labels": [
+    {
+     "text": "NO POWER",
+     "color": "red",
+     "word": "dies"
+    }
+   ]
+  },
+  {
+   "text": "So he swaps the panels for a sealed power pack that turns heat into electricity, day and night. This is a thermoelectric generator. No cap, it never sleeps.",
+   "labels": [
+    {
+     "text": "RTG: THERMOELECTRIC GENERATOR",
+     "color": "gold",
+     "word": "thermoelectric"
+    },
+    {
+     "text": "ALWAYS ON",
+     "color": "green",
+     "word": "never"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a Mars rover. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

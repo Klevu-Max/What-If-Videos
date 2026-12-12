@@ -1,0 +1,127 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to dig his own pool. He tapes a shovel to one end of a seesaw. Boom, he has an excavator. [pause] He jumps on the other end... and flings the dirt right into his own face. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "EXCAVATOR?",
+     "color": "gold",
+     "word": "excavator"
+    },
+    {
+     "text": "DIRT FACE",
+     "color": "red",
+     "word": "flings"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a steel arm and moves it with long pistons pushed by oil. These are hydraulic cylinders. Oil barely squeezes, so a small pump makes a huge push.",
+   "labels": [
+    {
+     "text": "HYDRAULIC CYLINDERS",
+     "color": "gold",
+     "word": "hydraulic"
+    },
+    {
+     "text": "HUGE PUSH",
+     "color": "green",
+     "word": "huge"
+    }
+   ]
+  },
+  {
+   "text": "But the full bucket is so heavy, the whole machine tips onto its nose. Bro thought he cooked.",
+   "labels": [
+    {
+     "text": "TIPPED OVER",
+     "color": "red",
+     "word": "tips"
+    }
+   ]
+  },
+  {
+   "text": "So he bolts a heavy iron block onto the back. This is a counterweight. Now it stays level.",
+   "labels": [
+    {
+     "text": "COUNTERWEIGHT",
+     "color": "gold",
+     "word": "counterweight"
+    },
+    {
+     "text": "BALANCED",
+     "color": "green",
+     "word": "level"
+    }
+   ]
+  },
+  {
+   "text": "But the tires sink deep into the mud. Lowkey stuck forever.",
+   "labels": [
+    {
+     "text": "STUCK",
+     "color": "red",
+     "word": "sink"
+    }
+   ]
+  },
+  {
+   "text": "So he swaps the tires for wide rubber belts that spread the weight out. These are crawler tracks. Now it rolls right over the mud.",
+   "labels": [
+    {
+     "text": "CRAWLER TRACKS",
+     "color": "gold",
+     "word": "crawler"
+    },
+    {
+     "text": "NO SINKING",
+     "color": "green",
+     "word": "rolls"
+    }
+   ]
+  },
+  {
+   "text": "But every time he turns to dump the dirt, the tracks tear up the whole lawn. It's giving farm.",
+   "labels": [
+    {
+     "text": "LAWN DESTROYED",
+     "color": "red",
+     "word": "tear"
+    }
+   ]
+  },
+  {
+   "text": "So he sets the cab on a giant ring of steel balls, so only the top spins. This is a slewing ring. [dryly] He swings a little too fast, and the whole scoop lands in your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "SLEWING RING",
+     "color": "gold",
+     "word": "slewing"
+    },
+    {
+     "text": "SPLASH",
+     "color": "red",
+     "word": "lands"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built an excavator. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob nails an old door flat onto one skinny branch. Boom, he has a treehouse. [pause] He climbs on... and the branch snaps right off. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "TREEHOUSE?",
+     "color": "gold",
+     "word": "treehouse"
+    },
+    {
+     "text": "SNAPPED",
+     "color": "red",
+     "word": "snaps"
+    }
+   ]
+  },
+  {
+   "text": "So he screws one huge steel bolt deep into the trunk, with a thick collar to carry the beam. This is a treehouse attachment bolt. One big hole hurts the tree less than lots of nails.",
+   "labels": [
+    {
+     "text": "TREEHOUSE ATTACHMENT BOLT",
+     "color": "gold",
+     "word": "attachment"
+    },
+    {
+     "text": "KINDER TO THE TREE",
+     "color": "green",
+     "word": "hurts"
+    }
+   ]
+  },
+  {
+   "text": "But when the wind blows, the tree sways, and the stiff floor starts ripping apart. This is not it.",
+   "labels": [
+    {
+     "text": "RIPPING APART",
+     "color": "red",
+     "word": "ripping"
+    }
+   ]
+  },
+  {
+   "text": "So he rests the beam on a bracket with a slippery pad, so the bolt can slide when the tree sways. This is a floating bracket. Now the tree moves and the floor stays put.",
+   "labels": [
+    {
+     "text": "FLOATING BRACKET",
+     "color": "gold",
+     "word": "floating"
+    },
+    {
+     "text": "FLOOR STAYS PUT",
+     "color": "green",
+     "word": "put"
+    }
+   ]
+  },
+  {
+   "text": "But the far edge of the floor sags and wobbles. Lowkey a trampoline.",
+   "labels": [
+    {
+     "text": "SAGGING",
+     "color": "red",
+     "word": "sags"
+    }
+   ]
+  },
+  {
+   "text": "So he adds angled beams from the trunk out to the edge, making strong triangles. These are knee braces. Now it's rock solid.",
+   "labels": [
+    {
+     "text": "KNEE BRACES",
+     "color": "gold",
+     "word": "knee"
+    },
+    {
+     "text": "ROCK SOLID",
+     "color": "green",
+     "word": "solid"
+    }
+   ]
+  },
+  {
+   "text": "But there are no walls, so he rolls off the edge in his sleep... right into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "SPLASH",
+     "color": "red",
+     "word": "pool"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a railing with posts set close together, so nobody slips through. These are balusters. No cap, it's a penthouse.",
+   "labels": [
+    {
+     "text": "BALUSTERS",
+     "color": "gold",
+     "word": "balusters"
+    },
+    {
+     "text": "SAFE",
+     "color": "green",
+     "word": "penthouse"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a treehouse. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}
