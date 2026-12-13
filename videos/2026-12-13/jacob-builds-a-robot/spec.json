@@ -1,0 +1,132 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants a robot to do his chores. He stacks some boxes, tapes on two mops for arms, and draws a face. Boom, he has a robot. [pause] He gives it a little push... and it falls flat on its face. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "ROBOT?",
+     "color": "gold",
+     "word": "robot"
+    },
+    {
+     "text": "FACEPLANT",
+     "color": "red",
+     "word": "falls"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a metal skeleton with an electric motor in every joint. These are actuators. They turn electricity into motion.",
+   "labels": [
+    {
+     "text": "ACTUATORS",
+     "color": "gold",
+     "word": "actuators"
+    },
+    {
+     "text": "IT MOVES",
+     "color": "green",
+     "word": "motion"
+    }
+   ]
+  },
+  {
+   "text": "But the moment it lifts one foot, it tips right over. Bro thought he cooked.",
+   "labels": [
+    {
+     "text": "TIPPED OVER",
+     "color": "red",
+     "word": "tips"
+    }
+   ]
+  },
+  {
+   "text": "So he puts a tiny sensor in its chest that feels when it starts to tip. This is a gyroscope. Now it catches itself and stays balanced.",
+   "labels": [
+    {
+     "text": "GYROSCOPE",
+     "color": "gold",
+     "word": "gyroscope"
+    },
+    {
+     "text": "BALANCED",
+     "color": "green",
+     "word": "balanced"
+    }
+   ]
+  },
+  {
+   "text": "But it walks straight into the fence. It can't see anything.",
+   "labels": [
+    {
+     "text": "CRASH",
+     "color": "red",
+     "word": "fence"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a spinning laser on its head that measures how far away everything is. This is lidar. Now it walks around things.",
+   "labels": [
+    {
+     "text": "LIDAR",
+     "color": "gold",
+     "word": "lidar"
+    },
+    {
+     "text": "NO CRASH",
+     "color": "green",
+     "word": "around"
+    }
+   ]
+  },
+  {
+   "text": "But when it grabs the trash bag, it squeezes so hard the bag explodes. That's an L.",
+   "labels": [
+    {
+     "text": "TOO HARD",
+     "color": "red",
+     "word": "squeezes"
+    }
+   ]
+  },
+  {
+   "text": "So he puts pads in its fingertips that feel how hard it's squeezing. These are force sensors. Now it holds the bag gently. [dryly] Then it decides your neighbor's lawn chair is trash too, and throws it in the pool. [chuckles]",
+   "labels": [
+    {
+     "text": "FORCE SENSORS",
+     "color": "gold",
+     "word": "force"
+    },
+    {
+     "text": "GENTLE GRIP",
+     "color": "green",
+     "word": "gently"
+    },
+    {
+     "text": "SPLASH",
+     "color": "red",
+     "word": "throws"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a robot. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

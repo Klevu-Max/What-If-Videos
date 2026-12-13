@@ -1,0 +1,122 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants free electricity. He nails three flat boards to a bike wheel on a pole. Boom, he has a wind turbine. [pause] The wind blows... and the boards just wobble and snap off. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "WIND TURBINE?",
+     "color": "gold",
+     "word": "turbine"
+    },
+    {
+     "text": "SNAPPED",
+     "color": "red",
+     "word": "snap"
+    }
+   ]
+  },
+  {
+   "text": "So he builds long, curved blades, thick at the front and thin at the back. This is an airfoil, shaped like an airplane wing. The wind lifts each blade around, so it spins.",
+   "labels": [
+    {
+     "text": "AIRFOIL",
+     "color": "gold",
+     "word": "airfoil"
+    },
+    {
+     "text": "SPINNING",
+     "color": "green",
+     "word": "spins"
+    }
+   ]
+  },
+  {
+   "text": "But the blades turn slowly, and his phone charger gets nothing. That's an L.",
+   "labels": [
+    {
+     "text": "NO POWER",
+     "color": "red",
+     "word": "nothing"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a box of gears that turns the slow spin into a fast one for the generator. This is a gearbox. Now the lights come on.",
+   "labels": [
+    {
+     "text": "GEARBOX",
+     "color": "gold",
+     "word": "gearbox"
+    },
+    {
+     "text": "POWER ON",
+     "color": "green",
+     "word": "lights"
+    }
+   ]
+  },
+  {
+   "text": "But the wind changes direction, and the blades sit sideways.",
+   "labels": [
+    {
+     "text": "WRONG WAY",
+     "color": "red",
+     "word": "sideways"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a motor up top that turns the whole head to face the wind. This is a yaw drive.",
+   "labels": [
+    {
+     "text": "YAW DRIVE",
+     "color": "gold",
+     "word": "yaw"
+    }
+   ]
+  },
+  {
+   "text": "But a storm hits, the blades spin way too fast, and the whole tower shakes. It's giving washing machine.",
+   "labels": [
+    {
+     "text": "TOO FAST",
+     "color": "red",
+     "word": "fast"
+    }
+   ]
+  },
+  {
+   "text": "So he lets each blade twist on its base, turning its edge into the wind to slow down. This is pitch control. [dryly] But one blade wasn't bolted tight, and it flies straight into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "PITCH CONTROL",
+     "color": "gold",
+     "word": "pitch"
+    },
+    {
+     "text": "SPLASH",
+     "color": "red",
+     "word": "flies"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a wind turbine. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}
