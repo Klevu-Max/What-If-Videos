@@ -85,5 +85,8 @@
   "hovercraft",
   "wind turbine",
   "robot"
+ ],
+ "build_requests": [
+  "train"
  ]
 }
