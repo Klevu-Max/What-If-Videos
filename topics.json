@@ -84,9 +84,10 @@
   "mars rover",
   "hovercraft",
   "wind turbine",
-  "robot"
+  "robot",
+  "train",
+  "elevator",
+  "ferris wheel"
  ],
- "build_requests": [
-  "train"
- ]
+ "build_requests": []
 }

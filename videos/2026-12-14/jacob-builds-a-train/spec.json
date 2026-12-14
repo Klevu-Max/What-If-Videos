@@ -1,0 +1,137 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants his own train. He ties three wagons behind his bike. Boom, he has a train. [pause] He pedals off... and the wagons roll every which way. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "TRAIN?",
+     "color": "gold",
+     "word": "train"
+    },
+    {
+     "text": "WAGONS EVERYWHERE",
+     "color": "red",
+     "word": "roll"
+    }
+   ]
+  },
+  {
+   "text": "So he lays two steel rails on wooden beams across the lawn. These are rails and ties.",
+   "labels": [
+    {
+     "text": "RAILS + TIES",
+     "color": "gold",
+     "word": "rails"
+    }
+   ]
+  },
+  {
+   "text": "But the flat wheels slide right off the rails. That's an L.",
+   "labels": [
+    {
+     "text": "DERAILED",
+     "color": "red",
+     "word": "slide"
+    }
+   ]
+  },
+  {
+   "text": "So he gives every wheel a lip on the inside edge. This is a flange. Now they stay on.",
+   "labels": [
+    {
+     "text": "FLANGE",
+     "color": "gold",
+     "word": "flange"
+    },
+    {
+     "text": "ON TRACK",
+     "color": "green",
+     "word": "stay"
+    }
+   ]
+  },
+  {
+   "text": "But on the curve, the wheels grind and screech. The outside wheel has farther to go.",
+   "labels": [
+    {
+     "text": "GRINDING",
+     "color": "red",
+     "word": "grind"
+    }
+   ]
+  },
+  {
+   "text": "So he makes each wheel slightly cone shaped. This is a tapered tread. On curves, the outside wheel rides its wider part, so the axle steers itself.",
+   "labels": [
+    {
+     "text": "TAPERED TREAD",
+     "color": "gold",
+     "word": "tapered"
+    },
+    {
+     "text": "SELF-STEERING",
+     "color": "green",
+     "word": "steers"
+    }
+   ]
+  },
+  {
+   "text": "But pedaling a train is lowkey exhausting. So he builds an engine car with electric motors on the axles. This is a locomotive. He speeds off... and leaves the wagons behind.",
+   "labels": [
+    {
+     "text": "LOCOMOTIVE",
+     "color": "gold",
+     "word": "locomotive"
+    },
+    {
+     "text": "WAGONS LEFT BEHIND",
+     "color": "red",
+     "word": "leaves"
+    }
+   ]
+  },
+  {
+   "text": "So he links the cars with steel knuckles that lock together. This is a coupler. No cap, it's giving real railroad.",
+   "labels": [
+    {
+     "text": "COUPLER",
+     "color": "gold",
+     "word": "coupler"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He's so locked in, he forgets to build the end of the track... and rolls straight into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "NO END OF TRACK",
+     "color": "red",
+     "word": "end"
+    },
+    {
+     "text": "INTO THE POOL",
+     "color": "red",
+     "word": "pool"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a train. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

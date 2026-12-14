@@ -1,0 +1,132 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob is tired of climbing his lookout tower. He ties a rope to a laundry basket and pulls himself up. Boom, he has an elevator. [pause] Then his arms get tired... and he drops straight back down. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "ELEVATOR?",
+     "color": "gold",
+     "word": "elevator"
+    },
+    {
+     "text": "DROPPED",
+     "color": "red",
+     "word": "drops"
+    }
+   ]
+  },
+  {
+   "text": "So he runs a steel cable over a grooved wheel at the top, turned by a motor. This is a sheave.",
+   "labels": [
+    {
+     "text": "SHEAVE",
+     "color": "gold",
+     "word": "sheave"
+    }
+   ]
+  },
+  {
+   "text": "But the motor is way too weak to lift him. It's giving dying lawnmower.",
+   "labels": [
+    {
+     "text": "MOTOR TOO WEAK",
+     "color": "red",
+     "word": "weak"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs a heavy block on the other end of the cable. This is a counterweight. It balances the car, so the motor only lifts the difference.",
+   "labels": [
+    {
+     "text": "COUNTERWEIGHT",
+     "color": "gold",
+     "word": "counterweight"
+    },
+    {
+     "text": "BALANCED",
+     "color": "green",
+     "word": "balances"
+    }
+   ]
+  },
+  {
+   "text": "But the car swings around and smacks into the tower.",
+   "labels": [
+    {
+     "text": "SWINGING",
+     "color": "red",
+     "word": "swings"
+    }
+   ]
+  },
+  {
+   "text": "So he adds tall steel tracks for the car to slide along. These are guide rails. Now it rides straight up and down.",
+   "labels": [
+    {
+     "text": "GUIDE RAILS",
+     "color": "gold",
+     "word": "guide"
+    },
+    {
+     "text": "STRAIGHT UP",
+     "color": "green",
+     "word": "rides"
+    }
+   ]
+  },
+  {
+   "text": "But what if the cable ever snaps? Lowkey terrifying.",
+   "labels": [
+    {
+     "text": "CABLE SNAPS?",
+     "color": "red",
+     "word": "snaps"
+    }
+   ]
+  },
+  {
+   "text": "So he adds steel jaws that grab the rails if the car falls too fast. This is a safety brake. He tests it... and the car stops dead. No cap, that's a W.",
+   "labels": [
+    {
+     "text": "SAFETY BRAKE",
+     "color": "gold",
+     "word": "safety"
+    },
+    {
+     "text": "STOPPED",
+     "color": "green",
+     "word": "stops"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He's so locked in, he adds a diving board to the top floor... aimed right at your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "DIVING BOARD",
+     "color": "red",
+     "word": "diving"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built an elevator. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

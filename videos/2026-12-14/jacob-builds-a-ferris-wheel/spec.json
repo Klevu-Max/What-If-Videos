@@ -1,0 +1,137 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants a Ferris wheel in the backyard. He stands a giant wooden ring on its edge and bolts some chairs on. Boom, he has a Ferris wheel. [pause] It rolls away across the lawn. [sighs] Jacob. Come on, bro.",
+   "labels": [
+    {
+     "text": "FERRIS WHEEL?",
+     "color": "gold",
+     "word": "Ferris"
+    },
+    {
+     "text": "ROLLING AWAY",
+     "color": "red",
+     "word": "rolls"
+    }
+   ]
+  },
+  {
+   "text": "So he puts the wheel on a steel shaft, held up by two pairs of legs. This is an axle on an A frame.",
+   "labels": [
+    {
+     "text": "AXLE + A-FRAME",
+     "color": "gold",
+     "word": "axle"
+    }
+   ]
+  },
+  {
+   "text": "But the chairs are bolted on stiff, so at the top, he's hanging upside down. Bro thought he cooked.",
+   "labels": [
+    {
+     "text": "UPSIDE DOWN",
+     "color": "red",
+     "word": "upside"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs every seat from a pin, so gravity keeps it level. These are gondolas. Now he stays upright all the way around.",
+   "labels": [
+    {
+     "text": "GONDOLAS",
+     "color": "gold",
+     "word": "gondolas"
+    },
+    {
+     "text": "ALWAYS LEVEL",
+     "color": "green",
+     "word": "upright"
+    }
+   ]
+  },
+  {
+   "text": "But the heavy wooden ring starts to sag, and then it cracks.",
+   "labels": [
+    {
+     "text": "SAGGING",
+     "color": "red",
+     "word": "sag"
+    },
+    {
+     "text": "CRACKED",
+     "color": "red",
+     "word": "cracks"
+    }
+   ]
+  },
+  {
+   "text": "So he swaps it for a light steel rim, pulled tight to the middle by thin rods, like a bike wheel. These are spokes in tension.",
+   "labels": [
+    {
+     "text": "SPOKES IN TENSION",
+     "color": "gold",
+     "word": "spokes"
+    }
+   ]
+  },
+  {
+   "text": "But turning the whole thing by hand is lowkey impossible.",
+   "labels": [
+    {
+     "text": "TOO HEAVY",
+     "color": "red",
+     "word": "impossible"
+    }
+   ]
+  },
+  {
+   "text": "So he adds motors with rubber tires that press on the rim and push it around. This is a friction drive. And a brake stops it at the platform.",
+   "labels": [
+    {
+     "text": "FRICTION DRIVE",
+     "color": "gold",
+     "word": "friction"
+    },
+    {
+     "text": "BRAKE",
+     "color": "green",
+     "word": "brake"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He's so locked in, he forgets to tighten the axle bolt... and the whole wheel rolls into your neighbor's pool. [chuckles]",
+   "labels": [
+    {
+     "text": "LOOSE BOLT",
+     "color": "red",
+     "word": "bolt"
+    },
+    {
+     "text": "INTO THE POOL",
+     "color": "red",
+     "word": "pool"
+    }
+   ]
+  },
+  {
+   "text": "Great job, Jacob. You built a Ferris wheel. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}
