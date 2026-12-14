@@ -7,8 +7,8 @@ more toy-like than the owner now wants: the hero models must follow the REALISTI
 ## The story formula
 - Narrator talks to the viewer about "your friend Jacob". Jacob tries to build something in a dumb way, it fails,
   then each beat is: **"So he <fix>. This is a <real term>. But <new problem>."** Each problem is caused by the
-  previous fix or by going bigger. 8 to 10 beats. End: **"Great job, Jacob. You built a <thing>. What should he build next?"** (the spoken
-  question invites comments; it is part of the last beat and counts toward the 900-1,150 characters). The last shot holds a
+  previous fix or by going bigger. 10 to 13 beats, built up ONE visible step at a time (see "Pacing" below). End: **"Great job, Jacob. You built a <thing>. What should he build next?"** (the spoken
+  question invites comments; it is part of the last beat and counts toward the 1,150-1,450 characters). The last shot holds a
   wide hero view with Jacob waving until the question ends.
 - Beat 1 always: the dumb version ("Boom, he has a <thing>."), it fails, then "[sighs] Jacob. Come on, bro."
 - Slang humor: add 2-3 short bits of casual slang per script, said in the same calm, dry voice, for example "lowkey",
@@ -27,8 +27,8 @@ more toy-like than the owner now wants: the hero models must follow the REALISTI
   topics.json "build_used".
 
 ## Script and voice (ElevenLabs connector, Elevenlabs_MCP)
-- Whole script as ONE prompt, **900 to 1,150 characters** (about 200 words, 65-75 s). One credit is about one
-  character; the monthly plan only fits 3 videos a day at this length.
+- Whole script as ONE prompt, **1,150 to 1,450 characters** (about 250 words; 80-100 s once the beat holds are added).
+  The ElevenLabs creator plan (131k credits a month, about half a credit per character with the MCP discount) fits 3 a day.
 - Tone: calm, dry, casual storyteller, NOT hyped. Start with `[casually]`. Use at most 4 other tags in total,
   only from: `[sighs]` (before "Jacob. Come on, bro."), `[dryly]` (once), `[chuckles]` (after the pool gag),
   `[pause]`. No `[excited]`, no ALL CAPS words, almost no exclamation marks.
@@ -52,9 +52,13 @@ more toy-like than the owner now wants: the hero models must follow the REALISTI
 {"style": "build", "follow_at": 0.55, "music_file": "../../../music/playful_pizzicato.mp3", "music_gain": 0.4,
  "narration": {"audio": "narration.mp3", "words": "words.json"},
  "beats": [{"text": "<exactly the words of this beat, with its [tags]>",
+            "hold": 0.8,
             "labels": [{"text": "COMBUSTION CHAMBER", "color": "gold", "word": "combustion"}]}]}
 ```
 - The beats' texts joined with spaces must be the exact prompt sent to ElevenLabs (the renderer checks the word count).
+- `hold` (seconds, per beat, optional; or `beat_hold` for all beats): silence inserted after the beat's last word while the picture
+  keeps going, so a build step or a failure can finish before the next line. Use 0.6-1.2 s after build beats and failures,
+  0.3-0.5 s elsewhere, none on the last beat. The renderer shifts the word timings for you.
 - Labels: gold = the real term (shown on its first word), red = the failure, green = the fix working, last beat
   gold "SEND THIS TO JACOB". The label word must be spoken in that beat and must not appear earlier in that
   beat (labels trigger on the first match).
@@ -72,6 +76,46 @@ more toy-like than the owner now wants: the hero models must follow the REALISTI
 - Close-ups: shoot from the open side of the model; nothing in front of the part (Jacob's head, columns, fences, trees).
 - Framing: the subject large and clear, never hidden by fences, trees, wings, the camera inside an object,
   or a blown-out white background. Use E.move/E.look; little shake (only on impacts).
+
+## Pacing: one visible step at a time (owner's request, Dec 14 2026)
+The owner found the videos too fast and skipping steps (the wind turbine jumped from a bike wheel on a post straight to a finished
+18 m tower). Every video now builds up believably, and each step stays on screen long enough to be seen and understood.
+- Plan the build as a chain of stages BEFORE writing the script. Each stage adds or changes ONE thing you can point at, using what
+  the previous stage already has (the same base, frame, wheel, tower, hull), and the failure of each stage motivates the next fix.
+  Never replace the whole machine between two beats; if the machine has to grow (taller, bigger), show that growth as its own step.
+  Write the chain as a comment at the top of scene.js, e.g. for a wind turbine: bike wheel + flat boards on a fence post ->
+  carved wooden blades with an airfoil shape on the same post -> taller pole (wind is stronger higher up) -> generator + gearbox in
+  a box behind the hub, wire down to a lamp -> tail vane that swings it into the wind -> steel tower and nacelle housing with a
+  yaw drive -> pitch control. 10-13 beats; the term of each stage is named while that stage is on screen.
+- Every fix gets a visible build moment of at least 2.5 s: Jacob does the action (p.act, below) and the new part slides, drops or
+  grows into place with overshoot and settle, then the result HOLDS for at least 1 s before the close-up of the term.
+- Shot lengths: 2.5-4.5 s (reaction cuts at least 1.5 s), at most 3 shots per beat. Never cut away while something is still moving
+  into place. Use spec "hold" (above) after build beats and failures so the picture can finish before the next line.
+- Failures play in full: the cause (what breaks or goes wrong), the motion, and the result, at least 2 s, before Jacob's reaction.
+- Watch the whole video in the stills round (one frame every ~2 s across the full length): each new step must follow from the one
+  before without a missing link, and nothing important may happen in under a second.
+
+## Jacob: rig, actions and contact (Dec 14 2026 - use these, never hand-typed shoulder angles)
+The Dec 9-13 scenes set Jacob's arm joints by hand (`j.aR.sh.rotation.set(...)`); that is why his arms clipped through his body and
+props and his actions were too small to read. Do not copy that code. Jacob (and every E.person with real: true) now has:
+- `p.act(name, tau, o)` after `K.jacob(...)` / `p.pose(...)`: an action with a wind-up, a contact/peak at tau = 0 and a
+  follow-through. Always time it to the narration or the event: `tau = E.t - W(bi, 'word')` (or the time the part lands, the bang,
+  the splash). Actions: present (open palm toward the build, o.dir), point (o.dir), cheer (fist pump), victory (both arms up),
+  facepalm, shrug, scratchHead, thumbsUp, clap, flinch (startle, arms up, step back), jump (o.land), hammer (o.at = world point
+  struck; he bends to low targets), push (o.at = [left, right] world contact points, o.strain), pull (o.at = rope/handle point),
+  grip (o.at = [left, right] handle points: handlebars, steering wheel, levers, rails, lap bars), lift (o.at = [left, right] points
+  on the object's sides, o.up 0..1 while standing up with it). Hand-over-hand, strikes and claps repeat on their own timing.
+- `p.reach(side, worldPoint, {hand, palm, pole})` puts a palm exactly on a world point (two-bone IK), `p.legReach(side, worldPoint)`
+  puts a foot on one (pedals, ladder rungs), `p.hand(side, 'fist'|'grip'|'flat'|'point'|'thumbsUp'|'open'|'relaxed')`.
+  Anything he holds, pushes, presses or rests a hand on is driven by a contact point on the prop (compute it in the prop's frame
+  with localToWorld every frame), so hands sit ON handles and surfaces, never in or through them.
+- A collision guard runs every frame after pose blending: arms that would pass through his torso, hips, thighs or head swing out
+  or swivel at the elbow (keeping the hand on its contact). It cannot see props: keep his body clear of props yourself.
+- Base poses: stand, walk, run, sit (hands resting on the thighs), wave, panic, fall, tread, float, lie, slump, shiver, weak.
+  Faces: calm, happy, proud, focus (building), shock, scared, tired, sleepy, pain, cold - pick the one that matches the moment;
+  use focus while he builds, shock/scared when something fails, tired for the "Come on, bro" close-up, happy/proud on success.
+- Check in the stills round: one close face still, and for every action 3 frames (wind-up, contact, follow-through) from the shot's
+  camera; the action must read at a glance from that camera (if it doesn't, change the camera or the action, not the angles).
 
 ## Model quality bar: REALISTIC models (owner's request, Dec 11 2026)
 The owner wants every model to look like the real thing, not like toys: the inventions, AND Jacob and the world. The look
@@ -117,7 +161,7 @@ real parts, stylised colours.
 ## Animation quality bar: NATURAL, REALISTIC motion (owner's request, Dec 12 2026)
 Every movement must look like it obeys real physics and real body mechanics. Nothing teleports, pops, moves at constant speed or
 stops dead. The engine helps (engine.js / kit.js / buildkit.js), but each scene must use it:
-- People: E.person / K.makeJacob now breathe, shift their weight in 'stand', blink irregularly (with the odd double blink), glance
+- People (see also "Jacob: rig, actions and contact"): E.person / K.makeJacob now breathe, shift their weight in 'stand', blink irregularly (with the odd double blink), glance
   around (eyes lead, head follows), walk and run with a real gait cycle, wave with follow-through, and flail with organic noise in
   'panic' / 'fall'. Every joint also eases toward the pose a scene sets (~0.15 s), so pose switches blend instead of snapping; this
   resets on every cut. Set `p.noSmooth = true` only for a deliberate instant snap.
@@ -140,7 +184,7 @@ stops dead. The engine helps (engine.js / kit.js / buildkit.js), but each scene 
   and confirm the change between them is smooth and plausible.
 
 ## Check, render, post
-- Stills first: WHATIF_FRAMES = 15-18 frames spread over every shot, contact sheet, Read it, fix, repeat (max 3 rounds).
+- Stills first: WHATIF_FRAMES = 20-30 frames spread over every shot (at least one every ~3 s), contact sheet, Read it, fix, repeat (max 3 rounds).
 - Full render: `python3 /home/claude/what-if-videos/engine/render2.py spec.json scene.js video.mp4` (about
   20-25 min each), then compress for upload: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 27 -c:a copy -movflags +faststart final.mp4`.
 - YouTube: title "Jacob builds a <thing> 🛠️ #Shorts"-style (hook + one emoji, max 100 chars). Description starts

@@ -100,7 +100,7 @@ def narrate(beats):
             clips.append((t, a))
             t += len(a) / SR + (0.14 if ph.endswith(",") else 0.22 if ph[-1] in ".;:?!" else 0.05)
         b["words"], b["speech"] = words, t - start
-        gap = 0.4 if i < len(beats) - 1 else 0.9
+        gap = (0.4 + float(b.get("hold", 0) or 0)) if i < len(beats) - 1 else 0.9
         t += gap
         b["t1"] = t
     beats[0]["t0"] = 0.0
@@ -120,12 +120,24 @@ def external(spec, beats):
     if os.environ.get("WHATIF_ALIGN", "1") != "0":  # ElevenLabs timings lag the audio; re-time words on the real waveform
         sys.path.insert(0, HERE); from align import retime
         ws, rep = retime(nar["audio"], ws); print("[align]", rep, flush=True)
+    # beat holds: "hold": seconds of silence inserted after a beat's last word (the picture keeps going), so a build step or a
+    # failure can play out before the narration moves on. Word times after the hold shift by the inserted time.
+    counts = [len([x for x in re.sub(r"\[[^\]]*\]", "", b["text"]).split() if _tok(x)]) for b in beats]
+    assert sum(counts) == len(ws), f"word count mismatch: script {sum(counts)} vs audio {len(ws)}"
+    holds = [float(b.get("hold", spec.get("beat_hold", 0)) or 0) if j < len(beats) - 1 else 0.0 for j, b in enumerate(beats)]
+    if any(h > 0 for h in holds):
+        segs, shift, i, prev = [], 0.0, 0, 0
+        for j, n in enumerate(counts):
+            i += n
+            if holds[j] <= 0 or i >= len(ws): continue
+            cut = (ws[i - 1]["end"] + ws[i]["start"]) / 2; ci = int(cut * SR)
+            segs.append(a[prev:ci]); segs.append(np.zeros(int(holds[j] * SR))); prev = ci; shift += holds[j]
+            for w in ws[i:]: w["start"] += holds[j]; w["end"] += holds[j]
+        segs.append(a[prev:]); a = np.concatenate(segs)
     i = 0
-    for b in beats:
-        n = len([x for x in re.sub(r"\[[^\]]*\]", "", b["text"]).split() if _tok(x)])
+    for b, n in zip(beats, counts):
         b["words"] = [[re.sub(r"^[^\w$]+|[.,!?;:\u2014\u2026]+$", "", w["text"]), w["start"], w["end"]] for w in ws[i:i + n]]
         b["t0"] = max(0.0, ws[i]["start"] - 0.15); i += n
-    assert i == len(ws), f"word count mismatch: script {i} vs audio {len(ws)}"
     beats[0]["t0"] = 0.0
     T = ws[-1]["end"] + 1.2
     for j, b in enumerate(beats): b["t1"] = beats[j + 1]["t0"] if j + 1 < len(beats) else T
