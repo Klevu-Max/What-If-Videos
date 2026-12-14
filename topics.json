@@ -89,5 +89,7 @@
   "elevator",
   "ferris wheel"
  ],
- "build_requests": []
+ "build_requests": [
+  "jumbo jet"
+ ]
 }
