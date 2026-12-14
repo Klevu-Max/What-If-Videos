@@ -64,12 +64,12 @@
     const body = new T.Group(); root.add(body);              // moves for bobbing / falling
     const hips = new T.Group(); hips.position.y = .92; body.add(hips);
     if (o.real) { mesh(G('rpelvis', () => new T.SphereGeometry(.15, 28, 18)), pantsM, hips, 0, .0, 0, 1.0, .72, .68);
-      mesh(G('belt', () => new T.TorusGeometry(.15, .016, 8, 40)), M(0x3b2a1c, { roughness: .5 }), hips, 0, .085, 0, 1, 1, .7).rotation.x = Math.PI / 2;
-      mesh(G('buckle', () => new T.BoxGeometry(.04, .03, .01)), M(0xc0c4c8, { metalness: .8, roughness: .3 }), hips, 0, .085, .107);
-      [-1, 1].forEach(s2 => mesh(G('pock', () => new T.BoxGeometry(.004, .08, .05)), M(new T.Color(o.pants).multiplyScalar(.75).getHex()), hips, s2 * .13, .03, .06).rotation.y = s2 * .5);
+      // belt: a thin band that follows the torso's oval cross-section (a round torus floated off the front/back and outlined as a ring)
+      mesh(G('belt2', () => new T.CylinderGeometry(.1462, .1458, .028, 48, 1, true)), M(0x3b2a1c, { roughness: .5, side: T.DoubleSide }), hips, 0, .085, 0, 1.18, 1, .64).userData.noOutline = true;
+      mesh(G('buckle', () => new T.BoxGeometry(.04, .03, .008)), M(0xc0c4c8, { metalness: .8, roughness: .3 }), hips, 0, .085, .095).userData.noOutline = true;
       [-1, 1].forEach(s2 => { const bp = mesh(G('bpock', () => new T.BoxGeometry(.07, .075, .006)), pantsM, hips, s2 * .065, -.01, -.1); bp.rotation.x = .25; bp.rotation.y = s2 * .25; });   // back pockets
       mesh(G('fly', () => new T.BoxGeometry(.004, .07, .004)), M(new T.Color(o.pants).multiplyScalar(.7).getHex()), hips, .012, .02, .104);
-      [-.11, -.04, .04, .11].forEach(x => mesh(G('loop', () => new T.BoxGeometry(.012, .03, .006)), pantsM, hips, x, .085, Math.sign(x) * 0 + .098 - Math.abs(x) * .3)); }
+      [-.11, -.04, .04, .11].forEach(x => { const lp = mesh(G('loop', () => new T.BoxGeometry(.012, .03, .004)), pantsM, hips, x, .085, .0945 * Math.sqrt(Math.max(0, 1 - (x / .1725) ** 2)) + .002); lp.rotation.y = x * 2.2; lp.userData.noOutline = true; }); }
     else mesh(G('pelvis', () => new T.SphereGeometry(.17, 24, 16)), pantsM, hips, 0, .02, 0, 1.08, .8, .78);
     const spine = new T.Group(); spine.position.y = .06; hips.add(spine);
     // torso: smooth lathe shape (narrow waist, broad chest)
@@ -81,7 +81,8 @@
         for (let k = 0; k < p.count; k++) { const y = p.getY(k), z = p.getZ(k); if (z > 0 && y > .22 && y < .46) p.setZ(k, z * (1 + .1 * Math.sin((y - .22) / .24 * Math.PI))); } // chest
         g.computeVertexNormals(); return g; });
       mesh(rt, shirtM, spine, 0, 0, 0);
-      mesh(G('hem', () => new T.TorusGeometry(.162, .01, 6, 40)), shirtM, spine, 0, .01, 0, 1.03, 1, .66).rotation.x = Math.PI / 2;
+      // shirt hem: a slightly proud band on the same oval as the torso, no outline
+      mesh(G('hem2', () => new T.CylinderGeometry(.1445, .1445, .016, 48, 1, true)), shirtM, spine, 0, .012, 0, 1.18, 1, .64).userData.noOutline = true;
       mesh(G('rcollar', () => new T.TorusGeometry(.062, .012, 8, 28)), M(new T.Color(o.shirt).multiplyScalar(.82).getHex(), { roughness: .8 }), spine, 0, .535, .008, 1, 1, .85).rotation.x = Math.PI / 2 - .15;
     } else mesh(torsoG, shirtM, spine, 0, 0, 0);
     if (!o.suit && !o.real) mesh(G('collar', () => new T.TorusGeometry(.085, .025, 10, 24)), shirtM, spine, 0, .5, 0).rotation.x = Math.PI / 2;
@@ -231,12 +232,19 @@
         const hM = new T.MeshStandardMaterial({ map: strand, bumpMap: strand, bumpScale: .0015, roughness: .72, color: 0xffffff });
         const hairY = (x, z) => { const a = Math.abs(Math.atan2(x, z)); const K2 = [[0, .088], [.4, .085], [.8, .068], [1.08, .03], [1.28, -.012], [1.42, -.01], [1.56, .03], [1.74, -.02], [2.0, -.085], [2.4, -.105], [Math.PI, -.112]];
           for (let i = 1; i < K2.length; i++) if (a <= K2[i][0]) { const u = (a - K2[i - 1][0]) / (K2[i][0] - K2[i - 1][0]); return E.lp(K2[i - 1][1], K2[i][1], u * u * (3 - 2 * u)); } return -.112; };
-        const shell = G('hairshell', () => { const g = new T.SphereGeometry(.15, 180, 130), p = g.attributes.position, v = new T.Vector3(), n = new T.Vector3(), keep = new Uint8Array(p.count);
+        const shell = G('hairshell2', () => { const g = new T.SphereGeometry(.15, 180, 130), p = g.attributes.position, v = new T.Vector3(), n = new T.Vector3(), F = new Float32Array(p.count);
           for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k); sculpt(v); n.copy(v).normalize(); let d = 0; BUMPS.forEach(b => { d += b[5] * W2(v, b[0], b[1], b[2], b[3], b[4]); }); v.addScaledVector(n, d);
-            const hy = hairY(v.x, v.z) + .004 * Math.sin(Math.atan2(v.x, v.z) * 23) * Math.sin(Math.atan2(v.x, v.z) * 9 + 1); keep[k] = v.y > hy - .002 ? 1 : 0; const top = E.ss(-.06, .16, v.y), edge = E.ss(hy - .002, hy + .03, v.y);
+            const hy = hairY(v.x, v.z) + .004 * Math.sin(Math.atan2(v.x, v.z) * 23) * Math.sin(Math.atan2(v.x, v.z) * 9 + 1); F[k] = v.y - (hy - .002); const top = E.ss(-.06, .16, v.y), edge = E.ss(hy - .002, hy + .03, v.y);
             const fr = E.ss(.4, -.05, Math.abs(Math.atan2(v.x, v.z))) * E.ss(.13, .09, v.y); v.addScaledVector(n, .0006 + (.003 + .011 * top + .006 * fr) * (.08 + .92 * edge) + .0016 * Math.sin(v.x * 260) * Math.sin(v.z * 230) * top); p.setXYZ(k, v.x, v.y + .01, v.z); }
-          const idx = g.index.array, ni = []; for (let i = 0; i < idx.length; i += 3) if (keep[idx[i]] && keep[idx[i + 1]] && keep[idx[i + 2]]) ni.push(idx[i], idx[i + 1], idx[i + 2]);
-          g.setIndex(ni); g.computeVertexNormals(); return g; });
+          // clip every triangle exactly at the hairline (F = 0) instead of dropping whole triangles, so the edge is a smooth curve, not grid steps
+          g.computeVertexNormals(); const N = g.attributes.normal, U = g.attributes.uv, idx = g.index.array, op = [], on = [], ou = [];
+          const put = (a, b, t) => { op.push(E.lp(p.getX(a), p.getX(b), t), E.lp(p.getY(a), p.getY(b), t), E.lp(p.getZ(a), p.getZ(b), t)); on.push(E.lp(N.getX(a), N.getX(b), t), E.lp(N.getY(a), N.getY(b), t), E.lp(N.getZ(a), N.getZ(b), t)); ou.push(E.lp(U.getX(a), U.getX(b), t), E.lp(U.getY(a), U.getY(b), t)); };
+          const vtx = a => put(a, a, 0), cut = (a, b) => put(a, b, F[a] / (F[a] - F[b]));
+          for (let i = 0; i < idx.length; i += 3) { const t3 = [idx[i], idx[i + 1], idx[i + 2]], ins = t3.map(q => F[q] >= 0), nIn = ins.filter(Boolean).length;
+            if (nIn === 0) continue; if (nIn === 3) { t3.forEach(vtx); continue; }
+            let r = 0; while (ins[r] !== (nIn === 1)) r++; const a = t3[r], b = t3[(r + 1) % 3], c = t3[(r + 2) % 3];   // a is the odd one out, winding kept
+            if (nIn === 1) { vtx(a); cut(a, b); cut(a, c); } else { cut(b, a); vtx(b); vtx(c); cut(b, a); vtx(c); cut(c, a); } }
+          const o2 = new T.BufferGeometry(); o2.setAttribute('position', new T.Float32BufferAttribute(op, 3)); o2.setAttribute('normal', new T.Float32BufferAttribute(on, 3)); o2.setAttribute('uv', new T.Float32BufferAttribute(ou, 2)); g.dispose(); return o2; });
         mesh(shell, hM, hairG, 0, 0, 0).userData.hairShell = true;
         if (o.hairStyle === 'long') mesh(sph(.15, 20, 14), hM, hairG, 0, -.1, -.07, .95, 1.3, .7);
       }
@@ -281,7 +289,6 @@
       const sh = o.real ? limb([[.048, 0], [.052, .3], [.042, .75], [.04, 1]], pantsM, kn, .4) : capsule(.065, .4, pantsM, kn);
       const an = new T.Group(); an.position.y = -.4; sh.add(an);
       if (o.real) { // sneaker: rubber sole, shaped upper, toe cap, laces, heel tab; jeans hem
-        const seamM = M(new T.Color(o.pants).multiplyScalar(.7).getHex(), { roughness: .9 }); mesh(G('seam', () => new T.BoxGeometry(.004, .4, .006)), seamM, th, s * .074, -.2, 0); mesh(G('seam2', () => new T.BoxGeometry(.004, .38, .006)), seamM, sh, s * .049, -.19, 0);
         mesh(G('jhem', () => new T.TorusGeometry(.043, .008, 6, 20)), pantsM, an, 0, .02, 0).rotation.x = Math.PI / 2;
         mesh(G('sole', () => new T.RoundedBoxGeometry(.095, .028, .27, 3, .012)), M(0xf4f4f0, { roughness: .6 }), an, 0, -.068, .055);
         mesh(G('upper', () => new T.SphereGeometry(.06, 20, 14)), shoeM, an, 0, -.035, .055, .82, .62, 2.05);
