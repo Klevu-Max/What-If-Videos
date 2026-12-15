@@ -87,9 +87,10 @@
   "robot",
   "train",
   "elevator",
-  "ferris wheel"
- ],
- "build_requests": [
+  "ferris wheel",
+  "lighthouse",
+  "water slide",
   "jumbo jet"
- ]
+ ],
+ "build_requests": []
 }

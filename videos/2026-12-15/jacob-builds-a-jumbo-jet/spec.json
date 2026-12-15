@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to fly his whole school to the beach. He lines up hundreds of lawn chairs and straps a leaf blower to the back. Boom, he has a jumbo jet. [pause] The blower whines... and nothing moves. [sighs] Jacob. Come on, bro.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "JUMBO JET?",
+     "color": "gold",
+     "word": "jumbo"
+    },
+    {
+     "text": "NOTHING",
+     "color": "red",
+     "word": "nothing"
+    }
+   ]
+  },
+  {
+   "text": "So he wraps the rows in one long aluminum tube with a round nose. This is the fuselage. A tube is light, but really stiff.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "FUSELAGE",
+     "color": "gold",
+     "word": "fuselage"
+    }
+   ]
+  },
+  {
+   "text": "But a tube can't fly. It's giving giant soda can.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "NO WINGS",
+     "color": "red",
+     "word": "fly"
+    }
+   ]
+  },
+  {
+   "text": "So he bolts on huge wings that angle backward. This is a swept wing. It lets the plane fly close to the speed of sound with less drag.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "SWEPT WING",
+     "color": "gold",
+     "word": "swept"
+    }
+   ]
+  },
+  {
+   "text": "But a leaf blower can't push all that.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "TOO WEAK",
+     "color": "red",
+     "word": "push"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs four engines under the wings. A big fan in front blows most of the air around the hot core. This is a turbofan.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "TURBOFAN",
+     "color": "gold",
+     "word": "turbofan"
+    }
+   ]
+  },
+  {
+   "text": "But at the end of the runway, it still won't lift off. Bro thought he cooked.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "NO LIFTOFF",
+     "color": "red",
+     "word": "lift"
+    }
+   ]
+  },
+  {
+   "text": "So he adds panels that slide out of the wing's front and back edges, making it bigger and more curved for slow flight. These are slats and flaps.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "SLATS AND FLAPS",
+     "color": "gold",
+     "word": "slats"
+    }
+   ]
+  },
+  {
+   "text": "But up in the air, the nose keeps bobbing up and down.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "BOBBING",
+     "color": "red",
+     "word": "bobbing"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a small wing and a tall fin at the tail. These are stabilizers. They keep the nose steady.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "STABILIZERS",
+     "color": "gold",
+     "word": "stabilizers"
+    }
+   ]
+  },
+  {
+   "text": "But when he lands, the tiny tires pop under all that weight. That's an L.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "TIRES POP",
+     "color": "red",
+     "word": "pop"
+    }
+   ]
+  },
+  {
+   "text": "So he adds big sets of wheels on strong legs that fold into the belly. This is the landing gear.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "LANDING GEAR",
+     "color": "gold",
+     "word": "landing"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He's so locked in, he parks one wing right over your neighbor's pool. [chuckles] Great job, Jacob. You built a jumbo jet. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

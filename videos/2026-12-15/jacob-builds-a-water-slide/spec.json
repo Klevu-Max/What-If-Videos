@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to slide into your neighbor's pool. He leans a little plastic slide on the fence. Boom, he has a water slide. [pause] He sits down... and gets stuck halfway. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "WATER SLIDE?",
+     "color": "gold",
+     "word": "water"
+    },
+    {
+     "text": "STUCK",
+     "color": "red",
+     "word": "stuck"
+    }
+   ]
+  },
+  {
+   "text": "So he clips a garden hose to the top. The water makes a thin slippery film. This is lubrication.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "LUBRICATION",
+     "color": "gold",
+     "word": "lubrication"
+    }
+   ]
+  },
+  {
+   "text": "But the slide is so short, he just plops onto the grass. That's an L.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "TOO SHORT",
+     "color": "red",
+     "word": "plops"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a steel tower and bolts long fiberglass channels together, all the way to the pool. This is a flume.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "FLUME",
+     "color": "gold",
+     "word": "flume"
+    }
+   ]
+  },
+  {
+   "text": "But up there, the hose only dribbles, and he squeaks to a stop. Bro thought he cooked.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "NO WATER",
+     "color": "red",
+     "word": "dribbles"
+    }
+   ]
+  },
+  {
+   "text": "So he puts a pump by the pool. A spinning wheel inside flings water up a pipe to the top. This is a centrifugal pump.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "CENTRIFUGAL PUMP",
+     "color": "gold",
+     "word": "centrifugal"
+    }
+   ]
+  },
+  {
+   "text": "But on the first turn, he flies right over the edge.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "OVER THE EDGE",
+     "color": "red",
+     "word": "flies"
+    }
+   ]
+  },
+  {
+   "text": "So he tilts every turn up on the outside, like a racetrack. This is a banked turn.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "BANKED TURN",
+     "color": "gold",
+     "word": "banked"
+    }
+   ]
+  },
+  {
+   "text": "But the tower wobbles every time he climbs it. Lowkey scary.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "WOBBLY",
+     "color": "red",
+     "word": "wobbles"
+    }
+   ]
+  },
+  {
+   "text": "So he adds diagonal steel braces in an X. This is cross bracing.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "CROSS BRACING",
+     "color": "gold",
+     "word": "bracing"
+    }
+   ]
+  },
+  {
+   "text": "But the last drop is so steep, he skips across the water like a stone.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "SKIPPING",
+     "color": "red",
+     "word": "skips"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a long, almost flat channel of water at the bottom to slow him down. This is an exit flume.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "EXIT FLUME",
+     "color": "gold",
+     "word": "exit"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He's so locked in, he rides it all afternoon. [chuckles] Great job, Jacob. You built a water slide. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

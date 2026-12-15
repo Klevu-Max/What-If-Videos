@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to keep boats off the rocks in the river at night. He climbs a stepladder and waves a flashlight. Boom, he has a lighthouse. [pause] A boat chugs past... and bonks right into the rocks. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "LIGHTHOUSE?",
+     "color": "gold",
+     "word": "lighthouse"
+    },
+    {
+     "text": "CRASH",
+     "color": "red",
+     "word": "bonks"
+    }
+   ]
+  },
+  {
+   "text": "So he stacks a tall stone tower, wide at the bottom and narrow at the top, so the wind can't tip it. This is a tapered tower.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "TAPERED TOWER",
+     "color": "gold",
+     "word": "tapered"
+    }
+   ]
+  },
+  {
+   "text": "But his flashlight is way too dim up there. It's giving birthday candle.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "TOO DIM",
+     "color": "red",
+     "word": "dim"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a glass room on top with a big lamp inside. This is the lantern room.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "LANTERN ROOM",
+     "color": "gold",
+     "word": "lantern"
+    }
+   ]
+  },
+  {
+   "text": "But the light spills everywhere, and far away it fades to nothing.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "LIGHT SPILLS",
+     "color": "red",
+     "word": "spills"
+    }
+   ]
+  },
+  {
+   "text": "So he surrounds the lamp with rings of glass prisms that bend the light into one strong beam. This is a Fresnel lens.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "FRESNEL LENS",
+     "color": "gold",
+     "word": "Fresnel"
+    }
+   ]
+  },
+  {
+   "text": "But the beam only points one way. A boat on the other side bonks the rocks. That's an L.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "ONE WAY ONLY",
+     "color": "red",
+     "word": "points"
+    }
+   ]
+  },
+  {
+   "text": "So he sets the lens on a turntable, turned by a wind-up clock motor, so the beam sweeps all the way around. This is a clockwork drive.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "CLOCKWORK DRIVE",
+     "color": "gold",
+     "word": "clockwork"
+    }
+   ]
+  },
+  {
+   "text": "But from the river, his light looks just like the one across the bay.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "WHICH LIGHT?",
+     "color": "red",
+     "word": "looks"
+    }
+   ]
+  },
+  {
+   "text": "So he gives his light its own pattern of flashes and dark gaps. This is the light's characteristic. Sailors look it up on their charts.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "CHARACTERISTIC",
+     "color": "gold",
+     "word": "characteristic"
+    }
+   ]
+  },
+  {
+   "text": "But in the daytime, the white tower blends into the clouds. Bro thought he cooked.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "INVISIBLE",
+     "color": "red",
+     "word": "blends"
+    }
+   ]
+  },
+  {
+   "text": "So he paints bold stripes on the tower. This is a daymark.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "DAYMARK",
+     "color": "gold",
+     "word": "daymark"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He's so locked in, he waves at every boat. [chuckles] Great job, Jacob. You built a lighthouse. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}
