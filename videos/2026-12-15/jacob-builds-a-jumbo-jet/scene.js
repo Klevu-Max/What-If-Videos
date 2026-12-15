@@ -297,7 +297,7 @@ const SCENE = (() => {
       (E, u, s) => { setP(0); sunAt(0, RZ); K.walk(K.j, [20, RZ + 4.6], [6, RZ + 4.6], s, { speed: 1.25, start: .3, faceTo: -Math.PI / 2 });
         mv([27, 1.6, RZ + 9], [25.5, 1.6, RZ + 8.6], [12, .6, RZ + 2.5], [9, .6, RZ + 2.5], E.smooth(u), 50); },
       // He lines up hundreds of lawn chairs and straps a leaf blower to the back.
-      (E, u, s) => { setP(0); sunAt(0, RZ); blAt(); const j = K.jacob(-30.75, RZ + .45, Math.PI / 2, 'stand', 'focus', E.t, .08);
+      (E, u, s) => { setP(0); sunAt(0, RZ); blAt(); const j = K.jacob(-30.32, RZ + .45, Math.PI / 2, 'stand', 'focus', E.t, .08);
         const st = S.bl.localToWorld(V3(.22, .78, 0)); j.act('pull', E.t - W(0, 'straps') + .2, { at: st });
         mv([-29.0, 1.8, RZ + 4.4], [-29.3, 1.7, RZ + 4.0], [-30.4, .95, RZ + .4], [-30.4, .9, RZ + .4], E.smooth(u), 46); },
       // Boom, he has a jumbo jet.
@@ -346,7 +346,7 @@ const SCENE = (() => {
       (E, u, s) => { sunAt(0, RZ); setP(3); airflow(1, 'wing'); mv([-30, 12, RZ + 36], [-31, 11, RZ + 34], [-8, 3, RZ + 16], [-8, 3, RZ + 16], E.smooth(u), 48); }
     ],
     [ // 4 But a leaf blower can't push all that.
-      (E, u, s) => { sunAt(0, RZ); setP(3); blAt(-21.6, .05, RZ + 1.6, 0); blowerBlast(1); const j = K.jacob(-22.25, RZ - .1, Math.PI / 2, 'stand', E.t > W(4, 'push') ? 'pain' : 'focus', E.t);
+      (E, u, s) => { sunAt(0, RZ); setP(3); blAt(-21.6, .05, RZ + 1.6, 0); blowerBlast(1); const j = K.jacob(-21.98, RZ - .1, Math.PI / 2, 'stand', E.t > W(4, 'push') ? 'pain' : 'focus', E.t);
         const a = PW(-21.37, 1.05 - H1, .73), b = PW(-21.37, 1.05 - H1, -.73); j.act('push', E.t - W(4, 'blower') + .2, { at: [a, b], strain: 1 });
         mv([-28.5, 2.3, RZ + 6.5], [-28.0, 2.2, RZ + 6.0], [-22, 1.3, RZ + .3], [-22, 1.3, RZ + .3], E.smooth(u), 48); }
     ],

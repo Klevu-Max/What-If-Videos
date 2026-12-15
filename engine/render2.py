@@ -130,7 +130,7 @@ def external(spec, beats):
         for j, n in enumerate(counts):
             i += n
             if holds[j] <= 0 or i >= len(ws): continue
-            cut = (ws[i - 1]["end"] + ws[i]["start"]) / 2; ci = int(cut * SR)
+            cut = (ws[i - 1]["end"] + ws[i]["start"]) / 2; ci = int((cut - shift) * SR)   # ws times already include earlier holds; a[] does not
             segs.append(a[prev:ci]); segs.append(np.zeros(int(holds[j] * SR))); prev = ci; shift += holds[j]
             for w in ws[i:]: w["start"] += holds[j]; w["end"] += holds[j]
         segs.append(a[prev:]); a = np.concatenate(segs)

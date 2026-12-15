@@ -178,6 +178,7 @@
         for (let i = 0; i < 90; i++) { const a = i / 90 * 6.283, r0 = cx * (.3 + E.rnd() * .1), r1 = cx * (.75 + E.rnd() * .12); c.strokeStyle = `rgba(${E.rnd() < .5 ? '255,220,170' : '40,25,10'},${.15 + E.rnd() * .2})`; c.lineWidth = 1; c.beginPath(); c.moveTo(cx + Math.cos(a) * r0, cx + Math.sin(a) * r0); c.lineTo(cx + Math.cos(a) * r1, cx + Math.sin(a) * r1); c.stroke(); }
         c.fillStyle = '#050505'; c.beginPath(); c.arc(cx, cx, cx * .3, 0, 7); c.fill(); });
       const irisM2 = new T.MeshStandardMaterial({ map: irisTex, roughness: .3, transparent: true, alphaTest: .5 }); irisM2.map.needsUpdate = true;
+      const lidM = (o.real && !o.xray) ? (() => { const m = realSkin(new T.Color(o.skin).multiplyScalar(.86).getHex()); return m; })() : skinM;
       const eyeWM = M(0xf4efe8, { roughness: .15 }), wetM = new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .8, roughness: .1 });
       [-1, 1].forEach(s => {
         const e = new T.Group(); e.position.set(s * .046, .024, .127); head.add(e);
@@ -186,8 +187,8 @@
         const ic = noOl(mesh(G('irisdisc2', () => new T.CircleGeometry(.0112, 32)), irisM2, iris, 0, 0, 0)); ic.castShadow = false;
         noOl(mesh(sph(.0024, 8, 6), wetM, e, .0045, .005, .0168)).castShadow = false;
         const lid = new T.Group(); e.add(lid);
-        noOl(mesh(G('rlid2', () => new T.SphereGeometry(.0225, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2)), skinM, lid, 0, 0, 0, 1.12, .84, .82));
-        const lash = noOl(mesh(G('lash3', () => new T.TorusGeometry(.0225, .0026, 4, 24, Math.PI)), lashM, lid, 0, 0, .001, 1.14, .86, 1.15)); lash.rotation.x = Math.PI / 2 + .25;
+        noOl(mesh(G('rlid2', () => new T.SphereGeometry(.0218, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2)), lidM, lid, 0, 0, 0, 1.12, .84, .815));
+        const lash = noOl(mesh(G('lash3', () => new T.TorusGeometry(.0219, .0016, 4, 24, Math.PI)), lashM, lid, 0, 0, 0, 1.13, .85, .83)); lash.rotation.x = Math.PI / 2;
         noOl(mesh(G('crease2', () => new T.TorusGeometry(.025, .0013, 4, 20, Math.PI)), skinD, e, 0, .008, .004, 1.1, .7, 1)).rotation.x = Math.PI / 2 - .2;
         const low = new T.Group(); e.add(low); noOl(mesh(G('rlow2', () => new T.SphereGeometry(.0225, 24, 8, 0, Math.PI * 2, Math.PI * .7, Math.PI * .3)), skinM, low, 0, 0, .0005, 1.12, .84, .82)); e.userData.low = low;
         lids.push(lid); eyes.push(iris);
@@ -399,10 +400,10 @@
         else if (name === 'pain') { lid = .55; brow = -.01; browR = .45; smileK = -.9; }
         else if (name === 'happy') { lid = .1; brow = .01; smileK = 1; }
         if (o.real && P_mouth) {   // realistic face: every expression moves lids, brows (height + inner tilt) and the rigged mouth, eased over ~0.12 s
-          const X = { calm: [.1, 0, 0, .15, 0, 1, 0], happy: [.24, .003, -.05, .95, .16, 1.08, 1], shock: [-.3, .011, .12, -.05, .85, .74, .6],
-            scared: [-.22, .009, .5, -.5, .48, 1.12, 1], tired: [.5, -.002, .22, -.32, 0, .95, 0], sleepy: [.78, -.002, .1, -.1, 0, .95, 0],
-            pain: [.64, -.004, -.4, -.45, .32, 1.15, 1], cold: [.26, .002, .38, -.5, .07, .86, 1], focus: [.3, -.003, -.38, -.12, 0, .88, 0],
-            proud: [.22, .002, -.05, .72, 0, 1.06, 0] };
+          const X = { calm: [-.05, 0, 0, .15, 0, 1, 0], happy: [.06, .003, -.05, .95, .16, 1.08, 1], shock: [-.3, .011, .12, -.05, .85, .74, .6],
+            scared: [-.25, .009, .5, -.5, .48, 1.12, 1], tired: [.3, -.002, .22, -.32, 0, .95, 0], sleepy: [.6, -.002, .1, -.1, 0, .95, 0],
+            pain: [.45, -.004, -.4, -.45, .32, 1.15, 1], cold: [.15, .002, .38, -.5, .07, .86, 1], focus: [.1, -.003, -.38, -.12, 0, .88, 0],
+            proud: [.04, .002, -.05, .72, 0, 1.06, 0] };
           const tgt = X[name] || X.calm, dtF = t - (P._ft == null ? -9 : P._ft); P._ft = t;
           if (!P._fv || dtF <= 0 || dtF > .1) P._fv = tgt.slice(); else { const a = 1 - Math.exp(-dtF / .045); P._fv = P._fv.map((v, i) => v + (tgt[i] - v) * a); }
           const F = P._fv, lidR = Math.max(F[0], blink * .95);
@@ -410,7 +411,7 @@
           brows.forEach((b, i) => { const s = i ? 1 : -1; b.position.y = .056 + F[1]; b.rotation.z = -s * F[2] * .5; });
           P_mouth(F[3], F[4], F[5], F[6]);
           const gz = P._gaze || [0, 0], mx = E.noise.noise(t * 1.7, seed * 60) * .0012;
-          eyes.forEach(e => { e.position.x = gz[0] * 2.2 * .0035 + mx; e.position.y = gz[1] * .012; if (e.userData.z0) e.position.z = e.userData.z0; });
+          eyes.forEach(e => { e.position.x = E.cl(gz[0], -1, 1) * 1.3 * .0035 + mx; e.position.y = E.cl(gz[1], -1, 1) * .006; if (e.userData.z0) e.position.z = e.userData.z0; });
           return P;
         }
         lid = Math.max(lid, blink * .95);
@@ -487,8 +488,17 @@
       else { a.sh.quaternion.copy(qPose).slerp(qIK, w); a.el.rotation.x = E.lp(elPose, elIK, w); a.wr.rotation.set(E.lp(wrPose.x, wx, w), E.lp(wrPose.y, wy, w), E.lp(wrPose.z, wz, w)); }
       if (o.hand) P.hand(sd, o.hand, Math.min(1, w)); P.contact[s < 0 ? 'L' : 'R'] = o.lock !== false && w > .9; return P; };
     // bend forward / crouch until the shoulder is within reach of a world point (used by contact actions with low or far targets)
-    P.leanTo = (sd, wp, maxBend, k) => { k = k == null ? 1 : k; for (let it = 0; it < 12; it++) { topUpdate(); const sp = armOf(sd).sh.getWorldPosition(V()), d = sp.distanceTo(wp); if (d < .52) break;
-        const low = wp.y < sp.y - .25; if (low && spine.rotation.x < (maxBend || .85)) { spine.rotation.x += .07 * k; } else if (low && body.position.y > -.32) { body.position.y -= .03 * k; L.lL.hp.rotation.x -= .09 * k; L.lR.hp.rotation.x -= .09 * k; L.lL.kn.rotation.x += .18 * k; L.lR.kn.rotation.x += .18 * k; L.lL.an.rotation.x -= .09 * k; L.lR.an.rotation.x -= .09 * k; } else break; } return P; };
+    P.leanTo = (sd, wp, maxBend, k) => { k = k == null ? 1 : k; for (let it = 0; it < 18; it++) { topUpdate(); const sp = armOf(sd).sh.getWorldPosition(V()), d = sp.distanceTo(wp); if (d < .52) break;
+        const low = wp.y < sp.y - .25, lt = root.worldToLocal(wp.clone()), ls = root.worldToLocal(sp.clone()), ahead = lt.z - ls.z > .15;
+        if (low && spine.rotation.x < (maxBend || .85)) { spine.rotation.x += .07 * k; }
+        else if (low && body.position.y > -.32) { body.position.y -= .03 * k; L.lL.hp.rotation.x -= .09 * k; L.lR.hp.rotation.x -= .09 * k; L.lL.kn.rotation.x += .18 * k; L.lR.kn.rotation.x += .18 * k; L.lL.an.rotation.x -= .09 * k; L.lR.an.rotation.x -= .09 * k; }
+        else if (ahead && spine.rotation.x < .5) { spine.rotation.x += .05 * k; L.lL.hp.rotation.x -= .025 * k; L.lL.kn.rotation.x += .05 * k; }      // lean in from the hips, front knee bends
+        else if (ahead && body.position.z < .14) { body.position.z += .025 * k; L.lR.hp.rotation.x += .03 * k; }                                            // weight onto the front foot
+        else break; } return P; };
+    // whole-body follow: head turns and tips toward what the hands are working on, chest turns a little with it
+    P.lookAt = (wp, w) => { w = w == null ? 1 : w; topUpdate(); const lt = spine.worldToLocal(wp.clone()), hp = spine.worldToLocal(head.getWorldPosition(V())), d = lt.clone().sub(hp);
+      const yaw = Math.atan2(d.x, Math.max(.05, d.z)), pitch = Math.atan2(-d.y, Math.hypot(d.x, d.z));
+      head.rotation.y += E.cl(yaw, -.8, .8) * .6 * w; head.rotation.x += E.cl(pitch, -.6, .7) * .6 * w; spine.rotation.y += E.cl(yaw, -.8, .8) * .15 * w; return P; };
     P.reach = (sd, wp, o) => { topUpdate(); return P.reachLocal(sd, spine.worldToLocal(wp.clone()), o); };
     P.legReach = (sd, wp, o) => { o = o || {}; topUpdate(); const l = legOf(sd), s = sd === 'L' || sd === -1 ? -1 : 1, pt = hips.worldToLocal(wp.clone());
       const pole = o.pole ? V(o.pole[0] * s, o.pole[1], o.pole[2]) : V(.1 * s, -.3, 1);   // knees forward
@@ -526,7 +536,7 @@
         // swivel the elbow about the shoulder->wrist line (keeps the hand where it is); pick the direction that clears
         a.sh.updateMatrixWorld(true); const S0 = a.sh.position.clone(), Wl = spine.worldToLocal(a.wr.getWorldPosition(V())), ax = Wl.sub(S0).normalize(), q0 = a.sh.quaternion.clone();
         const step = Math.min(.18, .04 + w * 3); rotSh(a, ax, step); const p1 = armPen(a)[0]; a.sh.quaternion.copy(q0); rotSh(a, ax, -step); const p2 = armPen(a)[0];
-        if (p1 < p2) { a.sh.quaternion.copy(q0); rotSh(a, ax, step); } if (Math.min(p1, p2) >= w - 1e-4) { a.sh.quaternion.copy(q0); rotSh(a, V(0, 0, 1), s * .06); } } }); };
+        const pick = p1 < p2 - .002 ? 1 : p2 < p1 - .002 ? -1 : (a._sd || 1); a._sd = pick; if (pick > 0) { a.sh.quaternion.copy(q0); rotSh(a, ax, step); } if (Math.min(p1, p2) >= w - 1e-4) { a.sh.quaternion.copy(q0); rotSh(a, V(0, 0, 1), s * .06); } } }); };
     // ---------- action library ----------
     // keyframes: kf(tau, [[t, v], ...]) -> smooth (ease in-out) interpolation; values are numbers or arrays.
     // Every arm move blends in JOINT space from whatever pose the scene set (weight w), so the hand never cuts a straight line through
@@ -541,10 +551,10 @@
       // open-palm presenting gesture toward what he built (o.dir: spine-space direction, default forward-out); arm draws back, sweeps out, overshoots, settles
       present(tau, o) { const sd = o.side || 'R', w = kf(tau, [[-.45, 0], [0, 1], [.4, 1]]), ov = kf(tau, [[-.45, -.08], [-.2, -.08], [0, .06], [.2, -.02], [.4, 0]]), d = o.dir ? V(...o.dir).normalize() : SL(sd, .85, .12, .55).normalize();
         P.reachLocal(sd, armOf(sd).sh.position.clone().addScaledVector(d, .53 + ov).add(V(0, -.05, 0)), { w, hand: 'flat', palm: [0, 1, .3], pole: [.6, -.8, -.3], lock: false });
-        spine.rotation.y += armOf(sd).s * .16 * w; spine.rotation.z -= armOf(sd).s * .04 * w; head.rotation.y += armOf(sd).s * .3 * w; },
+        spine.rotation.y += armOf(sd).s * .22 * w; spine.rotation.z -= armOf(sd).s * .05 * w; head.rotation.y += armOf(sd).s * .3 * w; hips.rotation.y += armOf(sd).s * .08 * w; L.lL.kn.rotation.x += .08 * w; body.position.y -= .01 * w; },
       // pointing: index finger, arm almost straight, small overshoot (o.dir in spine space)
       point(tau, o) { const sd = o.side || 'R', w = kf(tau, [[-.35, 0], [0, 1], [.35, 1]]), ov = kf(tau, [[-.35, -.05], [-.12, -.05], [0, .04], [.2, 0]]), d = o.dir ? V(...o.dir).normalize() : SL(sd, .45, .2, .87).normalize();
-        P.reachLocal(sd, armOf(sd).sh.position.clone().addScaledVector(d, .53 + ov), { w, hand: 'point', thumb: [0, 1, 0], pole: [.5, -.8, -.4], lock: false }); },
+        P.reachLocal(sd, armOf(sd).sh.position.clone().addScaledVector(d, .53 + ov), { w, hand: 'point', thumb: [0, 1, 0], pole: [.5, -.8, -.4], lock: false }); spine.rotation.y += Math.atan2(d.x, Math.max(.2, d.z)) * .25 * w; head.rotation.y += Math.atan2(d.x, Math.max(.2, d.z)) * .35 * w; head.rotation.x -= d.y * .3 * w; },
       // fist pump: knees dip and the fist cocks down by the hip (wind-up), punches up past the head at tau 0, overshoots, settles
       cheer(tau, o) { const sd = o.side || 'R', up = kf(tau, [[-.4, 0], [-.15, 0], [0, 1.05], [.12, .95], [.35, 1]]), cock = kf(tau, [[-.4, 0], [-.15, 1], [0, 0]]), dip = cock;
         if (cock > 0) P.reachLocal(sd, SL(sd, .24, -.08, -.05), { w: cock, hand: 'fist', lock: false });
@@ -567,22 +577,22 @@
       // hammer: o.at = world point struck. Wind-up (fist up past the shoulder), fast strike to contact at tau 0, small rebound, he bends to reach low targets
       hammer(tau, o) { const sd = o.side || 'R', s = armOf(sd).s; if (o.at) P.leanTo(sd, o.at.clone().add(V(0, .3, 0)), .8); const at = o.at ? toSp(o.at) : V(s * .1, -.1, .5);
         topUpdate(); const shW = armOf(sd).sh.getWorldPosition(V()), top = spine.worldToLocal(shW.add(V(0, .36, 0)).add(V(0, 0, 0))).add(V(s * .06, 0, -.04)), k = kf(tau, [[-.55, 0], [-.14, 1], [0, 0], [.1, .22], [.3, .12]]);
-        P.reachLocal(sd, at.clone().lerp(top, k), { hand: 'fist', thumb: [0, 0, 1], pole: [.4, -.6, -.6], lock: true }); spine.rotation.x += .12 - k * .1; head.rotation.x += .2; if (Math.abs(tau) < .06) body.position.y -= .01; },
+        P.reachLocal(sd, at.clone().lerp(top, k), { hand: 'fist', thumb: [0, 0, 1], pole: [.4, -.6, -.6], lock: true }); spine.rotation.x += .12 - k * .1; if (o.at) P.lookAt(o.at, .8); else head.rotation.x += .2; L.lL.kn.rotation.x += .1 * (1 - k); L.lR.kn.rotation.x += .1 * (1 - k); body.position.y -= .015 * (1 - k); if (Math.abs(tau) < .06) body.position.y -= .01; },
       // push: two flat palms on surface points o.at = [wL, wR], leaning in, staggered legs, o.strain 0..1 adds a trembling effort
       push(tau, o) { const w = kf(tau, [[-.5, 0], [0, 1]]), sh = (o.strain || 0) * (Math.sin(E.t * 31) * .004 + Math.sin(E.t * 23) * .003);
         spine.rotation.x += .38 * w; head.rotation.x -= .25 * w; L.lL.hp.rotation.x += -.45 * w; L.lL.kn.rotation.x += .45 * w; L.lR.hp.rotation.x += .35 * w; L.lR.kn.rotation.x += .05 * w; body.position.y -= .03 * w;
-        if (o.at) ['L', 'R'].forEach((sd, i) => { P.reachLocal(sd, toSp(o.at[i]).add(V(0, sh, 0)), { w, hand: 'flat', palm: [0, 0, 1], pole: [.8, -.6, -.2], lock: w > .95 }); }); },
+        if (o.at) { const mid = o.at[0].clone().add(o.at[1]).multiplyScalar(.5); P.leanTo('R', mid, .7, w); P.lookAt(mid, w * .8); ['L', 'R'].forEach((sd, i) => { P.reachLocal(sd, toSp(o.at[i]).add(V(0, sh, 0)), { w, hand: 'flat', palm: [0, 0, 1], pole: [.8, -.6, -.2], lock: w > .95 }); }); } },
       // pull: hand-over-hand on a rope/handle at world point o.at; one cycle per 0.9 s
-      pull(tau, o) { const w = kf(tau, [[-.35, 0], [0, 1]]), ph = (Math.max(0, tau) / .9) % 1, c = toSp(o.at);
+      pull(tau, o) { const w = kf(tau, [[-.35, 0], [0, 1]]), ph = (Math.max(0, tau) / .9) % 1; P.leanTo('R', o.at, .6, w); P.lookAt(o.at, w * .7); const heave = Math.sin(ph * Math.PI * 2) * w; spine.rotation.x -= .08 * heave; body.position.y -= .02 * Math.abs(heave); const c = toSp(o.at);
         ['L', 'R'].forEach((sd, i) => { const q = (ph + i * .5) % 1, r = q < .5 ? E.smooth(q / .5) : 1 - E.smooth((q - .5) / .5), p = c.clone().add(V(armOf(sd).s * .02, .15 * r - .08 + (i ? 0 : .07), 0));
           P.reachLocal(sd, p, { w, hand: 'grip', palm: [-armOf(sd).s, 0, 0], pole: [.7, -.7, -.3], lock: true }); }); spine.rotation.x -= .1 * w; L.lL.kn.rotation.x += .25 * w; L.lR.kn.rotation.x += .25 * w; body.position.y -= .02 * w; },
       // grip: hold world points o.at = [wL, wR] (handlebar, wheel, rope, lap bar, lever); o.hands shape, o.palm direction
       grip(tau, o) { const w = kf(tau, [[-.35, 0], [0, 1]]); ['L', 'R'].forEach((sd, i) => { if (!o.at[i]) return; if (o.lean !== false) P.leanTo(sd, o.at[i], .5, .5);
-        P.reachLocal(sd, toSp(o.at[i]), { w, hand: o.hands || 'grip', palm: o.palm || [0, -1, 0], pole: o.pole || [.8, -.6, -.3], lock: w > .95 }); }); },
+        P.reachLocal(sd, toSp(o.at[i]), { w, hand: o.hands || 'grip', palm: o.palm || [0, -1, 0], pole: o.pole || [.8, -.6, -.3], lock: w > .95 }); }); const tg = o.at[1] || o.at[0]; if (tg && o.look !== false) P.lookAt(tg, w * .6); },
       // lift / carry: squat, hands on the sides of an object (o.at = [wL, wR]), o.up 0..1 = how far he has stood back up
       lift(tau, o) { const g = kf(tau, [[-.5, 0], [0, 1]]), up = o.up == null ? 0 : o.up, sq = g * (1 - up);
         L.lL.hp.rotation.x -= 1.0 * sq; L.lR.hp.rotation.x -= 1.0 * sq; L.lL.kn.rotation.x += 1.6 * sq; L.lR.kn.rotation.x += 1.6 * sq; L.lL.an.rotation.x -= .55 * sq; L.lR.an.rotation.x -= .55 * sq; body.position.y -= .3 * sq; spine.rotation.x += .45 * sq + .1 * up;
-        if (o.at) ['L', 'R'].forEach((sd, i) => { P.reachLocal(sd, toSp(o.at[i]), { w: g, hand: 'flat', palm: [-armOf(sd).s, 0, 0], pole: [.9, -.5, -.3], lock: g > .95 }); }); },
+        if (o.at) { P.lookAt(o.at[0].clone().add(o.at[1]).multiplyScalar(.5), g * .7); ['L', 'R'].forEach((sd, i) => { P.reachLocal(sd, toSp(o.at[i]), { w: g, hand: 'flat', palm: [-armOf(sd).s, 0, 0], pole: [.9, -.5, -.3], lock: g > .95 }); }); } },
       // flinch / startle at tau 0: step back, lean back, forearms up in front of the face (palms out), then relax by tau 1.4
       flinch(tau, o) { const k = kf(tau, [[-.05, 0], [.1, 1], [.6, .85], [1.4, 0]]); spine.rotation.x -= .22 * k; head.rotation.x -= .15 * k; body.position.z = -.12 * k; L.lL.hp.rotation.x += .3 * k; L.lL.kn.rotation.x += .25 * k; body.position.y -= .03 * k;
         const hp = headSp(); ['L', 'R'].forEach(sd => { P.reachLocal(sd, hp.clone().add(V(armOf(sd).s * .1, -.06, .24)), { w: k, hand: 'open', palm: [0, 0, 1], pole: [.9, -.6, -.1], lock: false }); }); },
