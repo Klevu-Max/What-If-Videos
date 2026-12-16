@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to sail across the river. He sits in a pool float and holds up a bedsheet on a broom. Boom, he has a sailboat. [pause] The wind spins him around... and pushes him right back to the bank. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "SAILBOAT?",
+     "color": "gold",
+     "word": "sailboat"
+    },
+    {
+     "text": "SPINNING",
+     "color": "red",
+     "word": "spins"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a real boat shape, long and pointed at the front, so it cuts through the water. This is the hull.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "HULL",
+     "color": "gold",
+     "word": "hull"
+    }
+   ]
+  },
+  {
+   "text": "But he still has to hold the broom up, and his arms give out. It's giving laundry day.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "ARMS GIVE OUT",
+     "color": "red",
+     "word": "arms"
+    }
+   ]
+  },
+  {
+   "text": "So he stands a tall pole in the boat, held up by steel wires. This is the mast.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "MAST",
+     "color": "gold",
+     "word": "mast"
+    }
+   ]
+  },
+  {
+   "text": "But the bottom of the sheet flaps all over the place.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "FLAPPING",
+     "color": "red",
+     "word": "flaps"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs a real sail, with its bottom edge on a pole that swings out to the side. This is the boom.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "BOOM",
+     "color": "gold",
+     "word": "boom"
+    }
+   ]
+  },
+  {
+   "text": "But the wind shoves the boat sideways, and it leans way over.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "SLIDING SIDEWAYS",
+     "color": "red",
+     "word": "sideways"
+    }
+   ]
+  },
+  {
+   "text": "So he bolts a deep, heavy fin under the boat. This is the keel. It stops the sideways slide and keeps the boat upright.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "KEEL",
+     "color": "gold",
+     "word": "keel"
+    }
+   ]
+  },
+  {
+   "text": "But he can't steer. He paddles with his hand. Bro thought he cooked.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "NO STEERING",
+     "color": "red",
+     "word": "steer"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs a flat blade off the back, with a handle to turn it. This is the rudder.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "RUDDER",
+     "color": "gold",
+     "word": "rudder"
+    }
+   ]
+  },
+  {
+   "text": "But now he points straight into the wind. The sail flaps, and the boat stops dead. Sailors call that being in irons.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "IN IRONS",
+     "color": "red",
+     "word": "irons"
+    }
+   ]
+  },
+  {
+   "text": "So he goes at an angle to the wind, with the sail curved like a wing, and zigzags back and forth. This is tacking.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "TACKING",
+     "color": "gold",
+     "word": "tacking"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] Now the neighbor is the one spinning in a pool float. [chuckles] Great job, Jacob. You built a sailboat. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

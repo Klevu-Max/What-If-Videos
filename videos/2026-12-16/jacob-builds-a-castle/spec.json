@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob is tired of the neighbor stealing his snacks. He builds a blanket fort around the snack box. Boom, he has a castle. [pause] The neighbor just lifts the blanket... and walks off with the chips. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "CASTLE?",
+     "color": "gold",
+     "word": "castle"
+    },
+    {
+     "text": "SNACKS STOLEN",
+     "color": "red",
+     "word": "walks"
+    }
+   ]
+  },
+  {
+   "text": "So he stacks a thick stone wall all the way around, with a walkway on top. This is a curtain wall.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "CURTAIN WALL",
+     "color": "gold",
+     "word": "curtain"
+    }
+   ]
+  },
+  {
+   "text": "But the neighbor lobs water balloons, and Jacob has nowhere to hide. That's an L.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "NO COVER",
+     "color": "red",
+     "word": "nowhere"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a row of stone blocks with gaps along the top. These are battlements. He hides behind the blocks and looks through the gaps.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "BATTLEMENTS",
+     "color": "gold",
+     "word": "battlements"
+    }
+   ]
+  },
+  {
+   "text": "But from up there, he can't see the neighbor sneaking along the bottom of the wall.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "BLIND SPOT",
+     "color": "red",
+     "word": "sneaking"
+    }
+   ]
+  },
+  {
+   "text": "So he builds round towers that stick out at the corners, so he can see along every wall. These are flanking towers.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "FLANKING TOWERS",
+     "color": "gold",
+     "word": "flanking"
+    }
+   ]
+  },
+  {
+   "text": "But the neighbor starts digging a tunnel under the wall. Lowkey impressive.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "TUNNEL",
+     "color": "red",
+     "word": "tunnel"
+    }
+   ]
+  },
+  {
+   "text": "So he digs a deep ditch all around and fills it with water from the neighbor's pool. This is a moat.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "MOAT",
+     "color": "gold",
+     "word": "moat"
+    }
+   ]
+  },
+  {
+   "text": "But now Jacob can't get out either.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "TRAPPED",
+     "color": "red",
+     "word": "either"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a bridge on a hinge that chains pull up. This is a drawbridge.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "DRAWBRIDGE",
+     "color": "gold",
+     "word": "drawbridge"
+    }
+   ]
+  },
+  {
+   "text": "But the neighbor sprints across before it goes up.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "TOO SLOW",
+     "color": "red",
+     "word": "sprints"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs a heavy wooden grid with iron tips over the gate, and drops it. This is a portcullis.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "PORTCULLIS",
+     "color": "gold",
+     "word": "portcullis"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] The snacks are safe. The neighbor's pool is empty. [chuckles] Great job, Jacob. You built a castle. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

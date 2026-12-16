@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to put a hot tub on his roof. He ties a rope over a fence post and pulls. Boom, he has a crane. [pause] The post bends... snaps... and the tub drops right back down. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "CRANE?",
+     "color": "gold",
+     "word": "crane"
+    },
+    {
+     "text": "SNAP",
+     "color": "red",
+     "word": "snaps"
+    }
+   ]
+  },
+  {
+   "text": "So he stacks a tower of steel sections, braced in triangles, and bolts it to a concrete pad. This is the mast.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "MAST",
+     "color": "gold",
+     "word": "mast"
+    }
+   ]
+  },
+  {
+   "text": "But the rope just hangs straight down next to the tower. It's giving very tall flagpole.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "CAN'T REACH",
+     "color": "red",
+     "word": "straight"
+    }
+   ]
+  },
+  {
+   "text": "So he slides a long arm out from the top. This is the jib. It carries the load.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "JIB",
+     "color": "gold",
+     "word": "jib"
+    }
+   ]
+  },
+  {
+   "text": "But with the tub on the end, the whole crane leans over... and dunks it in the neighbor's pool. That's an L.",
+   "hold": 1.1,
+   "labels": [
+    {
+     "text": "TIPPING",
+     "color": "red",
+     "word": "leans"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a short arm out the back, stacked with concrete blocks. These are counterweights. They balance the load.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "COUNTERWEIGHTS",
+     "color": "gold",
+     "word": "counterweights"
+    }
+   ]
+  },
+  {
+   "text": "But the hook only hangs from the very tip of the arm.",
+   "hold": 0.4,
+   "labels": [
+    {
+     "text": "STUCK AT THE TIP",
+     "color": "red",
+     "word": "tip"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a little cart on wheels that rolls along the jib. This is the trolley. Now the load moves in and out.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "TROLLEY",
+     "color": "gold",
+     "word": "trolley"
+    }
+   ]
+  },
+  {
+   "text": "But the roof is behind him. He tries to push the whole tower around. Bro thought he cooked.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "WON'T TURN",
+     "color": "red",
+     "word": "push"
+    }
+   ]
+  },
+  {
+   "text": "So he puts a big ring gear and a motor at the top, so the arms can swing around. This is the slewing unit.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "SLEWING UNIT",
+     "color": "gold",
+     "word": "slewing"
+    }
+   ]
+  },
+  {
+   "text": "But the crane is too short, and the tub smacks into the gutter.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "TOO SHORT",
+     "color": "red",
+     "word": "smacks"
+    }
+   ]
+  },
+  {
+   "text": "So he jacks up the top and slides in a new section. This is a climbing frame. The crane makes itself taller.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "CLIMBING FRAME",
+     "color": "gold",
+     "word": "climbing"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] The tub lands on the roof. The neighbor wants one too. [chuckles] Great job, Jacob. You built a tower crane. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}
