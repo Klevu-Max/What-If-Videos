@@ -1,0 +1,67 @@
+{
+ "style": "build",
+ "follow_at": 2,
+ "narration": {
+  "audio": "silence.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "present one two three four five"
+  },
+  {
+   "text": "point one two three four five"
+  },
+  {
+   "text": "pointback one two three four five"
+  },
+  {
+   "text": "facepalm one two three four five"
+  },
+  {
+   "text": "shrug one two three four five"
+  },
+  {
+   "text": "scratch one two three four five"
+  },
+  {
+   "text": "thumbs one two three four five"
+  },
+  {
+   "text": "flinch one two three four five"
+  },
+  {
+   "text": "clap one two three four five"
+  },
+  {
+   "text": "cheer one two three four five"
+  },
+  {
+   "text": "victory one two three four five"
+  },
+  {
+   "text": "hammer one two three four five"
+  },
+  {
+   "text": "push one two three four five"
+  },
+  {
+   "text": "pull one two three four five"
+  },
+  {
+   "text": "grip one two three four five"
+  },
+  {
+   "text": "lift one two three four five"
+  },
+  {
+   "text": "switch one two three four five"
+  },
+  {
+   "text": "sitreach one two three four five"
+  },
+  {
+   "text": "walkpoint one two three four five"
+  }
+ ]
+}

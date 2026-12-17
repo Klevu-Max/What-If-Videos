@@ -285,6 +285,7 @@ function frame(t) {
   E.shake = 0; E.drift = 1; E.tint = [1, 1, 1]; E.fade = 0; E.flash = 0; E.beat = sh.bi; E.t = t; E.intensity = sh.bi / Math.max(1, TL.beats.length - 1);
   const extra = sh.fn(E, sh.u, sh.s, sh.dur) || {};
   (E._post || []).forEach(f => f(t, sh));   // per-frame post-steps (natural joint blending on people)
+  if (E.noDraw) return null;   // diagnostics (armcheck): pose everything, skip rendering
   // framing guard: never tighter than minFov (videos were coming out too zoomed in), plus a gentle widen
   const fov0 = cam.fov;
   cam.fov = Math.max(cam.fov, E.minFov || 50) * (E.widen || 1.18);
@@ -311,5 +312,6 @@ function frame(t) {
   if (TL.style === 'build') { drawLabels(sh.b, t); drawFollow(t); }
   return oc;
 }
+function armFrame(t) { E.noDraw = true; const sh = shotAt(t); frame(t); E.noDraw = false; return { bi: sh.bi, k: sh.k, people: (E._people || []).map((p, i) => Object.assign({ i }, p._armState())).filter(p => p.vis) }; }
 function frameJPEG(t) { return frame(t).toDataURL('image/jpeg', .92).slice(23); }
 function init() { SCENE.setup(E); }

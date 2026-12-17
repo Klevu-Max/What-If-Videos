@@ -117,6 +117,29 @@ props and his actions were too small to read. Do not copy that code. Jacob (and 
 - Check in the stills round: one close face still, and for every action 3 frames (wind-up, contact, follow-through) from the shot's
   camera; the action must read at a glance from that camera (if it doesn't, change the camera or the action, not the angles).
 
+## Arms must never glitch: armcheck (owner's request, Dec 16 2026 - "make sure the arms are fully fine")
+The Dec 9-16 videos still had arm glitches: arms snapping 30-150 deg in one frame, wrists spinning 180-350 deg, elbows flipping,
+arms shaking or sinking into the body. Causes and fixes now in engine/kit.js: joints blend as quaternions (Euler blending spun arms
+the long way round), every joint has a top speed and an acceleration limit (no snaps, no snap starts), the wrist twist is wrapped
+and limited to a human range, the elbow swivel is continuous and remembered between frames, the guard keeps its swivel side, and a
+reach target behind or through the body is moved to the nearest reachable place. Wind-ups are slower (point/present/facepalm
+0.55-0.6 s, cheer/victory punch 0.28 s, flinch 0.2 s). Rules for every scene:
+- Run the arm check on every video BEFORE the stills round and again before the full render, from inside the video folder:
+  `python3 /home/claude/what-if-videos/engine/armcheck.py spec.json scene.js` (about 15 s, poses every frame without drawing).
+  It must end with "armcheck: 0 problem(s) ... arms OK". Any POP, JITTER, CLIP, BACKBEND, TWIST or UNREACH line is a glitch: fix
+  the shot it names and run it again. The only allowed exception is a JITTER line for a deliberate tremble you wrote yourself
+  (strain, cold, arms giving out); say so in the commit message.
+- UNREACH means a contact target is behind Jacob or on the far side of his body (e.g. the right hand holding something at his left
+  hip, a hand on a rail behind his back): move Jacob, turn him (root rotation) or use the other hand - never leave it.
+- When an arm switches from one action to another mid-shot (e.g. thumbsUp, then flinch when the thing breaks), measure the new
+  action's tau from the switch moment so it starts with its own wind-up, never from an older word that is already in the past.
+- Give every action its wind-up time: the key word must come at least 0.6 s after the shot starts (cut earlier or time it to a
+  later word), otherwise the arm has to rush.
+- Pointing: give o.dir in front or to the side (dir z > 0 in spine space); the arm is picked automatically from dir x. To point at
+  something behind him, turn Jacob (root rotation) toward it first.
+- Engine regression test: `cd engine/rigtest && WHATIF_ALIGN=0 python3 ../armcheck.py spec.json scene.js` must stay at 0 problems
+  after any change to kit.js.
+
 ## Model quality bar: REALISTIC models (owner's request, Dec 11 2026)
 The owner wants every model to look like the real thing, not like toys: the inventions, AND Jacob and the world. The look
 stays stylised (bright cartoon colours and grade, flat-shaded foliage, thin outline on Jacob), but every model has realistic
@@ -184,7 +207,9 @@ stops dead. The engine helps (engine.js / kit.js / buildkit.js), but each scene 
   and confirm the change between them is smooth and plausible.
 
 ## Check, render, post
-- Stills first: WHATIF_FRAMES = 20-30 frames spread over every shot (at least one every ~3 s), contact sheet, Read it, fix, repeat (max 3 rounds).
+- Arm check first (`engine/armcheck.py`, see "Arms must never glitch"): 0 problems, then stills.
+- Stills: WHATIF_FRAMES = 20-30 frames spread over every shot (at least one every ~3 s), contact sheet, Read it, fix, repeat (max 3 rounds).
+  Re-run the arm check after every scene fix and once more right before the full render.
 - Full render: `python3 /home/claude/what-if-videos/engine/render2.py spec.json scene.js video.mp4` (about
   20-25 min each), then compress for upload: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 27 -c:a copy -movflags +faststart final.mp4`.
 - YouTube: title "Jacob builds a <thing> 🛠️ #Shorts"-style (hook + one emoji, max 100 chars). Description starts

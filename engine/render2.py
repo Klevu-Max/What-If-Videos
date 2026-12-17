@@ -269,6 +269,13 @@ def main():
         assert len(nshots) == len(beats), f"scene has {len(nshots)} beats, spec has {len(beats)}"
         cut_times = pg.evaluate("cutTimes()")
         nfr = int(np.ceil(T * FPS))
+        if os.environ.get("WHATIF_ARMCHECK"):  # pose every frame without drawing and dump arm data (engine/armcheck.py reads it)
+            data = []
+            for i in range(0, nfr, 30):
+                data += pg.evaluate("(a)=>{const o=[];for(let i=a[0];i<a[1];i++)o.push(armFrame(i/%d));return o}" % FPS, [i, min(nfr, i + 30)])
+            json.dump({"T": T, "fps": FPS, "frames": data, "beats": [[x["t0"], x["t1"]] for x in beats]}, open(os.environ["WHATIF_ARMCHECK"], "w"))
+            if errs: print("page errors:", errs[:3])
+            return
         only = os.environ.get("WHATIF_FRAMES")  # e.g. "30,200,400" to render stills only
         if only:
             for f in only.split(","):
