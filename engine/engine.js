@@ -286,6 +286,7 @@ function frame(t) {
   const extra = sh.fn(E, sh.u, sh.s, sh.dur) || {};
   (E._post || []).forEach(f => f(t, sh));   // per-frame post-steps (natural joint blending on people)
   if (E.noDraw) return null;   // diagnostics (armcheck): pose everything, skip rendering
+  if (SCENE.flat) return F.compose(sh, t, oc, g2);   // iq style: the shot drew a flat 2D panel (flat.js); compose the vertical frame there
   // framing guard: never tighter than minFov (videos were coming out too zoomed in), plus a gentle widen
   const fov0 = cam.fov;
   cam.fov = Math.max(cam.fov, E.minFov || 50) * (E.widen || 1.18);

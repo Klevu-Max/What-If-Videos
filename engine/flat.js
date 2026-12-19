@@ -1,0 +1,219 @@
+/* Flat 2D kit for the "iq" style ("What If You Had Infinite IQ in ___?").
+   The scene draws a 1920x1080 cartoon panel with F.c (a Canvas2D context); engine.js calls F.compose() which builds the vertical
+   1080x1920 frame: blurred copy of the panel as the background, a white title card on top, the panel in the middle, captions with a
+   speaker tag inside the panel, and a green "Part N" below.
+   A scene sets  SCENE = { flat: true, setup(E), beats: [[shot, ...], ...], cuts }  and each shot(E, u, s) draws the whole panel.
+
+   Stage coordinates: 1920 x 1080 px. F.cam(cx, cy, zoom) looks at (cx, cy); F.camMove(a, b, u) eases between [cx, cy, z] keys.
+   Characters: const p = F.char({ skin, hair, style, top, bottom, ... }); p.draw({ x, y, s, mood, look, A, B, talk, walk, flip }) with
+   arm poses from F.P (F.mixPose(a, b, u) blends them) and mouth movement from F.talk('MAYA') (who is speaking right now).
+   HUD: F.hud(left, right)  Cards: F.polaroid(...), F.card(...)  Light: F.night(k), F.glow(x, y, r, color, a)                          */
+(function () {
+  const F = window.F = {};
+  const PW = F.PW = 1920, PH = F.PH = 1080;
+  const cv = F.cv = document.createElement('canvas'); cv.width = PW; cv.height = PH;
+  const c = F.c = cv.getContext('2d');
+  const cl = (v, a, b) => Math.min(Math.max(v, a), b), lp = (a, b, u) => a + (b - a) * u;
+  const ss = (a, b, x) => { const u = cl((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+  F.cl = cl; F.lp = lp; F.ss = ss;
+  F.ease = u => { u = cl(u, 0, 1); return u * u * u * (u * (u * 6 - 15) + 10); };
+  F.back = (u, k) => { k = k == null ? 1.5 : k; u = cl(u, 0, 1) - 1; return 1 + (k + 1) * u * u * u + k * u * u; };
+  F.rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+  /* ---------- camera ---------- */
+  F.view = [960, 540, 1];
+  F.cam = (cx, cy, z) => { z = z || 1; F.view = [cx, cy, z]; c.setTransform(z, 0, 0, z, PW / 2 - cx * z, PH / 2 - cy * z); };
+  F.camMove = (a, b, u) => { const k = F.ease(u); F.cam(lp(a[0], b[0], k), lp(a[1], b[1], k), lp(a[2], b[2], k)); };
+  F.screen = () => c.setTransform(1, 0, 0, 1, 0, 0);
+  F.shake = (amt, t) => { if (!amt) return; const [x, y, z] = F.view; F.cam(x + Math.sin(t * 61) * amt, y + Math.cos(t * 53) * amt, z); };
+
+  /* ---------- shapes ---------- */
+  F.rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  F.ell = (x, y, rx, ry, rot) => { c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, Math.PI * 2); };
+  F.poly = (pts) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+  F.fill = (col) => { c.fillStyle = col; c.fill(); };
+  F.stroke = (col, w) => { c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.stroke(); };
+  F.box = (x, y, w, h, col, r) => { F.rr(x, y, w, h, r || 0); F.fill(col); };
+  F.line = (x0, y0, x1, y1, col, w) => { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); F.stroke(col, w); };
+  F.lg = (x0, y0, x1, y1, stops) => { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(s => g.addColorStop(s[0], s[1])); return g; };
+  F.rg = (x, y, r0, r1, stops) => { const g = c.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(s => g.addColorStop(s[0], s[1])); return g; };
+  F.text = (str, x, y, size, col, o) => { o = o || {}; c.font = `${o.weight || 800} ${size}px ${o.font || 'Mont'}`; c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+    if (o.stroke) { c.lineJoin = 'round'; c.lineWidth = o.sw || size * .18; c.strokeStyle = o.stroke; c.strokeText(str, x, y); } c.fillStyle = col; c.fillText(str, x, y); };
+  F.shadeCol = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = cl(Math.round(r * k), 0, 255); g = cl(Math.round(g * k), 0, 255); b = cl(Math.round(b * k), 0, 255); return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); };
+  // cached pattern canvas (wallpaper, floorboards, bricks ...)
+  const PAT = {}; F.pattern = (key, w, h, fn) => { if (!PAT[key]) { const k = document.createElement('canvas'); k.width = w; k.height = h; fn(k.getContext('2d'), w, h); PAT[key] = c.createPattern(k, 'repeat'); } return PAT[key]; };
+  const IMG = {}; F.cache = (key, w, h, fn) => { if (!IMG[key]) { const k = document.createElement('canvas'); k.width = w; k.height = h; fn(k.getContext('2d'), w, h); IMG[key] = k; } return IMG[key]; };
+
+  /* ---------- light ---------- */
+  F.night = (k, col) => { c.save(); F.screen(); c.globalCompositeOperation = 'multiply'; c.fillStyle = col || `rgba(70,90,150,${k})`; c.globalAlpha = k; c.fillRect(0, 0, PW, PH); c.restore(); };
+  F.glow = (x, y, r, col, a) => { c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha = a == null ? 1 : a; c.fillStyle = F.rg(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); };
+  F.vignette = (k) => { c.save(); F.screen(); c.fillStyle = F.rg(PW / 2, PH / 2, PH * .35, PH * .95, [[0, 'rgba(0,0,0,0)'], [1, `rgba(0,0,0,${k})`]]); c.fillRect(0, 0, PW, PH); c.restore(); };
+  F.dust = (t, n, a) => { c.save(); F.screen(); for (let i = 0; i < (n || 40); i++) { const x = (F.rnd(i) * PW + t * (8 + F.rnd(i + 9) * 14)) % PW, y = (F.rnd(i + 3) * PH + Math.sin(t * .5 + i) * 30) % PH;
+    c.globalAlpha = (a || .25) * (.4 + .6 * Math.sin(t * 1.3 + i * 2) ** 2); F.ell(x, y, 2 + F.rnd(i + 7) * 2.5, 2 + F.rnd(i + 7) * 2.5); F.fill('#fff6d8'); } c.restore(); };
+
+  /* ---------- who is speaking ---------- */
+  F.wordAt = (t) => { const B = TL.beats; for (let bi = 0; bi < B.length; bi++) { const b = B[bi]; if (t < b.t0 - .05 || t > b.t1 + .05) continue; const ws = b.words || [];
+      for (let i = 0; i < ws.length; i++) if (t >= ws[i][1] - .02 && t <= ws[i][2] + .02) return { bi, i, w: ws[i], who: (b.spk || [])[i] || 'N' }; } return null; };
+  F.speaker = (t) => { const w = F.wordAt(t); return w ? w.who : null; };
+  // mouth openness 0..1 for a character while their own words are being spoken (syllable-ish flap)
+  F.talk = (who, t) => { const w = F.wordAt(t); if (!w || w.who !== who) return 0; const d = w.w[2] - w.w[1], u = cl((t - w.w[1]) / Math.max(.05, d), 0, 1), syl = Math.max(1, Math.round(d / .16));
+    return .25 + .75 * Math.abs(Math.sin(u * Math.PI * syl)); };
+
+  /* ---------- characters ---------- */
+  // arm pose = [upper, fore] angles in degrees: 0 = hanging down, 90 = straight out to the side, 180 = straight up; fore is added at the
+  // elbow (negative bends the forearm in, toward the chest/face). A = the arm on screen left, B = on screen right.
+  F.P = { down: [[8, 4], [8, 4]], hips: [[38, -112], [38, -112]], think: [[8, 4], [18, -150]], chin: [[8, 4], [14, -158]], point: [[8, 4], [96, 6]], pointUp: [[8, 4], [150, 8]],
+    pointL: [[96, 6], [8, 4]], shrug: [[50, -92], [50, -92]], scared: [[28, -148], [28, -148]], hold: [[8, 4], [16, -112]], holdL: [[16, -112], [8, 4]], wave: [[8, 4], [150, 18]],
+    cross: [[22, -150], [22, -150]], open: [[40, 10], [40, 10]], present: [[8, 4], [62, -12]], head: [[8, 4], [130, -150]], fist: [[8, 4], [160, -20]], both: [[160, -10], [160, -10]] };
+  F.mixPose = (a, b, u) => { u = F.ease(u); return [0, 1].map(i => [lp(a[i][0], b[i][0], u), lp(a[i][1], b[i][1], u)]); };
+  const OL = '#1c1a22';
+  F.char = function (d) {
+    d = Object.assign({ skin: '#e6b08a', hair: '#3a2416', top: '#2f8f9d', bottom: '#3b4252', shoes: '#f1f1f1', eye: '#3b2a1a', style: 'short', h: 1, w: 1, seed: 1 }, d);
+    const P = { d };
+    function arm(sx, sy, ang, side, H, col, sleeve, handCol) {   // side -1 = screen-left arm, +1 = screen-right
+      const a1 = ang[0] * Math.PI / 180, a2 = (ang[0] + ang[1]) * Math.PI / 180, L1 = .17 * H, L2 = .16 * H;
+      const ex = sx + Math.sin(a1) * L1 * side, ey = sy + Math.cos(a1) * L1, hx = ex + Math.sin(a2) * L2 * side, hy = ey + Math.cos(a2) * L2;
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.lineTo(hx, hy); F.stroke(OL, .07 * H); F.stroke(sleeve, .056 * H);
+      c.beginPath(); c.moveTo(ex, ey); c.lineTo(hx, hy); F.stroke(handCol, .044 * H);
+      F.ell(hx, hy, .034 * H, .034 * H); F.fill(handCol); F.stroke(OL, .006 * H);
+      if (d.cuff) { c.beginPath(); c.moveTo(ex + (hx - ex) * .55, ey + (hy - ey) * .55); c.lineTo(ex, ey); F.stroke(d.cuff, .05 * H); }
+      return [hx, hy]; }
+    P.draw = function (st) {
+      const t = E.t, H = (st.s || 460) * d.h, W = d.w, x = st.x, y = st.y, mood = st.mood || 'calm', ang = st.pose || F.P.down;
+      const walk = st.walk || 0, ph = walk ? Math.sin(st.phase || 0) : 0, bob = Math.sin(t * 2.1 + d.seed) * .004 * H - (walk ? Math.abs(Math.cos(st.phase || 0)) * .015 * H : 0);
+      c.save(); c.translate(x, y); if (st.flip) c.scale(-1, 1); if (st.rot) c.rotate(st.rot);
+      // shadow
+      F.ell(0, 0, .2 * H * W, .03 * H); F.fill('rgba(0,0,0,.28)');
+      // legs + shoes
+      const lw = .085 * H * W, hipY = -.31 * H + bob;
+      [-1, 1].forEach(s => { const sw = s * ph * .12 * H, fx = s * .065 * H * W + sw * .25, fy = -.02 * H - (walk && s * ph > 0 ? Math.abs(ph) * .03 * H : 0);
+        c.beginPath(); c.moveTo(s * .065 * H * W, hipY); c.lineTo(fx, fy); F.stroke(OL, lw + .012 * H); F.stroke(d.bottom, lw);
+        if (d.legStripe) { c.beginPath(); c.moveTo(s * .065 * H * W + s * lw * .3, hipY); c.lineTo(fx + s * lw * .3, fy); F.stroke(d.legStripe, lw * .18); }
+        F.ell(fx + s * .02 * H, fy + .005 * H, .07 * H, .035 * H); F.fill(d.shoes); F.stroke(OL, .007 * H);
+        if (d.laces) { F.line(fx + s * .02 * H - .025 * H, fy - .01 * H, fx + s * .02 * H + .02 * H, fy - .012 * H, d.laces, .006 * H); } });
+      if (d.robe) { F.poly([[-.17 * H * W, -.62 * H + bob], [.17 * H * W, -.62 * H + bob], [.2 * H * W, -.17 * H], [-.2 * H * W, -.17 * H]]); F.fill(d.robe); F.stroke(OL, .008 * H);
+        if (d.dust) { [-1, 1].forEach(s => { F.ell(s * .08 * H, -.26 * H, .05 * H, .03 * H); c.globalAlpha = d.dust; F.fill('#b9b4a8'); c.globalAlpha = 1; }); } }
+      // back arm, torso, front arm
+      const shY = -.585 * H + bob, shX = .145 * H * W;
+      const torso = () => { F.rr(-.165 * H * W, -.635 * H + bob, .33 * H * W, .35 * H, .09 * H); F.fill(d.top); F.stroke(OL, .008 * H);
+        if (d.pattern) d.pattern(H, bob); if (d.hoodie) { F.ell(0, -.62 * H + bob, .12 * H, .035 * H); F.fill(F.shadeCol(d.top, .78)); F.line(-.03 * H, -.6 * H + bob, -.035 * H, -.5 * H + bob, '#eee', .008 * H); F.line(.03 * H, -.6 * H + bob, .035 * H, -.5 * H + bob, '#eee', .008 * H);
+          F.rr(-.09 * H, -.42 * H + bob, .18 * H, .07 * H, .02 * H); F.fill(F.shadeCol(d.top, .85)); }
+        if (d.robe) { c.beginPath(); c.moveTo(-.1 * H, -.63 * H + bob); c.lineTo(.02 * H, -.4 * H + bob); c.lineTo(.12 * H, -.63 * H + bob); F.stroke(d.lapel || '#4a1520', .035 * H); F.box(-.17 * H, -.39 * H + bob, .34 * H, .035 * H, d.belt || '#4a1520', .01 * H); }
+        if (d.collar) { F.poly([[-.06 * H, -.635 * H + bob], [0, -.57 * H + bob], [.06 * H, -.635 * H + bob]]); F.fill(d.collar); } };
+      const sleeve = d.sleeve || d.top;
+      const hA = arm(-shX, shY, ang[0], -1, H, sleeve, sleeve, d.skin);
+      torso();
+      const hB = arm(shX, shY, ang[1], 1, H, sleeve, sleeve, d.skin);
+      P.handA = [x + (st.flip ? -hA[0] : hA[0]), y + hA[1]]; P.handB = [x + (st.flip ? -hB[0] : hB[0]), y + hB[1]];
+      // head
+      const hr = .165 * H, hx = 0, hy = -.8 * H + bob + (st.nod || 0) * .01 * H; c.save(); c.translate(hx, hy); c.rotate((st.tilt || 0) * Math.PI / 180);
+      if (d.backHair) d.backHair(hr);
+      [-1, 1].forEach(s => { F.ell(s * hr * .98, .05 * hr, hr * .16, hr * .22); F.fill(d.skin); F.stroke(OL, .006 * H); });
+      F.ell(0, 0, hr, hr * 1.02); F.fill(d.skin); F.stroke(OL, .008 * H);
+      F.ell(0, hr * .55, hr * .7, hr * .35); c.globalAlpha = .08; F.fill('#7a3020'); c.globalAlpha = 1;          // soft jaw shade
+      [-1, 1].forEach(s => { F.ell(s * hr * .52, hr * .32, hr * .13, hr * .07); c.globalAlpha = .25; F.fill('#ff7a7a'); c.globalAlpha = 1; });   // cheeks
+      // eyes
+      const lk = st.look || [0, 0], bl = ((t * .6 + d.seed * .37) % 3.7) < .09 || st.closed, glint = st.glint || 0;
+      [-1, 1].forEach(s => { const ex = s * hr * .36, ey = -hr * .05, rx = hr * .25, ry = hr * .31;
+        if (bl) { c.beginPath(); c.moveTo(ex - rx, ey); c.quadraticCurveTo(ex, ey + ry * .5, ex + rx, ey); F.stroke(OL, .01 * H); return; }
+        F.ell(ex, ey, rx, ry); F.fill('#fff'); F.stroke(OL, .007 * H);
+        const pr = rx * (mood === 'shock' || mood === 'scared' ? .42 : .55), px = ex + lk[0] * rx * .4, py = ey + lk[1] * ry * .35;
+        F.ell(px, py, pr, pr * 1.1); F.fill(d.eye); F.ell(px, py, pr * .55, pr * .6); F.fill('#111');
+        F.ell(px - pr * .35, py - pr * .4, pr * .28, pr * .28); F.fill('#fff');
+        if (glint > 0) { c.save(); c.globalAlpha = glint; F.ell(px, py, pr * 1.25, pr * 1.35); F.stroke('#5ff2ff', .008 * H); c.restore(); }
+        // lids by mood
+        const lid = mood === 'tired' || mood === 'smug' ? .45 : mood === 'focus' || mood === 'sly' ? .3 : 0;
+        if (lid) { c.save(); F.ell(ex, ey, rx, ry); c.clip(); F.box(ex - rx - 2, ey - ry - 2, rx * 2 + 4, ry * 2 * lid + 2, d.skin); c.restore(); c.beginPath(); c.moveTo(ex - rx, ey - ry + ry * 2 * lid); c.lineTo(ex + rx, ey - ry + ry * 2 * lid); F.stroke(OL, .007 * H); } });
+      // brows
+      const bro = { calm: [0, 0], happy: [-4, 0], scared: [14, -5], shock: [0, -10], focus: [-10, 2], sly: [-14, 3], smug: [-8, 0], tired: [10, 0], sad: [16, -2] }[mood] || [0, 0];
+      [-1, 1].forEach(s => { c.save(); c.translate(s * hr * .37, -hr * .46 + bro[1] * hr * .01); c.rotate(-s * bro[0] * Math.PI / 180 * (mood === 'sly' && s > 0 ? -.6 : 1)); F.rr(-hr * .19, -hr * .045, hr * .38, hr * .09, hr * .04); F.fill(d.brow || d.hair); c.restore(); });
+      // nose + mouth
+      c.beginPath(); c.moveTo(hr * .02, hr * .1); c.quadraticCurveTo(hr * .1, hr * .25, -hr * .03, hr * .27); F.stroke(F.shadeCol(d.skin.length === 7 ? d.skin : '#e6b08a', .7), .006 * H);
+      const tk = st.talk || 0, my = hr * .5;
+      if (d.mustache) { c.beginPath(); c.moveTo(-hr * .28, my - hr * .02); c.quadraticCurveTo(0, my - hr * .16, hr * .28, my - hr * .02); c.quadraticCurveTo(0, my - hr * .06, -hr * .28, my - hr * .02); F.fill(d.mustache); }
+      if (tk > .05) { F.ell(0, my + hr * .02, hr * (.13 + .03 * tk), hr * (.04 + .11 * tk)); F.fill('#5a1f24'); F.stroke(OL, .006 * H); F.ell(0, my + hr * (.07 + .06 * tk), hr * .08, hr * .035 * tk); F.fill('#e06b72'); }
+      else if (mood === 'shock' || mood === 'scared') { F.ell(0, my + hr * .03, hr * .07, hr * .09); F.fill('#5a1f24'); F.stroke(OL, .006 * H); }
+      else { c.beginPath(); const sm = { happy: .14, smug: .06, sly: .06, calm: .05, focus: .0, tired: -.03, sad: -.08 }[mood] || .04;
+        if (mood === 'smug' || mood === 'sly') { c.moveTo(-hr * .16, my + hr * .02); c.quadraticCurveTo(hr * .05, my + hr * .08, hr * .2, my - hr * .05); }
+        else { c.moveTo(-hr * .17, my); c.quadraticCurveTo(0, my + sm * hr * 1.6, hr * .17, my); } F.stroke(OL, .009 * H); }
+      if (d.hairFront) d.hairFront(hr, mood);
+      if (d.glasses) { [-1, 1].forEach(s => { F.ell(s * hr * .36, -hr * .05, hr * .3, hr * .3); F.stroke(d.glasses, .008 * H); }); F.line(-hr * .07, -hr * .08, hr * .07, -hr * .08, d.glasses, .008 * H); }
+      c.restore();
+      if (st.hold) st.hold(P.handB, H);
+      c.restore();
+      return P; };
+    return P;
+  };
+
+  /* ---------- HUD (panel space, drawn last) ---------- */
+  F.pill = (x, y, label, value, o) => { o = o || {}; c.font = `800 ${o.size || 26}px Mont`; const lw = c.measureText(label).width, vw = value != null ? c.measureText(String(value)).width : 0;
+    const w = lw + (value != null ? vw + 50 : 0) + 34, h = (o.size || 26) * 1.55, X = o.right ? x - w : x;
+    c.save(); c.globalAlpha = o.alpha == null ? 1 : o.alpha; F.rr(X, y, w, h, h / 2); F.fill('rgba(14,20,36,.82)'); F.stroke(o.edge || 'rgba(255,255,255,.35)', 2);
+    F.text(label, X + 17, y + h / 2 + 1, o.size || 26, o.lc || '#dfe7f5', { align: 'left' });
+    if (value != null) { const pop = o.pop || 0; c.save(); c.translate(X + w - 17 - vw / 2, y + h / 2 + 1); c.scale(1 + pop * .35, 1 + pop * .35); if (value === '\u221E') F.inf(0, 0, (o.size || 26) * .55, o.vc || '#FFD21F'); else F.text(String(value), 0, 0, o.size || 26, o.vc || '#FFD21F', {}); c.restore(); }
+    c.restore(); return h; };
+  F.inf = (x, y, r, col) => { c.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, d = 1 + Math.sin(a) ** 2; c.lineTo(x + r * Math.cos(a) / d, y + r * Math.sin(a) * Math.cos(a) / d); } F.stroke(col, r * .28); };
+  F.hud = (left, right, alpha) => { F.screen(); let y = 24; left.forEach(it => { y += F.pill(28, y, it[0], it[1], Object.assign({ alpha, size: 44 }, it[2] || {})) + 12; });
+    y = 24; right.forEach(it => { y += F.pill(PW - 28, y, it[0], it[1], Object.assign({ right: true, size: 34, alpha }, it[2] || {})) + 10; }); };
+
+  /* ---------- cards ---------- */
+  F.polaroid = (x, y, w, h, rot, drawFn, caption, k) => { if (k <= 0) return; k = cl(k, 0, 1); c.save(); c.translate(x, y); c.rotate(rot * Math.PI / 180); const sc = F.back(k, 1.2); c.scale(sc, sc); c.globalAlpha = cl(k * 3, 0, 1);
+    c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetY = 12; F.box(-w / 2 - 22, -h / 2 - 22, w + 44, h + 110, '#f6f3ea', 6); c.shadowColor = 'transparent';
+    c.save(); F.rr(-w / 2, -h / 2, w, h, 2); c.clip(); c.translate(-w / 2, -h / 2); drawFn(w, h); c.restore();
+    if (caption) F.text(caption, 0, h / 2 + 50, 46, caption.color || '#c0392b', { weight: 900 }); c.restore(); };
+  F.card = (x, y, w, title, lines, k, o) => { if (k <= 0) return; o = o || {}; k = cl(k, 0, 1); c.save(); c.translate(x, y); const sc = F.back(k, 1.2); c.scale(sc, sc); c.globalAlpha = cl(k * 3, 0, 1);
+    const lh = 72, h = 130 + lines.length * lh; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; F.box(-w / 2, -h / 2, w, h, o.bg || 'rgba(16,22,40,.94)', 22); c.shadowColor = 'transparent';
+    F.rr(-w / 2, -h / 2, w, h, 22); F.stroke(o.edge || '#FFD21F', 4); F.text(title, 0, -h / 2 + 64, 60, o.tc || '#FFD21F', { weight: 900 });
+    lines.forEach((l, i) => { const show = cl((k - .3 - i * .12) * 4, 0, 1); c.globalAlpha = show; F.text(l, 0, -h / 2 + 148 + i * lh, 48, '#f2f4fa', { weight: 800 }); }); c.restore(); };
+  F.sfx = (str, x, y, age, col, rot) => { if (age < 0 || age > .9) return; const k = F.back(cl(age / .15, 0, 1), 2), a = 1 - ss(.6, .9, age); c.save(); c.translate(x, y - age * 30); c.rotate((rot || -8) * Math.PI / 180); c.scale(k, k); c.globalAlpha = a;
+    F.text(str, 0, 0, 74, col || '#FFD21F', { weight: 900, stroke: '#1c1a22', sw: 14 }); c.restore(); };
+
+  /* ---------- compose the vertical frame ---------- */
+  const Y0 = 656, PHD = 608; const small = document.createElement('canvas'); small.width = 192; small.height = 108; const sctx = small.getContext('2d');   // panel position in the 1080x1920 frame
+  F.Y0 = Y0;
+  function wrapTitle(g2, s, maxW) { const ws = s.split(' '), lines = []; let cur = ''; ws.forEach(w => { const tryS = cur ? cur + ' ' + w : w; if (g2.measureText(tryS).width > maxW && cur) { lines.push(cur); cur = w; } else cur = tryS; }); if (cur) lines.push(cur); return lines; }
+  function caption(g2, t) {
+    const B = TL.beats; let cur = null;
+    for (let bi = 0; bi < B.length; bi++) { const b = B[bi], ws = b.words || []; for (let i = 0; i < ws.length; i++) if (t >= ws[i][1] - .03) cur = { bi, i }; else break; if (t < b.t1) break; }
+    if (!cur) return; const b = B[cur.bi], ws = b.words, spk = b.spk || [];
+    if (t > ws[cur.i][2] + .6) return;
+    // chunk: up to 5 words / 30 chars, never across a speaker change or a sentence end
+    const chunks = []; let ch = [];
+    for (let i = 0; i < ws.length; i++) { const who = spk[i] || 'N', len = ch.map(j => ws[j][0]).join(' ').length + ws[i][0].length;
+      if (ch.length && (who !== (spk[ch[0]] || 'N') || ch.length >= 5 || len > 30)) { chunks.push(ch); ch = []; }
+      ch.push(i); if (b.ends && b.ends[i]) { chunks.push(ch); ch = []; } }
+    if (ch.length) chunks.push(ch);
+    const chunk = chunks.find(k => k.includes(cur.i)); if (!chunk) return;
+    const who = spk[chunk[0]] || 'N', cast = (TL.cast || {})[who];
+    const size = 46, y = Y0 + PHD - 64; g2.save(); g2.font = `800 ${size}px Mont`; g2.textBaseline = 'middle'; g2.textAlign = 'left';
+    const words = chunk.map(j => ws[j][0]), widths = words.map(w => g2.measureText(w).width), sp = size * .3, total = widths.reduce((a, q) => a + q, 0) + sp * (words.length - 1);
+    let x = 540 - total / 2;
+    words.forEach((w, k) => { const j = chunk[k], active = t >= ws[j][1] - .02; g2.lineJoin = 'round'; g2.lineWidth = 9; g2.strokeStyle = '#000'; g2.strokeText(w, x, y);
+      g2.fillStyle = active && t <= ws[j][2] + .08 ? '#FFD21F' : '#ffffff'; g2.fillText(w, x, y); x += widths[k] + sp; });
+    if (cast && who !== 'N') { g2.font = '900 22px Mont'; const nw = g2.measureText(cast.name).width; const px = 540 - nw / 2 - 16, py = y - 52; g2.fillStyle = cast.color || '#FFD21F'; g2.beginPath();
+      g2.roundRect ? g2.roundRect(px, py, nw + 32, 34, 17) : g2.rect(px, py, nw + 32, 34); g2.fill(); g2.fillStyle = '#16121a'; g2.textAlign = 'center'; g2.fillText(cast.name, 540, py + 18); }
+    g2.restore();
+  }
+  F.compose = function (sh, t, oc, g2) {
+    g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalAlpha = 1; g2.shadowBlur = 0; g2.fillStyle = '#000'; g2.fillRect(0, 0, 1080, 1920);
+    // blurred background: the panel, zoomed to cover the frame
+    sctx.drawImage(cv, 0, 0, 192, 108); const bw = 1920 * 1920 / 1080;   // blur a small copy (fast), then scale it up to cover the frame
+    g2.save(); g2.filter = 'blur(10px) brightness(.62) saturate(1.1)'; g2.drawImage(small, 0, 0, 192, 108, 540 - bw / 2 - 60, -60, bw + 120, 2040); g2.restore();
+    // panel (cut punch-in: a tiny zoom settle at every new shot)
+    const pz = 1 + .025 * Math.exp(-sh.s * 10); g2.save(); g2.beginPath(); g2.rect(0, Y0, 1080, PHD); g2.clip();
+    g2.drawImage(cv, 540 - 540 * pz, Y0 + PHD / 2 - PHD / 2 * pz, 1080 * pz, PHD * pz); g2.restore();
+    g2.fillStyle = 'rgba(0,0,0,.35)'; g2.fillRect(0, Y0 - 2, 1080, 2); g2.fillRect(0, Y0 + PHD, 1080, 2);
+    caption(g2, t);
+    // title card
+    if (TL.title) { g2.save(); g2.font = '800 54px Mont'; const lines = wrapTitle(g2, TL.title, 820), h = 64 * lines.length + 60, y0 = 400 - h / 2;
+      g2.shadowColor = 'rgba(0,0,0,.35)'; g2.shadowBlur = 28; g2.shadowOffsetY = 8; g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(80, y0, 920, h, 30); g2.fill(); g2.shadowColor = 'transparent';
+      g2.fillStyle = '#121212'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; lines.forEach((l, i) => g2.fillText(l, 540, y0 + 30 + 32 + i * 64)); g2.restore(); }
+    // part label
+    if (TL.part) { g2.save(); g2.font = '900 128px Mont'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.lineJoin = 'round'; g2.lineWidth = 20; g2.strokeStyle = '#0b0b0b'; g2.strokeText(TL.part, 540, 1545);
+      g2.fillStyle = '#4CF05A'; g2.fillText(TL.part, 540, 1545); g2.restore(); }
+    // fade in / out
+    const end = cl((t - (TL.T - .4)) / .4, 0, 1), st = cl(1 - t / .25, 0, 1); if (end || st) { g2.fillStyle = `rgba(0,0,0,${Math.max(end, st)})`; g2.fillRect(0, 0, 1080, 1920); }
+    return oc;
+  };
+})();

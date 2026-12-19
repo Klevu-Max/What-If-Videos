@@ -1,0 +1,152 @@
+{
+ "style": "iq",
+ "flat": true,
+ "title": "What If You Had Infinite IQ in a Haunted House?",
+ "part": "Part 1",
+ "music": "mystery",
+ "cast": {
+  "N": {
+   "name": "YOU",
+   "color": "#5ff2ff"
+  },
+  "MAYA": {
+   "name": "MAYA",
+   "color": "#ff8fb8"
+  },
+  "CRANE": {
+   "name": "MR. CRANE",
+   "color": "#9be37a"
+  }
+ },
+ "voices": {
+  "N": "TtRFBnwQdH1k01vR0hMz",
+  "MAYA": "xJRXl2nYduTd7GdX8s7Q",
+  "CRANE": "WzVKtqQpTUUQ2JNx8YxI"
+ },
+ "beats": [
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[casually] It's two in the morning. You're sleeping over at Maya's new house. Her parents got it cheap. Suspiciously cheap. And you have infinite IQ."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[whispers] Did you hear that? Someone's walking upstairs."
+    },
+    {
+     "who": "N",
+     "text": "Knock. Knock. Knock. Every time the old heater clicks on. Old houses creak at night. Wood and pipes shrink as they cool down, and they pop. Ghost evidence: zero."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[nervous] Then why is it so cold right here?"
+    },
+    {
+     "who": "N",
+     "text": "The candle flame leans toward the basement door. Cold air is sliding under it. That's a draft, not a ghost. [pause] But something is off. The water in your glass is shivering. And nobody is touching the table."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[scared] I keep seeing a gray shape, in the corner of my eye. It feels like someone's watching us."
+    },
+    {
+     "who": "N",
+     "text": "In the nineteen eighties, an engineer named Vic Tandy felt the exact same thing in his lab. Cold sweat. Something in the room. A gray shape at the edge of his vision. The cause? A new fan, humming at about nineteen beats per second. Too low to hear, but your body still feels it. It's called infrasound."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "So somewhere in this house, a machine is humming. [pause] Then Maya rubs her head."
+    },
+    {
+     "who": "MAYA",
+     "text": "[tired] My whole family's had headaches since we moved in."
+    },
+    {
+     "who": "N",
+     "text": "Your IQ jumps to the worst possible answer. About a hundred years ago, a doctor wrote up a real family who heard footsteps and saw strangers in their house. The ghost was their broken furnace, leaking carbon monoxide. A gas you can't see, and can't smell."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "You check the carbon monoxide alarm in the hallway. [pause] No battery."
+    },
+    {
+     "who": "MAYA",
+     "text": "Mom took it out. It kept chirping."
+    },
+    {
+     "who": "N",
+     "text": "A chirp means the battery is low. Not, please remove me. You wake her parents, get everyone outside into fresh air, and call for help."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Three in the morning. Everyone's on the lawn in pajamas. And the neighbor walks over. Fast. Mister Crane. The man who sold them the house."
+    },
+    {
+     "who": "CRANE",
+     "text": "[warmly] Everything all right, kids? This house has a history. Most families don't last a week. I'd be happy to buy it back."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "With infinite IQ, it takes you four seconds. He's in a bathrobe, like he just woke up. But his hair is perfect, his shoes are laced, and there's gray dust on both knees. Basement dust. And he still hasn't asked if anyone is hurt."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "The fan wasn't in the house photos. The knocking started the week they moved in. And only two people have a key to that basement. Maya's dad, and the man who sold it."
+    },
+    {
+     "who": "CRANE",
+     "text": "[softly] Goodnight, kids."
+    },
+    {
+     "who": "N",
+     "text": "[dryly] Part two. You go down to the basement."
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}

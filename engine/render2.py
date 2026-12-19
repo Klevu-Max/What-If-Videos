@@ -174,6 +174,28 @@ def synth_bright(beats, T, cut_times):
     return out
 
 
+def synth_mystery(beats, T, cut_times):
+    """Quiet suspense bed for the iq style: low minor drone, a ticking clock, sparse music-box notes, a soft whoosh on cuts."""
+    n = int(T * SR) + SR; tt = np.arange(n) / SR; out = np.zeros(n)
+    lp = butter(2, 500, "low", fs=SR, output="sos")
+    drone = sum(np.sin(2 * np.pi * f * tt + np.sin(tt * .13 * (i + 1)) * 2) for i, f in enumerate((55.0, 82.4, 110.3, 130.8)))
+    out += sosfilt(lp, drone) * 0.05 * (0.8 + 0.2 * np.sin(tt * .21))
+    for t0 in np.arange(0.5, T, 1.0):  # tick-tock
+        i0 = int(t0 * SR); L = int(0.03 * SR); x = np.arange(L) / SR; f = 2400 if int(t0) % 2 else 1900
+        out[i0:i0 + L] += (np.sin(2 * np.pi * f * x) * np.exp(-x * 220) * 0.05)[: n - i0]
+    notes = [440.0, 523.3, 659.3, 587.3, 493.9, 392.0, 440.0, 329.6]   # A minor music box
+    for k, t0 in enumerate(np.arange(1.0, T, 2.25)):
+        i0 = int(t0 * SR); L = int(1.6 * SR); x = np.arange(L) / SR; f = notes[k % len(notes)] * 2
+        tone = (np.sin(2 * np.pi * f * x) + .35 * np.sin(2 * np.pi * f * 2.01 * x) + .15 * np.sin(2 * np.pi * f * 3.98 * x)) * np.exp(-x * 3.2) * 0.035
+        out[i0:i0 + L] += tone[: n - i0]
+    bp = butter(2, [300, 2500], "band", fs=SR, output="sos")
+    for c in cut_times:
+        i0 = int(max(0, c - 0.18) * SR); L = int(0.36 * SR); x = np.arange(L) / L
+        out[i0:i0 + L] += (sosfilt(bp, rng.standard_normal(L)) * np.exp(-((x - .5) / .2) ** 2) * 0.05)[: n - i0]
+    out *= np.clip((T - tt) / 1.0, 0, 1) * np.clip(tt / .8, 0, 1)
+    return out
+
+
 def synth_audio(beats, T, cut_times):
     n = int(T * SR) + SR
     tt = np.arange(n) / SR
@@ -222,6 +244,12 @@ def synth_audio(beats, T, cut_times):
 def main():
     spec = json.load(open(SPEC))
     beats = spec["beats"]
+    for b in beats:  # iq style: a beat is spoken lines [{"who": "N" | "MAYA" | ..., "text": ...}]; text = the lines joined, spk = speaker of every word
+        if b.get("lines"):
+            b["text"] = " ".join(l["text"] for l in b["lines"])
+            b["spk"] = [l["who"] for l in b["lines"] for x in re.sub(r"\[[^\]]*\]", "", l["text"]).split() if _tok(x)]
+        if spec.get("style") == "iq":  # caption chunks end at sentence / clause ends
+            b["ends"] = [bool(re.search(r"[.?!,:;\u2014\u2026]$", x)) for x in re.sub(r"\[[^\]]*\]", "", b["text"]).split() if _tok(x)]
     if spec.get("narration"):
         voice, T = external(spec, beats)
     else:
@@ -230,18 +258,18 @@ def main():
         for t0, a in clips:
             i0 = int(t0 * SR); voice[i0:i0 + len(a)] += a
         voice = voice / (np.abs(voice).max() or 1) * 0.92
-    TLd = {"T": T, "clock": spec.get("clock"), "style": spec.get("style"), "follow": spec.get("follow_at"),
-           "beats": [{k: b.get(k) for k in ("t0", "t1", "stamp", "sub", "text", "words", "hook", "hookLines", "meter", "time", "timeText", "stat", "labels")} for b in beats]}
+    TLd = {"T": T, "clock": spec.get("clock"), "style": spec.get("style"), "follow": spec.get("follow_at"), "title": spec.get("title"), "part": spec.get("part"), "cast": spec.get("cast"),
+           "beats": [{k: b.get(k) for k in ("t0", "t1", "stamp", "sub", "text", "words", "hook", "hookLines", "meter", "time", "timeText", "stat", "labels", "spk", "lines", "ends")} for b in beats]}
 
     tmp = tempfile.mkdtemp()
     silent = os.path.join(tmp, "v.mp4")
-    files = {"engine.js": "engine.js", "kit.js": "kit.js", "buildkit.js": "buildkit.js", "three-bundle.js": "three-bundle.js", "anton.woff2": "anton.woff2",
+    files = {"engine.js": "engine.js", "kit.js": "kit.js", "buildkit.js": "buildkit.js", "flat.js": "flat.js", "three-bundle.js": "three-bundle.js", "anton.woff2": "anton.woff2",
              "mont800.woff2": "mont800.woff2", "mont900.woff2": "mont900.woff2"}
     html = """<!doctype html><html><head><meta charset=utf-8><style>
 @font-face{font-family:Anton;src:url(anton.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(mont800.woff2)}
 @font-face{font-family:Mont;font-weight:900;src:url(mont900.woff2)}html,body{margin:0;background:#000}</style></head>
 <body><div style="font:900 20px Mont">.</div><div style="font:20px Anton">.</div>
-<script src="three-bundle.js"></script><script src="engine.js"></script><script src="kit.js"></script><script src="buildkit.js"></script><script src="scene.js"></script></body></html>"""
+<script src="three-bundle.js"></script><script src="engine.js"></script><script src="kit.js"></script><script src="buildkit.js"></script><script src="flat.js"></script><script src="scene.js"></script></body></html>"""
 
     def route(r):
         name = r.request.url.split("https://v.local/", 1)[-1]
@@ -307,7 +335,7 @@ def main():
             bed[i0:i0 + L] += pop[: need - i0]
         gain, depth = float(spec.get("music_gain", 0.32)), 0.5
     else:
-        bed = (synth_bright if spec.get("music") == "bright" else synth_audio)(beats, T, cut_times)
+        bed = {"bright": synth_bright, "mystery": synth_mystery}.get(spec.get("music"), synth_audio)(beats, T, cut_times)
         gain, depth = 0.75, 0.45
     m = min(len(bed), len(voice))
     duck = 1 - depth * np.convolve((np.abs(voice[:m]) > 0.02).astype(float), np.ones(4800) / 4800, "same")
