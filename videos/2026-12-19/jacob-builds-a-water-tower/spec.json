@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants a sprinkler that actually sprays. He puts a bucket of water on a ladder and runs a hose down. Boom, he has a water tower. The sprinkler just dribbles. [sighs] Jacob. Come on, bro.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "WATER TOWER?",
+     "color": "gold",
+     "word": "tower"
+    },
+    {
+     "text": "DRIBBLE",
+     "color": "red",
+     "word": "dribbles"
+    }
+   ]
+  },
+  {
+   "text": "So he puts the bucket on four tall steel legs. The higher the water sits, the harder it pushes. This is called hydraulic head.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "HYDRAULIC HEAD",
+     "color": "gold",
+     "word": "hydraulic"
+    }
+   ]
+  },
+  {
+   "text": "The sprinkler sprays. For like, a second. Then the bucket is empty.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "EMPTY",
+     "color": "red",
+     "word": "empty"
+    }
+   ]
+  },
+  {
+   "text": "So he lifts a big steel tank on top. This is the storage tank. It holds water until someone needs it.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "STORAGE TANK",
+     "color": "gold",
+     "word": "storage"
+    }
+   ]
+  },
+  {
+   "text": "But all that water is heavy, and in the wind the tall legs start to lean. Lowkey terrifying.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "LEANING",
+     "color": "red",
+     "word": "lean"
+    }
+   ]
+  },
+  {
+   "text": "So he connects the legs with diagonal steel rods in an X. This is cross bracing. The triangles stop the legs from swaying.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "CROSS BRACING",
+     "color": "gold",
+     "word": "cross"
+    }
+   ]
+  },
+  {
+   "text": "But to fill it, he carries buckets up the ladder. One at a time. Bro thought he cooked.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "ONE AT A TIME",
+     "color": "red",
+     "word": "buckets"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a pump and one big pipe up the middle. This is the riser. It carries water up to the tank and back down.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "RISER",
+     "color": "gold",
+     "word": "riser"
+    }
+   ]
+  },
+  {
+   "text": "But the pump keeps going, and the tank spills over the top, right onto Jacob.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "OVERFLOWING",
+     "color": "red",
+     "word": "spills"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a pipe from the top of the tank down to the ground. This is the overflow pipe. Extra water goes there. Into the neighbor's pool. [chuckles]",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "OVERFLOW PIPE",
+     "color": "gold",
+     "word": "overflow"
+    }
+   ]
+  },
+  {
+   "text": "But when he opens the sprinkler, the tank sucks inward and crumples.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "VACUUM",
+     "color": "red",
+     "word": "crumples"
+    }
+   ]
+  },
+  {
+   "text": "So he puts a vent on the roof. Air flows in as the water flows out. This is the tank vent.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "TANK VENT",
+     "color": "gold",
+     "word": "vent"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] Now the sprinkler sprays across the whole yard. Great job, Jacob. You built a water tower. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

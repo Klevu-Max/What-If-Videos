@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to drive over stuff. He bolts four giant tires onto his lawn mower. Boom, he has a monster truck. He hits the ramp... and the mower folds in half. [sighs] Jacob. Come on, bro.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "MONSTER TRUCK?",
+     "color": "gold",
+     "word": "monster"
+    },
+    {
+     "text": "FOLDED",
+     "color": "red",
+     "word": "folds"
+    }
+   ]
+  },
+  {
+   "text": "So he welds a frame out of steel tubes around the engine and the seat. This is a tube chassis. It's strong and light.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "TUBE CHASSIS",
+     "color": "gold",
+     "word": "chassis"
+    }
+   ]
+  },
+  {
+   "text": "But when he lands a jump, the truck slams down and bounces him out of the seat. That's an L.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "NO SUSPENSION",
+     "color": "red",
+     "word": "slams"
+    }
+   ]
+  },
+  {
+   "text": "So he adds long shock absorbers filled with nitrogen gas. These are nitrogen shocks. They soak up the landing.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "NITROGEN SHOCKS",
+     "color": "gold",
+     "word": "nitrogen"
+    }
+   ]
+  },
+  {
+   "text": "But the little mower engine can't turn the giant tires. They don't even move.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "TOO WEAK",
+     "color": "red",
+     "word": "can't"
+    }
+   ]
+  },
+  {
+   "text": "So he puts small gears inside each wheel hub. These are planetary hubs. They trade speed for turning force.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "PLANETARY HUBS",
+     "color": "gold",
+     "word": "planetary"
+    }
+   ]
+  },
+  {
+   "text": "Now it moves. Slowly. It's giving shopping cart.",
+   "hold": 0.3,
+   "labels": [
+    {
+     "text": "SLOW",
+     "color": "red",
+     "word": "Slowly"
+    }
+   ]
+  },
+  {
+   "text": "So he drops in a big V8 engine with a supercharger on top. A supercharger is a pump that crams extra air into the engine.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "SUPERCHARGER",
+     "color": "gold",
+     "word": "supercharger"
+    }
+   ]
+  },
+  {
+   "text": "But the truck is so long, it can't turn in the yard, and it plows through the fence.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "CAN'T TURN",
+     "color": "red",
+     "word": "plows"
+    }
+   ]
+  },
+  {
+   "text": "So he makes the back wheels steer too. This is four-wheel steering. Now it turns in a tight circle.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "FOUR-WHEEL STEERING",
+     "color": "gold",
+     "word": "four-wheel"
+    }
+   ]
+  },
+  {
+   "text": "But on the next jump it lands on its side and rolls over. Bro thought he cooked.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "ROLLOVER",
+     "color": "red",
+     "word": "rolls"
+    }
+   ]
+  },
+  {
+   "text": "So he welds a steel cage around the seat. This is a roll cage. It protects the driver if the truck flips.",
+   "hold": 0.4,
+   "labels": [
+    {
+     "text": "ROLL CAGE",
+     "color": "gold",
+     "word": "cage"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He snaps a fiberglass body on top and jumps the neighbor's pool. Mostly. [chuckles] Great job, Jacob. You built a monster truck. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

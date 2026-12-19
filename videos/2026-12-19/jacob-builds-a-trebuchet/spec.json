@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to throw a pumpkin over the fence. He puts a plank on a log and jumps on one end. Boom, he has a catapult. The pumpkin flops off... and rolls onto his foot. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "CATAPULT?",
+     "color": "gold",
+     "word": "catapult"
+    },
+    {
+     "text": "ONTO HIS FOOT",
+     "color": "red",
+     "word": "foot"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a tall wooden frame with an axle on top and hangs a long beam on it. This is the pivot.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "PIVOT",
+     "color": "gold",
+     "word": "pivot"
+    }
+   ]
+  },
+  {
+   "text": "But he has to yank the short end down by hand, and the beam barely moves.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "BARELY MOVES",
+     "color": "red",
+     "word": "barely"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs a heavy box of rocks on the short end. This is the counterweight. Gravity pulls it down and the long end whips up.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "COUNTERWEIGHT",
+     "color": "gold",
+     "word": "counterweight"
+    }
+   ]
+  },
+  {
+   "text": "But the second he lets go of the beam, it fires. Right past his face. That's an L.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "FIRES EARLY",
+     "color": "red",
+     "word": "fires"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a hook and a pin that hold the beam down until he pulls a rope. This is the trigger.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "TRIGGER",
+     "color": "gold",
+     "word": "trigger"
+    }
+   ]
+  },
+  {
+   "text": "But the pumpkin just pops straight up and lands on the frame. Bro thought he cooked.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "STRAIGHT UP",
+     "color": "red",
+     "word": "straight"
+    }
+   ]
+  },
+  {
+   "text": "So he ties a rope pouch to the tip of the beam. This is a sling. It makes the arm longer, so the pumpkin whips faster.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "SLING",
+     "color": "gold",
+     "word": "sling"
+    }
+   ]
+  },
+  {
+   "text": "But the sling drags in the grass and gets tangled. It's giving jump rope.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "TANGLED",
+     "color": "red",
+     "word": "tangled"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a smooth wooden trough under the beam. This is the guide chute. The sling slides along it.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "GUIDE CHUTE",
+     "color": "gold",
+     "word": "guide"
+    }
+   ]
+  },
+  {
+   "text": "But the heavy box swings in an arc, and the whole frame rocks back and forth.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "ROCKING",
+     "color": "red",
+     "word": "rocks"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs the box on a hinge, so it drops straight down. This is a hinged counterweight. More energy goes into the throw.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "HINGED COUNTERWEIGHT",
+     "color": "gold",
+     "word": "hinged"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] The pumpkin flies over the fence... and into the neighbor's pool. [chuckles] Great job, Jacob. You built a trebuchet. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}
