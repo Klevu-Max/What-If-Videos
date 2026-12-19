@@ -130,7 +130,14 @@ def external(spec, beats):
         for j, n in enumerate(counts):
             i += n
             if holds[j] <= 0 or i >= len(ws): continue
-            cut = (ws[i - 1]["end"] + ws[i]["start"]) / 2; ci = int((cut - shift) * SR)   # ws times already include earlier holds; a[] does not
+            # splice the silence into the real pause between the two words: TTS word timings often end early (sentence-final words
+            # run on), so search the actual audio from late in the last word to just after the next word's start for the quietest 30 ms
+            ta, tb = ws[i - 1]["end"] - shift, ws[i]["start"] - shift   # ws times already include earlier holds; a[] does not
+            lo, hi = int(max(0, ta - .05) * SR), int(min(len(a) / SR, max(tb, ta) + .45) * SR); hop, win = int(.01 * SR), int(.03 * SR)
+            best, ci = None, int((ta + tb) / 2 * SR)
+            for k in range(lo, max(lo + 1, hi - win), hop):
+                e = float(np.sqrt(np.mean(a[k:k + win] ** 2)))
+                if best is None or e < best - 1e-6: best, ci = e, k + win // 2
             segs.append(a[prev:ci]); segs.append(np.zeros(int(holds[j] * SR))); prev = ci; shift += holds[j]
             for w in ws[i:]: w["start"] += holds[j]; w["end"] += holds[j]
         segs.append(a[prev:]); a = np.concatenate(segs)
@@ -340,6 +347,19 @@ def main():
     m = min(len(bed), len(voice))
     duck = 1 - depth * np.convolve((np.abs(voice[:m]) > 0.02).astype(float), np.ones(4800) / 4800, "same")
     mix = bed[:m] * duck * gain + voice[:m]
+    # sound effects: spec "sfx": [{"file": "sfx/knock.mp3", "beat": 1, "word": "Every", "at": -2.7, "gain": .8}] -> the file starts at
+    # that word's time in that beat (after holds) plus "at" seconds (or at beat start + "at" without "word"); paths relative to the spec
+    for fx in spec.get("sfx", []):
+        b = beats[fx["beat"]]; t0 = b["t0"]
+        if fx.get("word"):
+            hits = [w[1] for w in b.get("words", []) if _tok(w[0]).lower() == _tok(fx["word"]).lower()]
+            if not hits: raise SystemExit(f"sfx word not found in beat {fx['beat']}: {fx['word']}")
+            t0 = hits[fx.get("nth", 0)]
+        t0 += float(fx.get("at", 0))
+        fa, fsr = sf.read(os.path.join(os.path.dirname(os.path.abspath(SPEC)), fx["file"]), always_2d=True); fa = fa.mean(1)
+        if fsr != SR: fa = resample_poly(fa, SR, fsr)
+        i0 = int(max(0, t0) * SR); fa = fa / (np.abs(fa).max() or 1) * float(fx.get("gain", .7))
+        mix[i0:i0 + len(fa)] += fa[: max(0, len(mix) - i0)]
     mix = mix[: int(T * SR)]
     mix /= max(1.0, np.abs(mix).max() / 0.97)
     wav = os.path.join(tmp, "a.wav"); sf.write(wav, np.stack([mix, mix], 1), SR)

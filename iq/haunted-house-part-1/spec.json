@@ -41,7 +41,7 @@
     },
     {
      "who": "N",
-     "text": "Knock. Knock. Knock. Every time the old heater clicks on. Old houses creak at night. Wood and pipes shrink as they cool down, and they pop. Ghost evidence: zero."
+     "text": "Every time the old heater clicks on. Old houses creak at night. Wood and pipes shrink as they cool down, and they pop. Ghost evidence: zero."
     }
    ],
    "hold": 0.7
@@ -148,5 +148,56 @@
  "narration": {
   "audio": "narration.mp3",
   "words": "words.json"
- }
+ },
+ "sfx": [
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 1,
+   "word": "Did",
+   "at": -1.0,
+   "gain": 0.55
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 1,
+   "word": "Every",
+   "at": -2.75,
+   "gain": 0.8
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 1,
+   "word": "Every",
+   "at": -1.87,
+   "gain": 0.8
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 1,
+   "word": "Every",
+   "at": -0.99,
+   "gain": 0.85
+  },
+  {
+   "file": "sfx/heater.mp3",
+   "beat": 1,
+   "word": "clicks",
+   "at": 0.0,
+   "gain": 0.45
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 1,
+   "word": "pop",
+   "at": -0.3,
+   "gain": 0.55
+  },
+  {
+   "file": "sfx/chirp.mp3",
+   "beat": 5,
+   "word": "chirping",
+   "at": 0.85,
+   "gain": 0.35
+  }
+ ]
 }

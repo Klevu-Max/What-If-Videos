@@ -26,6 +26,10 @@ never its story, characters or wording.
   eyes when the infinite IQ kicks in.
 - HUD (F.hud) on every shot: left "IQ: ∞" + story clock; right 3-4 game-like counters that change on the story's key words
   (a countdown, "CLUES", "X BELIEVES YOU %", "GHOST EVIDENCE 0"...). Counters pop when they change.
+- Anything a hand TOUCHES (rubbing the head, finger on the temple, hands beside the face, a hand on a door handle) uses
+  F.reach(side, point, w) with F.spot('headSide' | 'temple' | 'face' | 'chin' | ...) and F.rubAt for rubbing. Never fake contact
+  with an angle pose from F.P: those only approximate positions, so the hand ends up rubbing the air. F.P is for gestures (point,
+  wave, shrug, hips, cross). Check every contact moment in the stills, over 3 consecutive frames.
 - Sets are drawn with F.* shapes; give each a few moving details (candle flicker, pendulum, curtains, stars, particles) and night
   light (F.night + F.glow). Cards: F.card(title, lines), F.polaroid(..., drawFn, caption), F.sfx('KNOCK', ...), callout helpers in
   the pilot scene. Text on cards must read on a phone: titles ≥ 60 px, lines ≥ 44 px in panel space.
@@ -43,6 +47,15 @@ never its story, characters or wording.
    `"narration": {"audio": "narration.mp3", "words": "words.json"}` to spec.json.
    (The [align] re-timing fails on multi-voice audio and falls back to the ElevenLabs timings: that is expected and fine.)
 Credits: about 2,500 per video.
+
+## Sound effects (never narrate a sound)
+- Sounds in the story (knocks, footsteps, a click, a creak, an alarm chirp, a door, a splash) are REAL sound effects, never spoken
+  words like "Knock. Knock." Generate each once with creative_generate_in_flow (node_type "sfx", model eleven_text_to_sound_v3,
+  generations_count 1, model_parameters {duration_seconds, prompt_influence .6}), a single hit per file when it repeats, ~1-5 credits
+  each. Save to <folder>/sfx/*.mp3, find the hit onsets, and list them in spec "sfx":
+  [{"file": "sfx/knock.mp3", "beat": 1, "word": "Every", "at": -2.75, "gain": .8}] (start = that word's time in that beat + "at";
+  render2.py mixes them in). Time the picture to the same moments (F.sfx text pops, shakes, characters reacting).
+- Leave room in the script for the sound: the line before it ends, then the sound plays in the pause (or under a short line).
 
 ## Check and render
 - Stills first: `WHATIF_FRAMES=<20-30 frames, one every ~6 s> python3 engine/render2.py spec.json scene.js /tmp/.../s.mp4`, crop

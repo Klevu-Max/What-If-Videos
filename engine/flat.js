@@ -66,6 +66,24 @@
     pointL: [[96, 6], [8, 4]], shrug: [[50, -92], [50, -92]], scared: [[28, -148], [28, -148]], hold: [[8, 4], [16, -112]], holdL: [[16, -112], [8, 4]], wave: [[8, 4], [150, 18]],
     cross: [[22, -150], [22, -150]], open: [[40, 10], [40, 10]], present: [[8, 4], [62, -12]], head: [[8, 4], [130, -150]], fist: [[8, 4], [160, -20]], both: [[160, -10], [160, -10]] };
   F.mixPose = (a, b, u) => { u = F.ease(u); return [0, 1].map(i => [lp(a[i][0], b[i][0], u), lp(a[i][1], b[i][1], u)]); };
+  /* Contact poses: F.reach(side, [x, y], w) solves the arm (two-bone IK) so the HAND lands exactly on a point given in the character's
+     own units (feet at 0,0, height 1, y up is negative; head centre is at [0, -.8], head radius .165). side -1 = screen-left arm (A),
+     +1 = screen-right arm (B); w = the character's width factor (d.w). The elbow always bends outward/down like a real arm.
+     Points on the body: F.spot(name, side) -> 'headTop', 'headSide', 'temple', 'chin', 'mouth', 'cheek', 'chest', 'hip', 'face'. */
+  F.reach = (side, pt, w) => { w = w || 1; const L1 = .17, L2 = .16, sx = .145 * w * side, sy = -.585;
+    let dx = (pt[0] - sx) * side, dy = pt[1] - sy; let D = Math.hypot(dx, dy); const Dc = cl(D, Math.abs(L1 - L2) + .01, L1 + L2 - .002);
+    const base = Math.atan2(dx, dy), off = Math.acos(cl((L1 * L1 + Dc * Dc - L2 * L2) / (2 * L1 * Dc), -1, 1));
+    // two solutions (elbow on either side of the shoulder->hand line): keep the one with the elbow further OUT from the body
+    // (then lower), so forearms come up from the outside and never cross the face or chest
+    const sol = [base + off, base - off].map(a1 => { const ex = Math.sin(a1) * L1, ey = Math.cos(a1) * L1; return { a1, ex, ey, a2: Math.atan2(dx / D * Dc - ex, dy / D * Dc - ey) }; });
+    const q = sol[0].ex - sol[0].ey * .15 >= sol[1].ex - sol[1].ey * .15 ? sol[0] : sol[1];
+    let d2 = (q.a2 - q.a1) * 180 / Math.PI; d2 = ((d2 + 540) % 360) - 180;
+    return [q.a1 * 180 / Math.PI, d2]; };
+  F.spot = (name, side, t) => { const s = side || 1, hy = -.8, r = .165;
+    return ({ headTop: [s * r * .35, hy - r * .85], headSide: [s * r * .98, hy - r * .62], temple: [s * r * 1.0, hy - r * .12], chin: [s * r * .08, hy + r * .95],
+      mouth: [s * r * .12, hy + r * .55], cheek: [s * r * .7, hy + r * .35], face: [s * r * 1.08, hy + r * .25], chest: [s * .06, -.53], hip: [s * .16, -.34] })[name]; };
+  // a hand rubbing a spot: small circles around it (3 per second)
+  F.rubAt = (pt, t, amp) => { amp = amp == null ? .012 : amp; return [pt[0] + Math.cos(t * 19) * amp, pt[1] + Math.sin(t * 19) * amp * .7]; };
   const OL = '#1c1a22';
   F.char = function (d) {
     d = Object.assign({ skin: '#e6b08a', hair: '#3a2416', top: '#2f8f9d', bottom: '#3b4252', shoes: '#f1f1f1', eye: '#3b2a1a', style: 'short', h: 1, w: 1, seed: 1 }, d);
@@ -140,6 +158,8 @@
       if (d.hairFront) d.hairFront(hr, mood);
       if (d.glasses) { [-1, 1].forEach(s => { F.ell(s * hr * .36, -hr * .05, hr * .3, hr * .3); F.stroke(d.glasses, .008 * H); }); F.line(-hr * .07, -hr * .08, hr * .07, -hr * .08, d.glasses, .008 * H); }
       c.restore();
+      // a hand that touches the head (rubbing it, a finger on the temple, hands over the face) is drawn again IN FRONT of the head
+      [[hA, -1, ang[0], -shX], [hB, 1, ang[1], shX]].forEach(q => { if (Math.hypot(q[0][0] - hx, q[0][1] - hy) < hr * 1.3) arm(q[3], shY, q[2], q[1], H, sleeve, sleeve, d.skin); });
       if (st.hold) st.hold(P.handB, H);
       c.restore();
       return P; };

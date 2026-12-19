@@ -178,7 +178,7 @@ const SCENE = (() => {
   function tandyLab(w, h, t, ghostA) { c.fillStyle = '#c9b48f'; c.fillRect(0, 0, w, h); F.box(0, h * .72, w, h * .28, '#8a7458');
     F.box(w * .62, h * .1, w * .24, h * .2, '#6f6250', 6); const a = t * 30; for (let i = 0; i < 3; i++) { c.save(); c.translate(w * .74, h * .2); c.rotate(a + i * 2.09); F.ell(0, -h * .05, w * .02, h * .05); F.fill('#3d352b'); c.restore(); }
     F.box(w * .3, h * .55, w * .45, h * .05, '#5b4a36', 4); F.box(w * .34, h * .6, w * .04, h * .2, '#5b4a36'); F.box(w * .67, h * .6, w * .04, h * .2, '#5b4a36');
-    TANDY.draw({ x: w * .52, y: h * .92, s: h * .62, mood: 'scared', look: [-.8, 0], pose: F.P.scared, talk: 0 });
+    TANDY.draw({ x: w * .52, y: h * .92, s: h * .62, mood: 'scared', look: [-.8, 0], pose: FACE(1), talk: 0 });
     for (let i = 0; i < 3; i++) { const ph = (t * .8 + i / 3) % 1; F.ell(w * .47 + i * 16, h * .34 + ph * 40, 4, 7); c.globalAlpha = 1 - ph; F.fill('#7fc8ff'); c.globalAlpha = 1; }
     if (ghostA > 0) { c.save(); c.globalAlpha = ghostA * .55; F.poly([[w * .02, h * .9], [w * .05, h * .3], [w * .12, h * .22], [w * .19, h * .3], [w * .22, h * .9]]); F.fill('#e8ecf2'); F.ell(w * .1, h * .3, w * .055, h * .07); F.fill('#e8ecf2'); c.restore(); }
     c.fillStyle = 'rgba(120,80,30,.18)'; c.fillRect(0, 0, w, h); }
@@ -219,6 +219,10 @@ const SCENE = (() => {
 
   /* ---------------- helpers for people in shots ---------------- */
   const talk = (who) => F.talk(who, E.t);
+  const STEPS = () => [.13, .83, 1.41, 2.22].map(x => W(1, 'Did') - 1.0 + x);                       // footstep thuds (sfx/footsteps.mp3 onsets)
+  const TEMPLE = (w) => [F.P.down[0], F.reach(1, F.spot('temple', 1), w)];                      // finger on the temple: thinking
+  const FACE = (w) => [F.reach(-1, F.spot('face', -1), w), F.reach(1, F.spot('face', 1), w)];   // both hands up beside the face: scared
+  const RUB = (w) => [F.P.down[0], F.reach(1, F.rubAt(F.spot('headSide', 1), E.t), w)];          // hand rubbing the side of the head
   const after = (bi, w, d) => cl((E.t - W(bi, w)) / (d || .5), 0, 1);
   const poseAt = (bi, w, from, to, d) => F.mixPose(from, to, after(bi, w, d || .45));
   const you = (x, y, s, o) => YOU.draw(Object.assign({ x, y, s, talk: 0, mood: 'calm', look: [0, 0] }, o));
@@ -231,15 +235,16 @@ const SCENE = (() => {
       // Her parents got it cheap. Suspiciously cheap.
       (E, u, s) => { exterior(E.t, { cam: () => F.cam(640, 520, 1.1), after: () => {} }); dim(.45); F.polaroid(960, 500, 760, 520, -3, (w, h) => soldSign(w, h, E.t - W(0, 'Suspiciously')), 'SOLD... FOR CHEAP', F.ss(0, .35, s)); hud(1); },
       // And you have infinite IQ.
-      (E, u, s) => { living(E.t, { cam: () => F.camMove([1000, 560, 1.9], [1000, 545, 2.05], u), after: () => { you(1000, 1080, 560, { mood: 'focus', pose: poseAt(0, 'infinite', F.P.down, F.P.chin), glint: after(0, 'infinite', .4), look: [.3, -.2] }); } }); hud(1); }
+      (E, u, s) => { living(E.t, { cam: () => F.camMove([1000, 560, 1.9], [1000, 545, 2.05], u), after: () => { const up = E.t > STEPS()[0]; you(1000, 1080, 560, { mood: up ? 'shock' : 'focus', pose: F.mixPose(F.P.down, TEMPLE(1), after(0, 'infinite', .6)), glint: after(0, 'infinite', .4), look: up ? [-.2, -1] : [.3, -.2] }); } }); hud(1); }
     ],
-    [ // 1 Did you hear that? Someone's walking upstairs.
-      (E, u, s) => { living(E.t, { cam: () => F.camMove([820, 600, 1.15], [760, 580, 1.25], u), after: () => { maya(620, 1010, 470, { mood: 'scared', look: [-.6, -.8], pose: F.P.scared, tilt: -4 }); you(960, 1010, 480, { mood: 'calm', look: [-.6, -.3] }); },
-        late: () => { const k = Math.floor(s * 2.2) % 2; if (s > .6) F.sfx('thud', 300 + (s * 60) % 120, 420, (s * 2.2) % 1 * .9, '#e8ecf2', -10); } }); hud(1); },
-      // Knock. Knock. Knock. Every time the old heater clicks on.
-      (E, u, s) => { const ks = ['Knock', 'Knock', 'Knock'].map((w, i) => W(1, w, i)), age = Math.min(...ks.map(k => E.t - k).filter(a => a >= 0).concat([9]));
-        living(E.t, { rad: age, cam: () => { F.cam(1640, 620, 2.2); F.shake(age < .2 ? 3 : 0, E.t); },
-          late: () => { ks.forEach((k, i) => F.sfx('KNOCK', 1500 + i * 120, 560 - i * 50, E.t - k, '#ffd21f', -8 + i * 8)); const cl0 = E.t - W(1, 'clicks'); if (cl0 > 0) F.sfx('click', 1790, 650, cl0, '#fff', 6); } }); hud(1); },
+    [ // 1 Did you hear that? Someone's walking upstairs.  (footstep thuds through the ceiling, then three knocks on the radiator: real SFX, see spec "sfx")
+      (E, u, s) => { const k0 = W(1, 'Every') - 2.75, kt = [k0, k0 + .88, k0 + 1.76], age = Math.min(...kt.map(k => E.t - k).filter(a => a >= 0).concat([9])), pan = F.ease(cl((E.t - (k0 - .7)) / .65, 0, 1));
+        living(E.t, { rad: age, cam: () => { F.cam(lp(800, 1640, pan), lp(595, 620, pan), lp(1.2, 2.2, pan)); F.shake(age < .2 ? 3 : 0, E.t); }, after: () => {
+            maya(620, 1010, 470, { mood: 'scared', look: [-.6, -.8], pose: F.mixPose(F.P.down, FACE(.95), F.ss(0, .5, s)) }); you(960, 1010, 480, { mood: 'focus', look: pan > .1 ? [1, 0] : [-.6, -.6] }); },
+          late: () => { STEPS().forEach((st, i) => F.sfx('thud', 330 + i * 70, 380 - i * 40, (E.t - st) * 1.2, '#e8ecf2', -10 + i * 6)); kt.forEach((k, i) => F.sfx('KNOCK', 1500 + i * 120, 560 - i * 50, E.t - k, '#ffd21f', -8 + i * 8)); } }); hud(1); },
+      // Every time the old heater clicks on.
+      (E, u, s) => { living(E.t, { rad: E.t - W(1, 'clicks') - .05, cam: () => F.camMove([1640, 620, 2.2], [1660, 630, 2.35], u),
+          late: () => { const cl0 = E.t - W(1, 'clicks'); if (cl0 > 0) F.sfx('click', 1790, 650, cl0, '#fff', 6); } }); hud(1); },
       // Old houses creak at night. Wood and pipes shrink as they cool down, and they pop. Ghost evidence: zero.
       (E, u, s) => { living(E.t, { cam: () => F.camMove([600, 420, 1.2], [560, 400, 1.3], u) }); dim(.5);
         F.card(960, 520, 1040, 'OLD HOUSES AT NIGHT', ['air cools \u2192 wood and pipes shrink', 'shrinking joints slip \u2192 POP', 'not footsteps'], F.ss(0, .5, s), {});
@@ -255,7 +260,7 @@ const SCENE = (() => {
         after: () => { you(1420, 1220, 780, { mood: 'focus', look: [-.9, .1], glint: after(2, 'shivering', .4) }); } }); hud(1); }
     ],
     [ // 3 I keep seeing a gray shape, in the corner of my eye. It feels like someone's watching us.
-      (E, u, s) => { const look = E.t > W(3, 'corner') && E.t < W(3, 'It') ? -1 : 0; living(E.t, { cam: () => F.cam(620, 620, 1.75), after: () => { maya(700, 1060, 560, { mood: 'scared', look: [look, -.1], pose: F.P.scared, tilt: look * 6 }); },
+      (E, u, s) => { const look = E.t > W(3, 'corner') && E.t < W(3, 'It') ? -1 : 0; living(E.t, { cam: () => F.cam(620, 620, 1.75), after: () => { maya(700, 1060, 560, { mood: 'scared', look: [look, -.1], pose: FACE(.95), tilt: look * 6 }); },
         late: () => { const a = (1 - ss(-.2, .3, look === -1 ? 1 : 0)) * (.35 + .1 * Math.sin(E.t * 3)); c.save(); F.screen(); c.globalAlpha = a; F.poly([[40, 1080], [70, 420], [140, 330], [210, 420], [240, 1080]]); F.fill('#d8dde6'); c.restore(); } }); hud(1); },
       // In the nineteen eighties, an engineer named Vic Tandy felt the exact same thing in his lab. Cold sweat. Something in the room. A gray shape at the edge of his vision.
       (E, u, s) => { living(E.t, { cam: () => F.cam(960, 540, 1.05) }); dim(.6); F.polaroid(960, 480, 900, 560, -2, (w, h) => tandyLab(w, h, E.t, after(3, 'gray', .6)), '1980s \u2022 VIC TANDY\'S LAB', F.ss(0, .35, s)); hud(.6); },
@@ -267,8 +272,8 @@ const SCENE = (() => {
     ],
     [ // 4 So somewhere in this house, a machine is humming. Then Maya rubs her head. My whole family's had headaches since we moved in.
       (E, u, s) => { living(E.t, { hum: after(4, 'machine', .8), cam: () => F.camMove([980, 600, 1.1], [900, 610, 1.2], u), after: () => {
-          you(1080, 1020, 470, { mood: E.t < W(4, 'Maya') ? 'focus' : 'calm', pose: E.t < W(4, 'Maya') ? F.P.chin : F.P.down, look: E.t < W(4, 'Maya') ? [.8, .2] : [-.8, 0], glint: E.t < W(4, 'Maya') ? .8 : 0 });
-          maya(640, 1020, 470, { mood: 'tired', pose: poseAt(4, 'rubs', F.P.down, F.P.head, .5), tilt: after(4, 'rubs') * 8 }); } }); hud(1); },
+          you(1080, 1020, 470, { mood: E.t < W(4, 'Maya') ? 'focus' : 'calm', pose: E.t < W(4, 'Maya') ? TEMPLE(1) : F.mixPose(TEMPLE(1), F.P.down, after(4, 'Maya', .5)), look: E.t < W(4, 'Maya') ? [.8, .2] : [-.8, 0], glint: E.t < W(4, 'Maya') ? .8 : 0 });
+          maya(640, 1020, 470, { mood: 'tired', pose: F.mixPose(F.P.down, RUB(.95), after(4, 'rubs', .6)), tilt: after(4, 'rubs') * 8 }); } }); hud(1); },
       // Your IQ jumps to the worst possible answer.
       (E, u, s) => { living(E.t, { cam: () => F.camMove([1000, 560, 2.0], [1000, 550, 2.2], u), after: () => { you(1000, 1080, 560, { mood: 'shock', look: [0, 0], glint: 1 }); },
         late: () => { F.screen(); c.fillStyle = `rgba(200,30,30,${.18 + .08 * Math.sin(E.t * 12)})`; c.fillRect(0, 0, 1920, 1080); } }); hud(1); },
@@ -306,7 +311,7 @@ const SCENE = (() => {
           crane(1040, 905, 330, { mood: E.t > W(6, 'buy') ? 'sly' : 'happy', pose: E.t > W(6, 'history') ? F.P.present : F.P.down, look: [-.5, .1] }); } }); hud(1); }
     ],
     [ // 7 With infinite IQ, it takes you four seconds.
-      (E, u, s) => { exterior(E.t, { lit: [1, 1, 1, 1, 1, 1], cam: () => F.camMove([760, 540, 2.3], [760, 530, 2.5], u), after: () => { you(760, 905, 300, { mood: 'focus', look: [.8, 0], glint: 1, pose: F.P.chin }); } });
+      (E, u, s) => { exterior(E.t, { lit: [1, 1, 1, 1, 1, 1], cam: () => F.camMove([760, 600, 2.3], [760, 590, 2.5], u), after: () => { you(760, 905, 300, { mood: 'focus', look: [.8, 0], glint: 1, pose: F.mixPose(F.P.down, TEMPLE(1), F.ss(0, .6, s)) }); } });
         F.screen(); const k = 4 - Math.floor(cl(E.t - W(7, 'four') + .2, 0, 3.9)); F.box(1500, 240, 220, 120, 'rgba(14,20,36,.9)', 24); F.text(`0:0${k}`, 1610, 300, 60, '#5ff2ff', { weight: 900 }); hud(1); },
       // He's in a bathrobe, like he just woke up. But his hair is perfect, his shoes are laced, and there's gray dust on both knees. Basement dust.
       (E, u, s) => { exterior(E.t, { lit: [1, 1, 1, 1, 1, 1], cam: () => F.cam(1040, 700, 1.5), after: () => { crane(1040, 905, 330, { mood: 'happy', look: [-.4, 0], pose: F.P.cross }); },
@@ -326,6 +331,6 @@ const SCENE = (() => {
       (E, u, s) => { basement(E.t, u); F.screen(); const k = after(8, 'Part', .4); c.globalAlpha = k; F.text('PART 2', 960, 700, 130, '#4CF05A', { weight: 900, stroke: '#0b0b0b', sw: 18 }); c.globalAlpha = 1; hud(.8); }
     ],
   ];
-  const cuts = [['Her', 'And'], ['Knock', 'Old'], ['candle', 'But'], ['nineteen', 'cause'], ['Your', 'About', 'ghost'], ['chirp', 'wake'], ['neighbor', 'Everything'], ["He's", 'hasn\'t'], ['Goodnight', 'Part']];
+  const cuts = [['Her', 'And'], ['Every', 'houses'], ['candle', 'But'], ['nineteen', 'cause'], ['Your', 'About', 'ghost'], ['chirp', 'wake'], ['neighbor', 'Everything'], ["He's", 'hasn\'t'], ['Goodnight', 'Part']];
   return { flat: true, setup, beats, cuts };
 })();
