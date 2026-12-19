@@ -3,3 +3,5 @@ videos/**/render.log
 videos/**/*.mp4
 __pycache__/
 *.pyc
+iq/**/render.log
+iq/**/*.mp4
