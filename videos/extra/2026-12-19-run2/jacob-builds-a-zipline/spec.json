@@ -1,0 +1,157 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to fly over the neighbor's pool. He ties a clothesline from his window to the neighbor's fence and hangs on a coat hanger. Boom, he has a zipline. [pause] The line stretches... sags... and drops him in the grass. [sighs] Jacob. Come on, bro.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "ZIPLINE?",
+     "color": "gold",
+     "word": "zipline"
+    },
+    {
+     "text": "SAG",
+     "color": "red",
+     "word": "sags"
+    }
+   ]
+  },
+  {
+   "text": "So he swaps the line for a steel cable, twisted from lots of thin strands. This is wire rope.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "WIRE ROPE",
+     "color": "gold",
+     "word": "wire"
+    }
+   ]
+  },
+  {
+   "text": "But when he pulls it tight, the fence post rips right out. That's an L.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "RIPPED OUT",
+     "color": "red",
+     "word": "rips"
+    }
+   ]
+  },
+  {
+   "text": "So he sets two tall posts deep in concrete. These are anchors. But he cranks the cable dead straight, and the posts start to bend.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "ANCHORS",
+     "color": "gold",
+     "word": "anchors"
+    },
+    {
+     "text": "TOO TIGHT",
+     "color": "red",
+     "word": "bend"
+    }
+   ]
+  },
+  {
+   "text": "So he lets it hang a little lower in the middle. This is called sag. A small dip takes a huge pull off the posts.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "SAG",
+     "color": "gold",
+     "word": "sag"
+    }
+   ]
+  },
+  {
+   "text": "But the coat hanger grinds on the steel. So he builds a frame with two grooved wheels that roll along. This is a trolley.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "GRINDING",
+     "color": "red",
+     "word": "grinds"
+    },
+    {
+     "text": "TROLLEY",
+     "color": "gold",
+     "word": "trolley"
+    }
+   ]
+  },
+  {
+   "text": "But halfway, his arms give out, and he drops into the neighbor's pool. [chuckles] Bro thought he cooked.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "ARMS GAVE OUT",
+     "color": "red",
+     "word": "arms"
+    }
+   ]
+  },
+  {
+   "text": "So he wears a seat harness, clipped to the trolley with two straps. These are lanyards. But at the end, he slams into the post.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "HARNESS + LANYARDS",
+     "color": "gold",
+     "word": "lanyards"
+    },
+    {
+     "text": "NO BRAKE",
+     "color": "red",
+     "word": "slams"
+    }
+   ]
+  },
+  {
+   "text": "So he puts a big coil on the cable near the end. This is a spring brake. It squeezes and soaks up his speed. But he's way too fast for it.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "SPRING BRAKE",
+     "color": "gold",
+     "word": "spring"
+    },
+    {
+     "text": "TOO FAST",
+     "color": "red",
+     "word": "fast"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a magnetic brake. Magnets slow a metal fin without touching it, and the faster he goes, the harder it brakes.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "MAGNETIC BRAKE",
+     "color": "gold",
+     "word": "magnetic"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He glides in, slow and smooth, right onto a landing platform. Great job, Jacob. You built a zipline. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

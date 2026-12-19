@@ -1,0 +1,173 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to jump a dirt ramp. He tapes four tractor tires onto a wagon. Boom, he has a monster truck. [pause] Down the ramp... the axles snap, and a tire bounces into the neighbor's pool. [sighs] Jacob. Come on, bro.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "MONSTER TRUCK?",
+     "color": "gold",
+     "word": "monster"
+    },
+    {
+     "text": "SNAP",
+     "color": "red",
+     "word": "snap"
+    }
+   ]
+  },
+  {
+   "text": "So he welds a frame of steel tubes and bolts on two thick axles. This is a tubular chassis. But there's no engine. It's giving heavy sculpture.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "TUBULAR CHASSIS",
+     "color": "gold",
+     "word": "tubular"
+    },
+    {
+     "text": "NO ENGINE",
+     "color": "red",
+     "word": "engine"
+    }
+   ]
+  },
+  {
+   "text": "So he drops in an engine and a seat, with shafts out to both axles. These are driveshafts. But the tires are so heavy, the engine stalls.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "DRIVESHAFTS",
+     "color": "gold",
+     "word": "driveshafts"
+    },
+    {
+     "text": "STALL",
+     "color": "red",
+     "word": "stalls"
+    }
+   ]
+  },
+  {
+   "text": "So he puts small gears inside each wheel. These are planetary hubs. The wheels turn slower, but with way more force.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "PLANETARY HUBS",
+     "color": "gold",
+     "word": "planetary"
+    }
+   ]
+  },
+  {
+   "text": "But off the ramp, it lands like a brick and bounces Jacob out of his seat. That's an L.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "NO SUSPENSION",
+     "color": "red",
+     "word": "brick"
+    }
+   ]
+  },
+  {
+   "text": "So he adds eight huge shocks, filled with gas over oil. These are nitrogen shocks. But now the axles slide all over.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "NITROGEN SHOCKS",
+     "color": "gold",
+     "word": "nitrogen"
+    },
+    {
+     "text": "AXLES SLIDE",
+     "color": "red",
+     "word": "slide"
+    }
+   ]
+  },
+  {
+   "text": "So he adds four bars from each axle to the frame. This is a four link suspension.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "FOUR-LINK SUSPENSION",
+     "color": "gold",
+     "word": "link"
+    }
+   ]
+  },
+  {
+   "text": "But on the next jump, the truck flips onto its roof. Bro thought he cooked.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "ROLLOVER",
+     "color": "red",
+     "word": "flips"
+    }
+   ]
+  },
+  {
+   "text": "So he welds tubes around the seat. This is a roll cage. But mud flies into his face.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "ROLL CAGE",
+     "color": "gold",
+     "word": "cage"
+    },
+    {
+     "text": "MUD",
+     "color": "red",
+     "word": "mud"
+    }
+   ]
+  },
+  {
+   "text": "So he drops on a light fiberglass body. But the throttle sticks, and it's heading for the fence.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "FIBERGLASS BODY",
+     "color": "gold",
+     "word": "fiberglass"
+    },
+    {
+     "text": "RUNAWAY",
+     "color": "red",
+     "word": "throttle"
+    }
+   ]
+  },
+  {
+   "text": "So the neighbor gets a remote. This is a remote ignition interrupter.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "REMOTE IGNITION INTERRUPTER",
+     "color": "gold",
+     "word": "ignition"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] It stops one inch from the fence. [chuckles] Great job, Jacob. You built a monster truck. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}
