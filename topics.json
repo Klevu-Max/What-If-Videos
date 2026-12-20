@@ -96,7 +96,10 @@
   "castle",
   "monster truck",
   "trebuchet",
-  "water tower"
+  "water tower",
+  "bike",
+  "ice rink",
+  "drone"
  ],
  "build_requests": []
 }

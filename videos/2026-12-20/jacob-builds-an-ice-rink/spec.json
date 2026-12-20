@@ -1,0 +1,137 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to go skating in his backyard. He sprays the lawn with a garden hose. Boom, he has an ice rink. He runs and jumps on... and slides face first into the mud. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "ICE RINK?",
+     "color": "gold",
+     "word": "rink"
+    },
+    {
+     "text": "MUD",
+     "color": "red",
+     "word": "mud"
+    }
+   ]
+  },
+  {
+   "text": "So he lays wooden boards in a big rectangle and stakes them down. These are the rink boards. They hold everything in.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "RINK BOARDS",
+     "color": "gold",
+     "word": "These"
+    }
+   ]
+  },
+  {
+   "text": "But the water just runs out under the boards and soaks the grass.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "LEAKING",
+     "color": "red",
+     "word": "runs"
+    }
+   ]
+  },
+  {
+   "text": "So he spreads a giant white plastic sheet over the frame. This is the liner. It holds the water like a huge shallow pool.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "LINER",
+     "color": "gold",
+     "word": "liner"
+    }
+   ]
+  },
+  {
+   "text": "But all that water is heavy, and the boards lean out. Lowkey a waterfall.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "BOARDS LEANING",
+     "color": "red",
+     "word": "lean"
+    }
+   ]
+  },
+  {
+   "text": "So he braces every board from behind with angled supports. These are rink brackets.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "RINK BRACKETS",
+     "color": "gold",
+     "word": "brackets"
+    }
+   ]
+  },
+  {
+   "text": "But it's sunny out. The water never freezes. That's an L.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "NOT FREEZING",
+     "color": "red",
+     "word": "freezes"
+    }
+   ]
+  },
+  {
+   "text": "So he lays loops of tubing in the water and hooks them to a cold machine. This is a chiller. It pumps super cold glycol through the tubes, and the water freezes solid.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "CHILLER",
+     "color": "gold",
+     "word": "chiller"
+    }
+   ]
+  },
+  {
+   "text": "But after one skate, the ice is full of scratches and bumps. He trips. Bro thought he cooked.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "BUMPY ICE",
+     "color": "red",
+     "word": "scratches"
+    }
+   ]
+  },
+  {
+   "text": "So he builds a cart that shaves off the top and spreads a thin layer of water with a towel. This is an ice resurfacer. The water freezes into a smooth new surface.",
+   "hold": 0.9,
+   "labels": [
+    {
+     "text": "ICE RESURFACER",
+     "color": "gold",
+     "word": "resurfacer"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He takes one perfect shot... and the puck flies right into the neighbor's pool. [chuckles] Great job, Jacob. You built an ice rink. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

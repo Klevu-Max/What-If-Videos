@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants a camera in the sky. He bolts one big propeller and a motor onto a box. Boom, he has a drone. It lifts off... and the whole box spins like a top. It crashes. [sighs] Jacob. Come on, bro.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "DRONE?",
+     "color": "gold",
+     "word": "drone"
+    },
+    {
+     "text": "SPINNING",
+     "color": "red",
+     "word": "spins"
+    }
+   ]
+  },
+  {
+   "text": "So he puts four propellers on four arms. Two spin one way, two spin the other way. This is a quadcopter. The opposite spins cancel out the twist.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "QUADCOPTER",
+     "color": "gold",
+     "word": "quadcopter"
+    }
+   ]
+  },
+  {
+   "text": "But it won't take off. He's powering it with a car battery. That's an L.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "TOO HEAVY",
+     "color": "red",
+     "word": "car"
+    }
+   ]
+  },
+  {
+   "text": "So he swaps it for a flat pack of light cells. This is a lithium polymer battery. Lots of power, not much weight.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "LIPO BATTERY",
+     "color": "gold",
+     "word": "lithium"
+    }
+   ]
+  },
+  {
+   "text": "But the old motors buzz, get hot, and barely keep up.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "OVERHEATING",
+     "color": "red",
+     "word": "hot"
+    }
+   ]
+  },
+  {
+   "text": "So he fits magnet motors with no brushes inside. These are brushless motors.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "BRUSHLESS MOTORS",
+     "color": "gold",
+     "word": "brushless"
+    }
+   ]
+  },
+  {
+   "text": "But one gust of wind tips it over, and it flips into the bushes.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "FLIPPED",
+     "color": "red",
+     "word": "flips"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a tiny computer with a gyroscope that feels every tilt. This is the flight controller. It changes each motor's speed to stay level.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "FLIGHT CONTROLLER",
+     "color": "gold",
+     "word": "flight"
+    }
+   ]
+  },
+  {
+   "text": "But the camera shakes so much, the video is useless. It's giving earthquake.",
+   "hold": 0.5,
+   "labels": [
+    {
+     "text": "SHAKY VIDEO",
+     "color": "red",
+     "word": "shakes"
+    }
+   ]
+  },
+  {
+   "text": "So he hangs the camera on a mount with tiny motors that keep it steady. This is a gimbal. The drone tilts, but the camera stays still.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "GIMBAL",
+     "color": "gold",
+     "word": "gimbal"
+    }
+   ]
+  },
+  {
+   "text": "But it flies behind the house, and he has no idea where it is. Bro thought he cooked.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "LOST",
+     "color": "red",
+     "word": "idea"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a satellite receiver. This is GPS. Now the drone knows where it is and can fly home.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "GPS",
+     "color": "gold",
+     "word": "GPS"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] It flies perfectly over the fence... and lands right in the neighbor's pool. [chuckles] Great job, Jacob. You built a drone. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "style": "build",
+ "follow_at": 0.55,
+ "music_file": "../../../music/playful_pizzicato.mp3",
+ "music_gain": 0.4,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "beats": [
+  {
+   "text": "[casually] Your friend Jacob wants to ride to the store. He bolts two wheels under a wooden plank and sits on it. Boom, he has a bike. He pushes off... and rolls straight into the fence. [sighs] Jacob. Come on, bro.",
+   "hold": 1.0,
+   "labels": [
+    {
+     "text": "BIKE?",
+     "color": "gold",
+     "word": "bike"
+    },
+    {
+     "text": "NO STEERING",
+     "color": "red",
+     "word": "straight"
+    }
+   ]
+  },
+  {
+   "text": "So he puts the front wheel in a metal arm that turns, with a handlebar on top. This is the fork. Now he can steer.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "FORK",
+     "color": "gold",
+     "word": "fork"
+    }
+   ]
+  },
+  {
+   "text": "But the plank sags in the middle and scrapes the ground.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "SAGS",
+     "color": "red",
+     "word": "sags"
+    }
+   ]
+  },
+  {
+   "text": "So he swaps the plank for steel tubes in two triangles. This is a diamond frame. Triangles don't bend easily.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "DIAMOND FRAME",
+     "color": "gold",
+     "word": "diamond"
+    }
+   ]
+  },
+  {
+   "text": "But he still has to push with his feet. Lowkey just walking.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "FOOT POWERED",
+     "color": "red",
+     "word": "push"
+    }
+   ]
+  },
+  {
+   "text": "So he adds pedals, a gear, and a chain to the back wheel. This is the chain drive. It carries his leg power to the wheel.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "CHAIN DRIVE",
+     "color": "gold",
+     "word": "drive"
+    }
+   ]
+  },
+  {
+   "text": "But when he stops pedaling, the pedals keep spinning and smack his legs.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "PEDALS SPIN",
+     "color": "red",
+     "word": "smack"
+    }
+   ]
+  },
+  {
+   "text": "So he puts a ratchet in the back hub. This is a freewheel. Now he can coast while his feet rest.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "FREEWHEEL",
+     "color": "gold",
+     "word": "freewheel"
+    }
+   ]
+  },
+  {
+   "text": "But when he goes fast, his legs spin like a blender. It's giving hamster wheel.",
+   "hold": 0.6,
+   "labels": [
+    {
+     "text": "LEGS MAXED OUT",
+     "color": "red",
+     "word": "blender"
+    }
+   ]
+  },
+  {
+   "text": "So he adds a stack of gears on the back wheel and an arm that moves the chain. This is a derailleur. A smaller back gear means more speed per pedal turn.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "DERAILLEUR",
+     "color": "gold",
+     "word": "derailleur"
+    }
+   ]
+  },
+  {
+   "text": "But now he's so fast, he can't stop. Bro thought he cooked.",
+   "hold": 0.7,
+   "labels": [
+    {
+     "text": "NO BRAKES",
+     "color": "red",
+     "word": "stop"
+    }
+   ]
+  },
+  {
+   "text": "So he adds hand levers and rubber pads that squeeze the wheel rims. These are rim brakes. Friction slows the wheels down.",
+   "hold": 0.8,
+   "labels": [
+    {
+     "text": "RIM BRAKES",
+     "color": "gold",
+     "word": "brakes"
+    }
+   ]
+  },
+  {
+   "text": "[dryly] He stops perfectly, right at the edge of the neighbor's pool... and tips in. [chuckles] Great job, Jacob. You built a bike. What should he build next?",
+   "labels": [
+    {
+     "text": "SEND THIS TO JACOB",
+     "color": "gold",
+     "word": "built"
+    }
+   ]
+  }
+ ]
+}
