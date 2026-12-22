@@ -7,7 +7,8 @@
    shot(E, u, s) gets u = 0..1 progress through the shot and s = seconds since the shot started;
    it positions the camera and animates objects, and may return {label, labelSub} to show a big
    counter under the stamp.                                                                    */
-const W = 1080, H = 1920;
+const LAND = !!(window.TL && TL.landscape);   // spec "landscape": true -> 1920x1080 frames (iq full videos); default vertical 1080x1920
+const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
 const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 R.setPixelRatio(1); R.setSize(W, H);
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -32,7 +33,7 @@ const grade = new THREE.ShaderPass({
     void main(){vec2 d=vUv-.5;float r2=dot(d,d);
       vec3 c=vec3(texture2D(tDiffuse,vUv-d*uAb*8.).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv+d*uAb*8.).b);
       c*=uTint;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,uSat);c=(c-.5)*uCon+.5;
-      c*=1.-uVig*smoothstep(.08,.55,r2*1.6);c+=(h(vUv*vec2(1080.,1920.)+uTime*61.)-.5)*uGrain;
+      c*=1.-uVig*smoothstep(.08,.55,r2*1.6);c+=(h(vUv*vec2(${W}.,${H}.)+uTime*61.)-.5)*uGrain;
       c=mix(c,vec3(1.),uFlash);c*=1.-uFade;gl_FragColor=vec4(clamp(c,0.,1.),1.);}`
 });
 composer.addPass(grade);
@@ -316,3 +317,14 @@ function frame(t) {
 function armFrame(t) { E.noDraw = true; const sh = shotAt(t); frame(t); E.noDraw = false; return { bi: sh.bi, k: sh.k, people: (E._people || []).map((p, i) => Object.assign({ i }, p._armState())).filter(p => p.vis) }; }
 function frameJPEG(t) { return frame(t).toDataURL('image/jpeg', .92).slice(23); }
 function init() { SCENE.setup(E); }
+/* thumbnail mode (WHATIF_THUMB): SCENE.thumbnail(E) draws one 1920x1080 panel with F.* (no captions, HUD, title or fades);
+   returned as a 1280x720 JPEG */
+function thumbJPEG(q) {
+  E.t = SCENE.thumbT || 0; E.beat = 0; E.shake = 0;
+  const c = F.c; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.shadowBlur = 0; c.filter = 'none';
+  c.fillStyle = '#000'; c.fillRect(0, 0, F.PW, F.PH);
+  SCENE.thumbnail(E);
+  const k = document.createElement('canvas'); k.width = 1280; k.height = 720; const g = k.getContext('2d');
+  g.imageSmoothingQuality = 'high'; g.drawImage(F.cv, 0, 0, 1280, 720);
+  return k.toDataURL('image/jpeg', q || .9).slice(23);
+}

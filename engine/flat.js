@@ -193,7 +193,7 @@
   const Y0 = 656, PHD = 608; const small = document.createElement('canvas'); small.width = 192; small.height = 108; const sctx = small.getContext('2d');   // panel position in the 1080x1920 frame
   F.Y0 = Y0;
   function wrapTitle(g2, s, maxW) { const ws = s.split(' '), lines = []; let cur = ''; ws.forEach(w => { const tryS = cur ? cur + ' ' + w : w; if (g2.measureText(tryS).width > maxW && cur) { lines.push(cur); cur = w; } else cur = tryS; }); if (cur) lines.push(cur); return lines; }
-  function caption(g2, t) {
+  function caption(g2, t, L) {   // L (landscape): {cx, y, size, tag, lw} in the 1920x1080 frame; default = inside the vertical frame's panel
     const B = TL.beats; let cur = null;
     for (let bi = 0; bi < B.length; bi++) { const b = B[bi], ws = b.words || []; for (let i = 0; i < ws.length; i++) if (t >= ws[i][1] - .03) cur = { bi, i }; else break; if (t < b.t1) break; }
     if (!cur) return; const b = B[cur.bi], ws = b.words, spk = b.spk || [];
@@ -206,16 +206,34 @@
     if (ch.length) chunks.push(ch);
     const chunk = chunks.find(k => k.includes(cur.i)); if (!chunk) return;
     const who = spk[chunk[0]] || 'N', cast = (TL.cast || {})[who];
-    const size = 46, y = Y0 + PHD - 64; g2.save(); g2.font = `800 ${size}px Mont`; g2.textBaseline = 'middle'; g2.textAlign = 'left';
+    const size = L ? L.size : 46, y = L ? L.y : Y0 + PHD - 64, CX = L ? L.cx : 540; g2.save(); g2.font = `800 ${size}px Mont`; g2.textBaseline = 'middle'; g2.textAlign = 'left';
     const words = chunk.map(j => ws[j][0]), widths = words.map(w => g2.measureText(w).width), sp = size * .3, total = widths.reduce((a, q) => a + q, 0) + sp * (words.length - 1);
-    let x = 540 - total / 2;
-    words.forEach((w, k) => { const j = chunk[k], active = t >= ws[j][1] - .02; g2.lineJoin = 'round'; g2.lineWidth = 9; g2.strokeStyle = '#000'; g2.strokeText(w, x, y);
+    let x = CX - total / 2;
+    words.forEach((w, k) => { const j = chunk[k], active = t >= ws[j][1] - .02; g2.lineJoin = 'round'; g2.lineWidth = L ? L.lw : 9; g2.strokeStyle = '#000'; g2.strokeText(w, x, y);
       g2.fillStyle = active && t <= ws[j][2] + .08 ? '#FFD21F' : '#ffffff'; g2.fillText(w, x, y); x += widths[k] + sp; });
-    if (cast && who !== 'N') { g2.font = '900 22px Mont'; const nw = g2.measureText(cast.name).width; const px = 540 - nw / 2 - 16, py = y - 52; g2.fillStyle = cast.color || '#FFD21F'; g2.beginPath();
-      g2.roundRect ? g2.roundRect(px, py, nw + 32, 34, 17) : g2.rect(px, py, nw + 32, 34); g2.fill(); g2.fillStyle = '#16121a'; g2.textAlign = 'center'; g2.fillText(cast.name, 540, py + 18); }
+    if (cast && who !== 'N') { const ts = L ? L.tag : 22, th = L ? Math.round(ts * 1.55) : 34, pad = L ? Math.round(ts * .72) : 16; g2.font = `900 ${ts}px Mont`; const nw = g2.measureText(cast.name).width; const px = CX - nw / 2 - pad, py = L ? y - size * .55 - th - 10 : y - 52; g2.fillStyle = cast.color || '#FFD21F'; g2.beginPath();
+      g2.roundRect ? g2.roundRect(px, py, nw + pad * 2, th, th / 2) : g2.rect(px, py, nw + pad * 2, th); g2.fill(); g2.fillStyle = '#16121a'; g2.textAlign = 'center'; g2.fillText(cast.name, CX, py + (L ? th / 2 + 1 : 18)); }
     g2.restore();
   }
+  /* landscape (spec "landscape": true): the panel IS the 1920x1080 frame. Captions at the bottom with the speaker tag, the title as a
+     small top-left badge (under the HUD's left column) for the first 4 s and the last 6 s, no "Part N". Keep characters and cards
+     out of the bottom ~190 px (caption band) and the top corners (HUD). */
+  F.CAP = 190;
+  function composeLand(sh, t, oc, g2) {
+    g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalAlpha = 1; g2.shadowBlur = 0; g2.filter = 'none'; g2.fillStyle = '#000'; g2.fillRect(0, 0, 1920, 1080);
+    const pz = 1 + .025 * Math.exp(-sh.s * 10); g2.drawImage(cv, 960 - 960 * pz, 540 - 540 * pz, 1920 * pz, 1080 * pz);
+    // soft dark band behind the captions so they read on any set
+    { const gr = g2.createLinearGradient(0, 1080 - 230, 0, 1080); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.45)'); g2.fillStyle = gr; g2.fillRect(0, 1080 - 230, 1920, 230); }
+    caption(g2, t, { cx: 960, y: 1080 - 78, size: 64, tag: 28, lw: 12 });
+    if (TL.title) { const a = Math.max(1 - ss(3.4, 4, t), ss(TL.T - 6, TL.T - 5.4, t)); if (a > 0) {
+      g2.save(); g2.globalAlpha = a; g2.font = '800 30px Mont'; const tw = g2.measureText(TL.title).width, x0 = 28, y0 = 214, h = 56;
+      g2.shadowColor = 'rgba(0,0,0,.35)'; g2.shadowBlur = 16; g2.shadowOffsetY = 4; g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(x0, y0, tw + 44, h, 16); g2.fill(); g2.shadowColor = 'transparent';
+      g2.fillStyle = '#121212'; g2.textAlign = 'left'; g2.textBaseline = 'middle'; g2.fillText(TL.title, x0 + 22, y0 + h / 2 + 1); g2.restore(); } }
+    const end = cl((t - (TL.T - .4)) / .4, 0, 1), st = cl(1 - t / .25, 0, 1); if (end || st) { g2.fillStyle = `rgba(0,0,0,${Math.max(end, st)})`; g2.fillRect(0, 0, 1920, 1080); }
+    return oc;
+  }
   F.compose = function (sh, t, oc, g2) {
+    if (TL.landscape) return composeLand(sh, t, oc, g2);
     g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalAlpha = 1; g2.shadowBlur = 0; g2.fillStyle = '#000'; g2.fillRect(0, 0, 1080, 1920);
     // blurred background: the panel, zoomed to cover the frame
     sctx.drawImage(cv, 0, 0, 192, 108); const bw = 1920 * 1920 / 1080;   // blur a small copy (fast), then scale it up to cover the frame

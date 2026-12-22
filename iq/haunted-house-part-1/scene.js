@@ -332,5 +332,25 @@ const SCENE = (() => {
     ],
   ];
   const cuts = [['Her', 'And'], ['Every', 'houses'], ['candle', 'But'], ['nineteen', 'cause'], ['Your', 'About', 'ghost'], ['chirp', 'wake'], ['neighbor', 'Everything'], ["He's", 'hasn\'t'], ['Goodnight', 'Part']];
-  return { flat: true, setup, beats, cuts };
+  /* ---------------- thumbnail (WHATIF_THUMB) ----------------
+     Layout "face + clue split": YOU's face big on the left (calm side-eye, IQ glint), the CO alarm (the real clue) lit on the right,
+     3 words of text. Background: the living room, blurred and darkened. */
+  function thumbText(lines, x, y, size, fill, accent, maxW) {   // big outlined thumbnail text, one line per entry, left aligned at x, shrunk to fit maxW
+    c.save(); F.screen(); c.font = `900 ${size}px Mont`; const wid = Math.max(...lines.map(l => c.measureText(l).width)); if (maxW && wid > maxW) { size = Math.floor(size * maxW / wid); c.font = `900 ${size}px Mont`; } c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
+    lines.forEach((l, i) => { const yy = y + i * size * .98; c.lineWidth = size * .2; c.strokeStyle = '#0b0b10'; c.strokeText(l, x, yy);
+      c.fillStyle = i === lines.length - 1 && accent ? accent : fill; c.fillText(l, x, yy); });
+    c.restore(); }
+  function thumbnail(E) {
+    E.t = 3.3;
+    living(E.t, { cam: () => F.cam(1150, 560, 1.25) });
+    const bg = F.cache('thumbBg', 1920, 1080, () => {}); const g = bg.getContext('2d'); g.clearRect(0, 0, 1920, 1080); g.drawImage(F.cv, 0, 0);
+    F.screen(); c.fillStyle = '#05070d'; c.fillRect(0, 0, 1920, 1080); c.save(); c.filter = 'blur(14px) brightness(.42) saturate(1.1)'; c.drawImage(bg, -40, -40, 2000, 1160); c.restore();
+    F.glow(470, 560, 760, 'rgba(95,242,255,.8)', 1);                       // cool rim light behind the face
+    F.glow(1340, 830, 460, 'rgba(255,90,70,.9)', 1);                       // warm warning glow behind the clue
+    YOU.draw({ x: 470, y: 1990, s: 1800, mood: 'sly', look: [.95, .05], glint: 1, talk: 0, pose: F.P.down });
+    F.cam(960, 540, 1); coAlarm(1340, 850, 1.05, 0, E.t, true);
+    thumbText(['NOT A', 'GHOST'], 830, 270, 290, '#ffffff', '#ff5a46', 1050);
+    F.vignette(.35);
+  }
+  return { flat: true, setup, beats, cuts, thumbnail };
 })();

@@ -257,7 +257,11 @@ def main():
             b["spk"] = [l["who"] for l in b["lines"] for x in re.sub(r"\[[^\]]*\]", "", l["text"]).split() if _tok(x)]
         if spec.get("style") == "iq":  # caption chunks end at sentence / clause ends
             b["ends"] = [bool(re.search(r"[.?!,:;\u2014\u2026]$", x)) for x in re.sub(r"\[[^\]]*\]", "", b["text"]).split() if _tok(x)]
-    if spec.get("narration"):
+    THUMB = os.environ.get("WHATIF_THUMB")  # thumbnail mode: SCENE.thumbnail(E) -> 1280x720 JPEG, no narration needed
+    if THUMB:
+        voice, T = None, 1.0
+        for b in beats: b["t0"], b["t1"], b["words"] = 0.0, 1.0, []
+    elif spec.get("narration"):
         voice, T = external(spec, beats)
     else:
         clips, T = narrate(beats)
@@ -265,7 +269,7 @@ def main():
         for t0, a in clips:
             i0 = int(t0 * SR); voice[i0:i0 + len(a)] += a
         voice = voice / (np.abs(voice).max() or 1) * 0.92
-    TLd = {"T": T, "clock": spec.get("clock"), "style": spec.get("style"), "follow": spec.get("follow_at"), "title": spec.get("title"), "part": spec.get("part"), "cast": spec.get("cast"),
+    TLd = {"T": T, "clock": spec.get("clock"), "style": spec.get("style"), "follow": spec.get("follow_at"), "title": spec.get("title"), "part": spec.get("part"), "cast": spec.get("cast"), "landscape": bool(spec.get("landscape")),
            "beats": [{k: b.get(k) for k in ("t0", "t1", "stamp", "sub", "text", "words", "hook", "hookLines", "meter", "time", "timeText", "stat", "labels", "spk", "lines", "ends")} for b in beats]}
 
     tmp = tempfile.mkdtemp()
@@ -290,7 +294,8 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome",
                               args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-        pg = b.new_page(viewport={"width": 540, "height": 960})
+        land = bool(spec.get("landscape"))  # landscape iq videos: 1920x1080 frames (same half-size viewport idea as vertical)
+        pg = b.new_page(viewport={"width": 960, "height": 540} if land else {"width": 540, "height": 960})
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route("https://v.local/**", route)
@@ -300,6 +305,14 @@ def main():
         pg.evaluate("document.fonts.load('800 32px Mont').then(()=>document.fonts.load('900 80px Mont')).then(()=>document.fonts.load('80px Anton'))")
         pg.evaluate("init()")
         if errs: raise SystemExit("page error: " + errs[0])
+        if THUMB:
+            if not pg.evaluate("typeof SCENE.thumbnail==='function'"): raise SystemExit("scene.js has no SCENE.thumbnail(E)")
+            for q in (90, 88, 84, 80, 75):
+                img = base64.b64decode(pg.evaluate(f"thumbJPEG({q / 100})"))
+                if len(img) < 2_000_000: break
+            if errs: raise SystemExit("page error in thumbnail: " + errs[0])
+            open(THUMB, "wb").write(img); b.close()
+            print(json.dumps({"thumb": THUMB, "bytes": len(img), "quality": q})); return
         nshots = pg.evaluate("SCENE.beats.map(b=>b.length)")
         assert len(nshots) == len(beats), f"scene has {len(nshots)} beats, spec has {len(beats)}"
         cut_times = pg.evaluate("cutTimes()")

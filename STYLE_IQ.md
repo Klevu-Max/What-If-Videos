@@ -71,3 +71,74 @@ Credits: about 2,500 per video.
   "Part 2 tomorrow 👇" (Part 1) or "Where should you have infinite IQ next? 👇" (Part 2), #whatif #infiniteiq #shorts. categoryId "24".
 - TikTok caption: hook line with one emoji, 1-2 of the facts, the part line, #whatif #infiniteiq #mystery #fyp.
 - Times (America/New_York): YouTube 12:00; TikTok 19:00 Monday-Friday, 16:00 Saturday-Sunday.
+
+## 16:9 full videos (from Dec 23, 2026; overrides the vertical / two-part / Shorts rules above)
+- ONE full-length 16:9 video per story (no Part 1 / Part 2, no "Part N", no cliffhanger line), posted every other day (Dec 23, 25,
+  27, ...) so the ElevenLabs credits last. The off nights in between make no video.
+- spec.json: `"landscape": true` (no "part"). The frame is the 1920x1080 panel itself: engine.js/render2.py render 1920x1080,
+  F.compose draws the panel full-frame (no blurred background, no vertical crop), captions sit at the bottom of the frame
+  (64 px, speaker tag above them), the title is a small white top-left badge (under the HUD's left column, y 214-270) for the
+  first 4 s and the last 6 s, the HUD is unchanged. Without "landscape" the vertical mode renders exactly as before.
+- Compose for 16:9: use the full width (wide two-shots, set details on both sides), keep faces, hands, props and cards out of the
+  caption band (bottom ~190 px, F.CAP) and the HUD's top corners (left ~270 px tall x 600 wide while the title badge shows,
+  right ~270 x 560).
+- Story: setup, rising clues, a mid-point twist, the reveal, ending line "What should you have infinite IQ in next?". 14-24 beats,
+  5-8 real facts (each WebSearch-checked, each with a visual). Vary the story SHAPE from video to video (who is lying, what the
+  trick is, how the reveal lands); never an earlier story with the place swapped.
+- Length 4:00-7:00. Credits: speech costs about 1.2 credits per character of prompt text; plan at most 7,000 credits of new
+  speech per video and leave at least 2,000 credits for every remaining video night before the monthly reset. If the budget
+  forces it, shorten the story (never skip it, never go over the remaining credits; otherwise use the fallback voice).
+- Post: YouTube as a normal video (no #Shorts, no part number) at 12:00 America/New_York; TikTok 19:00 Mon-Fri, 16:00 Sat-Sun.
+  Description: a fresh one-line hook, "Real facts in this video:" + one plain line per fact, "Stylized cartoon story.", a closing
+  question (vary it), #whatif #infiniteiq #mystery. Write the hook, TikTok caption and closing question new each time (no reused
+  sentence patterns) and vary the tags beyond the core ones.
+- TITLE VARIETY (channels get demonetized for repetitive, mass-produced-looking uploads). Keep "title_log" in iq/stories.json
+  ([{"date", "template", "title"}]). Never use a template from the last 8 entries; never start with the same first three words as
+  any of the last 4 titles; "Infinite IQ" in at most every other title (the rest describe the situation and the mystery); the
+  title must honestly describe the video (no fake promises, no shock claims, no ALL CAPS words, at most one "?" or "!"), max 70
+  characters; any number in it must match the video exactly. The title is also the spec "title" (the in-video badge).
+  Templates ({place}, {person}, {thing}, {N}); add new patterns in the same spirit to this list:
+   1. What If You Had Infinite IQ in a {place}?
+   2. You Have Infinite IQ. You're Stuck in a {place}.
+   3. Everyone Panics in the {place}. You Don't.
+   4. The {place} Mystery Nobody Else Could Solve
+   5. Nobody Could Explain the {thing}. Then You Walked In.
+   6. {person} Is Lying. Here's How You Know.
+   7. Could a Genius Get Out of This {place}?
+   8. What Really Happened in the {place}?
+   9. The Tiny Clue Everyone Missed in the {place}
+   10. Solving a {place} Mystery With Pure Logic
+   11. The {thing} Wasn't an Accident
+   12. {N} Clues Nobody Noticed in the {place}
+   13. How You'd Outsmart a {place} in One Night
+   14. A {place} With a Secret (Infinite IQ Story)
+   15. The {place} Looked Normal. It Wasn't.
+   16. If You Noticed Everything in a {place}
+- Stills check for landscape: Read the WHOLE 1920x1080 frame (contact sheet of full frames, not a panel crop): nothing under the
+  captions or the HUD, text readable, every fact has its visual, mouths move with their speaker, hands touch what they touch.
+- Compress: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 6000k -bufsize 12000k -c:a copy -movflags +faststart
+  <slug>.mp4`; check 1920x1080, audio, 4:00-7:00, under 300 MB, no silent gaps inside speech.
+
+## Thumbnails (custom, drawn by us; never AI slop)
+- `SCENE.thumbnail(E)` in scene.js draws ONE 1920x1080 panel with F.* exactly like a shot, using the video's own characters, sets
+  and props, with its own big-text helper (see `thumbText` in iq/haunted-house-part-1/scene.js). Render:
+  `WHATIF_THUMB=thumb.jpg python3 engine/render2.py spec.json scene.js x.mp4` -> 1280x720 JPEG under 2 MB (quality 90, lower only if
+  needed), no captions, HUD, title badge or fades, no narration needed. `SCENE.thumbT` sets E.t for it (default 0).
+- Never an AI image generator, stock photos, or a random frame grabbed from the video.
+- One clear focal point: a big character face (a third of the frame or more) with a specific, story-matching expression
+  (suspicious side-eye, calm smirk, wide-eyed realization, worried glance at a clue; not the same shocked face every time), plus
+  ONE key clue or object from the story drawn large and clean. Two characters only when the story is a confrontation.
+- Text: 0-4 words, huge (cap height at least 130 px at 1280x720, i.e. font ~280 px in panel space for Mont 900), thick dark
+  outline, one accent colour, and it must NOT repeat the title (it adds intrigue: "IT'S NOT A GHOST", "WHO HAS THE KEY?"). No text
+  on about one in four thumbnails.
+- Clean and high contrast: simple darkened or softly blurred set background, 3-4 main colours, strong rim light or glow behind the
+  subject, nothing small or busy, at most one arrow or circle (often none), no emoji, no fake 3D gloss, no lens flares, no random
+  sparkles, no misspelled or garbled text.
+- Honest: it shows a real moment, character or clue from the video (no bait).
+- Variety: keep "thumb_log" in iq/stories.json ([{"date", "layout", "text"}]). Layouts: face + clue split, close-up clue in a hand
+  with the face behind, two characters face-off, wide set with one lit detail, over-the-shoulder discovery, before/after split.
+  Never repeat the layout of the last 3 videos; change the accent colour and the side the face is on from the previous video.
+- Check: Read it at full size and downscaled to 320x180 (the feed size). At 320x180 the face, the clue and the text must read
+  instantly. Fix and re-render (max 3 rounds). Commit thumb.jpg with the video's files. Upload it to Antwork (image/jpeg) and pass
+  its firebasestorage url as YouTube platform_options.thumbnailUrl; if refused (e.g. channel not phone-verified), post without it
+  and give the owner the url to add in YouTube Studio.
