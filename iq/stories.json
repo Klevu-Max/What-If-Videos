@@ -1,10 +1,62 @@
 {
- "series_next_part": {"story": "haunted-house", "part": 2},
+ "series_next_part": {
+  "story": null,
+  "part": 1
+ },
  "stories": [
-  {"slug": "haunted-house", "title": "What If You Had Infinite IQ in a Haunted House?",
-   "cast": {"N": ["YOU", "TtRFBnwQdH1k01vR0hMz"], "MAYA": ["MAYA", "xJRXl2nYduTd7GdX8s7Q"], "CRANE": ["MR. CRANE", "WzVKtqQpTUUQ2JNx8YxI"]},
+  {
+   "slug": "haunted-house",
+   "title": "What If You Had Infinite IQ in a Haunted House?",
+   "cast": {
+    "N": [
+     "YOU",
+     "TtRFBnwQdH1k01vR0hMz"
+    ],
+    "MAYA": [
+     "MAYA",
+     "xJRXl2nYduTd7GdX8s7Q"
+    ],
+    "CRANE": [
+     "MR. CRANE",
+     "WzVKtqQpTUUQ2JNx8YxI"
+    ]
+   },
    "part1": "2 a.m. sleepover at Maya's cheap old house. Knocks = cooling pipes. Cold spot = draft under the basement door. Shivering water glass + gray shape in the corner of the eye = infrasound (Vic Tandy's 19 Hz fan). Headaches = carbon monoxide (old case report); CO alarm had no battery (Mom removed it for chirping) -> everyone outside, call for help. Neighbor Mr. Crane (sold them the house) arrives too fast in a bathrobe, hair perfect, shoes laced, basement dust on his knees, offers to buy the house back. Clues: no fan in the listing photos, knocks started move-in week, only Dad and Crane have basement keys. Cliffhanger: you go down to the basement.",
-   "part2_plan": "Recap in one sentence. The gas crew says the furnace flue is cracked and leaking (a real, separate danger: fixed, house aired out, new CO alarm battery). In the basement you find a box fan bolted inside the old coal chute, pointed at the wall: the source of the infrasound hum, wired to a smart plug that switches on at night; and a cheap 'thumper' (a motor tapping the pipes) on a timer = the knocks. Ouija-style moment: Maya's little brother's planchette 'answers' -> explain the ideomotor effect (William Carpenter, 1852: small movements people make without noticing). Reveal: the smart plug's app account is in Crane's name; the listing photos show the chute empty. Crane wanted the family scared out so he could buy the house back cheap (a developer offered him a lot for the lot). Ending: Maya's mom calls the police and a lawyer; Crane's smile drops; the house is quiet; 'Ghost evidence: zero. What should you have infinite IQ in next?'"
+   "part2_plan": "Recap in one sentence. The gas crew says the furnace flue is cracked and leaking (a real, separate danger: fixed, house aired out, new CO alarm battery). In the basement you find a box fan bolted inside the old coal chute, pointed at the wall: the source of the infrasound hum, wired to a smart plug that switches on at night; and a cheap 'thumper' (a motor tapping the pipes) on a timer = the knocks. Ouija-style moment: Maya's little brother's planchette 'answers' -> explain the ideomotor effect (William Carpenter, 1852: small movements people make without noticing). Reveal: the smart plug's app account is in Crane's name; the listing photos show the chute empty. Crane wanted the family scared out so he could buy the house back cheap (a developer offered him a lot for the lot). Ending: Maya's mom calls the police and a lawyer; Crane's smile drops; the house is quiet; 'Ghost evidence: zero. What should you have infinite IQ in next?'",
+   "full": {
+    "folder": "haunted-house-full",
+    "title": "The 2 AM Haunting Wasn't an Accident",
+    "date": "2026-12-23",
+    "shape": "two problems in one house: the CO leak was a real accident, the haunting was built (fan in the coal chute + pipe-tapping motor on a smart plug); the culprit gives himself away by naming details nobody told him (fan, chute); irony: the fake ghost led to the alarm check",
+    "new_facts": [
+     "stay out until responders say it is safe",
+     "ideomotor effect, Carpenter 1852",
+     "coal chutes",
+     "sound about 15x faster in iron than in air",
+     "CO alarms on every level and outside bedrooms"
+    ]
+   }
+  }
+ ],
+ "title_log": [
+  {
+   "date": "2026-12-21",
+   "template": 1,
+   "title": "What If You Had Infinite IQ in a Haunted House?"
+  },
+  {
+   "date": "2026-12-23",
+   "template": 11,
+   "title": "The 2 AM Haunting Wasn't an Accident"
+  }
+ ],
+ "thumb_log": [
+  {
+   "date": "2026-12-23",
+   "layout": "face + clue split",
+   "text": "FOUND IT",
+   "accent": "yellow",
+   "face_side": "right"
   }
  ]
 }

@@ -1,0 +1,425 @@
+{
+ "style": "iq",
+ "flat": true,
+ "title": "The 2 AM Haunting Wasn't an Accident",
+ "music": "mystery",
+ "cast": {
+  "N": {
+   "name": "YOU",
+   "color": "#5ff2ff"
+  },
+  "MAYA": {
+   "name": "MAYA",
+   "color": "#ff8fb8"
+  },
+  "CRANE": {
+   "name": "MR. CRANE",
+   "color": "#9be37a"
+  }
+ },
+ "voices": {
+  "N": "TtRFBnwQdH1k01vR0hMz",
+  "MAYA": "xJRXl2nYduTd7GdX8s7Q",
+  "CRANE": "WzVKtqQpTUUQ2JNx8YxI"
+ },
+ "beats": [
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[casually] It's two in the morning. You're sleeping over at Maya's new house. Her parents got it cheap. Suspiciously cheap. And you have infinite IQ."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[whispers] Did you hear that? Someone's walking upstairs."
+    },
+    {
+     "who": "N",
+     "text": "Every time the old heater clicks on. Old houses creak at night. Wood and pipes shrink as they cool down, and they pop. Ghost evidence: zero."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[nervous] Then why is it so cold right here?"
+    },
+    {
+     "who": "N",
+     "text": "The candle flame leans toward the basement door. Cold air is sliding under it. That's a draft, not a ghost. [pause] But something is off. The water in your glass is shivering. And nobody is touching the table."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[scared] I keep seeing a gray shape, in the corner of my eye. It feels like someone's watching us."
+    },
+    {
+     "who": "N",
+     "text": "In the nineteen eighties, an engineer named Vic Tandy felt the exact same thing in his lab. Cold sweat. Something in the room. A gray shape at the edge of his vision. The cause? A new fan, humming at about nineteen beats per second. Too low to hear, but your body still feels it. It's called infrasound."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "So somewhere in this house, a machine is humming. [pause] Then Maya rubs her head."
+    },
+    {
+     "who": "MAYA",
+     "text": "[tired] My whole family's had headaches since we moved in."
+    },
+    {
+     "who": "N",
+     "text": "Your IQ jumps to the worst possible answer. About a hundred years ago, a doctor wrote up a real family who heard footsteps and saw strangers in their house. The ghost was their broken furnace, leaking carbon monoxide. A gas you can't see, and can't smell."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "You check the carbon monoxide alarm in the hallway. [pause] No battery."
+    },
+    {
+     "who": "MAYA",
+     "text": "Mom took it out. It kept chirping."
+    },
+    {
+     "who": "N",
+     "text": "A chirp means the battery is low. Not, please remove me. You wake her parents, get everyone outside into fresh air, and call for help."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Three in the morning. Everyone's on the lawn in pajamas. And the neighbor walks over. Fast. Mister Crane. The man who sold them the house."
+    },
+    {
+     "who": "CRANE",
+     "text": "[warmly] Everything all right, kids? This house has a history. Most families don't last a week. I'd be happy to buy it back."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "With infinite IQ, it takes you four seconds. He's in a bathrobe, like he just woke up. But his hair is perfect, his shoes are laced, and there's gray dust on both knees. Basement dust. And he still hasn't asked if anyone is hurt."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "The fan wasn't in the house photos. The knocking started the week they moved in. And only two people have a key to that basement. Maya's dad, and the man who sold it."
+    },
+    {
+     "who": "CRANE",
+     "text": "[softly] Goodnight, kids."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "But you don't go to bed. The fire crew finds it fast. A crack in the furnace pipe, leaking carbon monoxide. They shut it down, and nobody goes back inside until they say so. That leak was real. And it was an accident."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[relieved] So it was never a ghost? It was just bad air?"
+    },
+    {
+     "who": "N",
+     "text": "That's half the answer. Bad air can give you headaches, and even make you see things. But it can't knock. And you got something wrong. You blamed the old pipes."
+    }
+   ],
+   "hold": 3.0
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Cooling pipes pop at random. These were three knocks. The same gap, every single time. Old houses can't count. Then Maya's little brother, Theo, puts a spirit board on the grass."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "MAYA",
+     "text": "[whispers] It's moving. It spelled, leave. And he swears he isn't pushing it."
+    },
+    {
+     "who": "N",
+     "text": "He's telling the truth. In eighteen fifty-two, a scientist named William Carpenter gave this a name. The ideomotor effect. When you expect something to move, your hands push it a tiny bit, and you never notice."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "So the board can't tell you what a ghost is thinking. Only what Theo is thinking. And who put the word leave in a six-year-old's head? Theo points across the lawn."
+    },
+    {
+     "who": "CRANE",
+     "text": "[nervous] I only told the boy a few old stories. Over the fence."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Five in the morning. The air is safe again, and the fire crew walks you and Maya's dad down to the basement. There's dust on everything. Except one little iron door. It's a coal chute. A hundred years ago, trucks poured coal through it, straight into the basement. Nobody has used it in decades. So why is the handle clean?"
+    }
+   ],
+   "hold": 1.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Inside, there's a fan. Bolted to the wall, and shaking. There's your hum. It's Vic Tandy's lab all over again. Except this time, somebody built it on purpose. Maya's dad pulls the plug."
+    }
+   ],
+   "hold": 1.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "And upstairs, the water in your glass goes still. Next to the fan, there's a little motor with a metal arm. It's been tapping the water pipe."
+    }
+   ],
+   "hold": 2.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Sound races through iron about fifteen times faster than through air. And pipes run through the whole house. So one small tap down here is a knock in every room. Both machines run on a smart plug, set for two in the morning. Maya's dad tries to add it to his phone. It says someone already connected this device. The company knows who. And soon, so will the police."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "But why scare a family out of a house you just sold them? Look at the street. Four empty houses, all with the same sign. A builder is buying the whole row. And Maya's house is right in the middle. Mister Crane sold it cheap, one month too early."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Six in the morning. You tell the police officer, we found a machine in the basement. That's all you say."
+    },
+    {
+     "who": "CRANE",
+     "text": "[defensive] That's ridiculous! Anybody could have put a fan in that chute."
+    },
+    {
+     "who": "N",
+     "text": "[calmly] Nobody said it was a fan. And nobody said it was in the chute."
+    },
+    {
+     "who": "MAYA",
+     "text": "[amazed] He just told on himself."
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "And here's the strange part. His fake ghost kept everyone awake. That's the only reason you checked the alarm. He tried to scare a family out of their home, and he may have saved their lives."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "The sun comes up. The furnace gets fixed. And there's a new carbon monoxide alarm on every floor, and outside the bedrooms. With batteries."
+    },
+    {
+     "who": "MAYA",
+     "text": "[playful] So, no ghost at all?"
+    },
+    {
+     "who": "N",
+     "text": "[dryly] Ghost evidence: still zero. [pause] What should you have infinite IQ in next?"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 1,
+   "word": "Did",
+   "at": -1.0,
+   "gain": 0.55
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 1,
+   "word": "Every",
+   "at": -2.75,
+   "gain": 0.8
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 1,
+   "word": "Every",
+   "at": -1.87,
+   "gain": 0.8
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 1,
+   "word": "Every",
+   "at": -0.99,
+   "gain": 0.85
+  },
+  {
+   "file": "sfx/heater.mp3",
+   "beat": 1,
+   "word": "clicks",
+   "at": 0.0,
+   "gain": 0.45
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 1,
+   "word": "pop",
+   "at": -0.3,
+   "gain": 0.55
+  },
+  {
+   "file": "sfx/chirp.mp3",
+   "beat": 5,
+   "word": "chirping",
+   "at": 0.85,
+   "gain": 0.35
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 11,
+   "word": "Cooling",
+   "at": -2.75,
+   "gain": 0.8
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 11,
+   "word": "Cooling",
+   "at": -1.87,
+   "gain": 0.8
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 11,
+   "word": "Cooling",
+   "at": -0.99,
+   "gain": 0.8
+  },
+  {
+   "file": "sfx/scrape.mp3",
+   "beat": 12,
+   "word": "It's",
+   "at": -0.15,
+   "gain": 0.35
+  },
+  {
+   "file": "sfx/hatch.mp3",
+   "beat": 15,
+   "word": "Inside",
+   "at": -1.72,
+   "gain": 0.6
+  },
+  {
+   "file": "sfx/fan.mp3",
+   "beat": 16,
+   "word": "And",
+   "at": -5.45,
+   "gain": 0.3
+  },
+  {
+   "file": "sfx/unplug.mp3",
+   "beat": 16,
+   "word": "And",
+   "at": -1.77,
+   "gain": 0.6
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 17,
+   "word": "Sound",
+   "at": -2.5,
+   "gain": 0.7
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 17,
+   "word": "Sound",
+   "at": -1.62,
+   "gain": 0.7
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 17,
+   "word": "Sound",
+   "at": -0.74,
+   "gain": 0.7
+  },
+  {
+   "file": "sfx/birds.mp3",
+   "beat": 21,
+   "word": "The",
+   "at": -0.3,
+   "gain": 0.3
+  }
+ ],
+ "landscape": true,
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ }
+}
