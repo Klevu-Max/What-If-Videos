@@ -148,6 +148,20 @@ Never set a story in someone else's world (Squid Game, Hunger Games, anime, film
 Never reuse another channel's premise either; the list above is there to show the scale, not to copy.
 "next_stories" in iq/stories.json holds prepared briefs: use the first one whose "used" is false, improve it, then mark it used.
 
+## People v2 (owner's rule, Dec 23, 2026: better 2D models; replaces F.char and F.P in every new video)
+- Every character is an F.person from engine/people.js (read its header: options, moods, turn, back view, hands, rim light). NEVER F.char:
+  the big round heads and tube arms look like a toddler show. Example cast, close-ups, back view and hand contact:
+  iq/_people-demo/scene.js (preview.jpg shows the look to match or beat).
+- The hero (YOU) is always the same boy: teen, messy brown hair, teal hoodie, white trainers (copy his options from the demo).
+- CONTACT: `st.pose = [p.reach(st, -1, X, Y), ...]` puts a palm exactly on set point X, Y; p.spot(st, 'temple' | 'chin' | ..., side) gives
+  body points. This replaces F.reach / F.spot for these people. Gestures: F.PP.* (F.mixPose blends them).
+- ACTING: turn every head toward what it reacts to (turn +-.3 to .8), eyes lead (look), then the head, then the body. Change mood on the
+  exact word. Use the back view and over-the-shoulder often. Fidgets: weight shift (lean +-2), a hand that moves, a glance away.
+- LIGHT: pick one light side per scene (light -1 or 1) and one rim colour that fits the set (gold studio, blue moonlight, red alarm).
+- CLOSE-UPS: s 1800-2600 with a blurred set behind; full figures s 600-800. Vary builds, ages, hair and outfits so silhouettes differ.
+- SETS deserve the same care: depth in 3 layers (front object, people, far background), real light sources, F.crowd for audiences
+  (react: 'sit' | 'shock' | 'cheer'), small details that say who lives there. No flat empty rooms.
+
 ## Cinematic pace (owner's rule, Dec 23, 2026: "cool and interesting to watch"; wins over the older shot lengths above)
 The owner sent a reference video in this genre and wants that energy. Take the TECHNIQUES only: never its story, names, characters,
 designs, arena, wording, or anybody's anime characters. Our cast, sets and look stay our own. None of this costs ElevenLabs credits.
