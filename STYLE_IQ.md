@@ -83,7 +83,7 @@ Credits: about 2,500 per video.
   caption band (bottom ~190 px, F.CAP) and the HUD's top corners (left ~270 px tall x 600 wide while the title badge shows,
   right ~270 x 560).
 - Story: setup, rising clues, a mid-point twist, the reveal, ending line "What should you have infinite IQ in next?". 14-24 beats,
-  5-8 real facts (each WebSearch-checked, each with a visual). Vary the story SHAPE from video to video (who is lying, what the
+  3-5 real facts (each WebSearch-checked, each used inside the plot). Vary the story SHAPE from video to video (who is lying, what the
   trick is, how the reveal lands); never an earlier story with the place swapped.
 - Length 4:00-7:00. Credits: speech costs about 1.2 credits per character of prompt text; plan at most 7,000 credits of new
   speech per video and leave at least 2,000 credits for every remaining video night before the monthly reset. If the budget
@@ -117,6 +117,36 @@ Credits: about 2,500 per video.
   captions or the HUD, text readable, every fact has its visual, mouths move with their speaker, hands touch what they touch.
 - Compress: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 6000k -bufsize 12000k -c:a copy -movflags +faststart
   <slug>.mp4`; check 1920x1080, audio, 4:00-7:00, under 300 MB, no silent gaps inside speech.
+
+## Story (owner's rule, Dec 23, 2026: "the stories feel like they're made for 3-year-olds"; wins over older story notes above)
+AUDIENCE: 14-25. Write it like a thriller a smart 17-year-old would finish, not a lesson. Clean (no gore, swearing, romance) but never cute,
+never explaining the obvious, never a cartoon villain with a silly plan. No "neighbour in a bathrobe with a fan" (Scooby-Doo) endings.
+What the genre's hits do (YouTube, last 30 days, researched Dec 23, 2026; take the principles, never their stories, names or lines):
+Doomsday Bunker 3.4M views, Chess 1.4M, Never Stopped Snowing 1.2M, Dinosaurs 586K, Backrooms 580K, Mental Hospital 458K; from the
+creator of the owner's reference, "1,000-Pound Weights for 10 Years" 8.6M and "100x Gravity" 5.2M.
+1. BIG PREMISE IN ONE LINE. A situation you'd click on by itself, with huge stakes (freedom, a life, a city, a family's name). Test: say
+   it in 12 words; if a friend would not say "wait, what?", throw it out. Not a small household mystery.
+2. OPEN ON A LINE YOU CAN'T LEAVE. First sentence = impossible or dangerous situation plus his calm. Then jump back.
+3. HE IS UNDERESTIMATED. The world thinks he has nothing. We know better. The payoff is everyone finding out.
+4. A LIMIT INFINITE IQ CAN'T BEAT. Say early what it cannot do (make people believe him, be in two places, get back time, know what
+   someone feels). The plot attacks exactly that weak spot. He gets one big thing WRONG around the middle and it costs him.
+5. A WORTHY OPPONENT. Smart, with a reason that makes sense, one step ahead at least once. Never stupid so he can look clever.
+6. THE PLAN PAYS OFF. Plant 3 odd details in the first third (a strange request, an object, a lie he tells) with no explanation. The
+   ending reveals he set it up all along, and every planted detail clicks. Write the ENDING FIRST, then work backwards.
+   In the owner's reference he gives a false name early on; two minutes later that lie is what saves his life.
+7. REAL REASONING. Show the chain: what he sees -> what it rules out -> what is left. The viewer has every clue BEFORE he explains, so a
+   sharp viewer could solve it. Simple trick, not a complicated machine. If a commenter could say "why didn't they just...", fix it.
+8. A REASON THAT HURTS. One person he does it for. One quiet scene. The last cost is a choice, not a puzzle.
+9. TWO TURNS: one at the middle that changes what the story is about, one in the last 30 s that makes you want to rewatch.
+10. FACTS HIDE INSIDE THE PLOT. 3-5 real facts, each one a weapon he uses, one sentence each. Never stop the story to teach.
+WRITING: short lines, concrete numbers and objects, dry humour, silence before a reveal. No "suspiciously cheap", no telling the viewer
+how to feel, no characters asking obvious questions so he can explain. Characters talk like real teenagers and adults.
+BEFORE ANY VOICE IS GENERATED: write the script, then attack it as (a) a 17-year-old about to scroll, (b) a commenter hunting plot holes.
+List the 5 weakest lines and every hole, rewrite, repeat once. Only then spend credits. Also check: could this happen without infinite
+IQ? If yes, it is the wrong story.
+Never set a story in someone else's world (Squid Game, Hunger Games, anime, films): others do, and it risks copyright claims.
+Never reuse another channel's premise either; the list above is there to show the scale, not to copy.
+"next_stories" in iq/stories.json holds prepared briefs: use the first one whose "used" is false, improve it, then mark it used.
 
 ## Cinematic pace (owner's rule, Dec 23, 2026: "cool and interesting to watch"; wins over the older shot lengths above)
 The owner sent a reference video in this genre and wants that energy. Take the TECHNIQUES only: never its story, names, characters,

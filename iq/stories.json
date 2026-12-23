@@ -58,5 +58,55 @@
    "accent": "yellow",
    "face_side": "right"
   }
+ ],
+ "next_stories": [
+  {
+   "used": false,
+   "slug": "unbeatable-vault",
+   "premise": "A live TV game show with a vault nobody has opened in nineteen years. You are fifteen, and it ruined your dad.",
+   "title_ideas": [
+    "The Game Show Only Infinite IQ Could Beat"
+   ],
+   "rules": "One contestant, ten minutes, one guess at a five-digit code. After every wrong guess the host types 'the real code', the vault swings open, and everyone sees it was fair.",
+   "opponent": "The host: charming, sharp, reads people for a living. He is not evil for fun: the show is broke, the prize money has not existed for years, and four hundred jobs depend on nobody winning.",
+   "limit": "Infinite IQ cannot solve a puzzle with no answer, and cannot make people believe a fifteen-year-old.",
+   "midpoint": "He works out the code from every clue in the room, is completely sure, and it is wrong. Then he sees it: there is no code until the contestant speaks. The host picks one afterwards. The game was never a puzzle.",
+   "plants": [
+    "at the start he hands a sealed envelope to a woman in the front row, on camera, and asks her not to open it",
+    "he asks for the oldest camera to stay on the host's hands",
+    "he has watched all nineteen finales on mute, writing down only the codes the host typed"
+   ],
+   "trick": "People are bad at making up random numbers. Nineteen codes chosen by one man have habits. He says a guess out loud ON PURPOSE to push the host away from it, and the envelope says what the host will type next.",
+   "payoff": "The host types a code; the vault opens. The woman reads the envelope, sealed an hour ago: 'He will wait until I say my number, then he will type this one.' It is the same five digits. The vault is open and it is empty.",
+   "heart": "Dad was the contestant nine years ago. He was right about the game, said so on live TV, and was called a sore loser. The envelope is in Dad's handwriting.",
+   "last_turn": "The host was allowed to choose any number. He could have beaten him by letting him win.",
+   "cost": "There is no prize. He knew that before he walked in.",
+   "facts_to_check": [
+    "the 1950s US quiz show scandals and the 1960 law against rigging contests",
+    "people produce poor random numbers (avoid repeats, favour some digits)"
+   ],
+   "holes_to_close": [
+    "why exactly this number: predict a short list, then narrow it with the decoy and the host's tells",
+    "why the host cannot refuse or cut the broadcast: it is live and the envelope is already on camera"
+   ]
+  },
+  {
+   "used": false,
+   "slug": "one-extra-passenger",
+   "premise": "A sealed plane takes off with 151 people. In mid-air the count is 152, and everyone has a ticket.",
+   "title_ideas": [
+    "The Flight Had One Passenger Too Many. Infinite IQ Knew Who."
+   ],
+   "seed": "Infinite IQ can count everyone but trusts its own memory too much; the mistake is in who he never thought to count. Ending first, no supernatural answer."
+  },
+  {
+   "used": false,
+   "slug": "town-that-cannot-lie",
+   "premise": "In this town a lie shows on your skin. One person has learned to beat it, and only you can tell.",
+   "title_ideas": [
+    "Nobody Can Lie in This Town. Infinite IQ Found the One Who Can."
+   ],
+   "seed": "The liar never says anything false: he only asks questions. The hero has to tell the first lie to catch him, and pays for it in front of everyone."
+  }
  ]
 }
