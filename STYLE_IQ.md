@@ -118,6 +118,32 @@ Credits: about 2,500 per video.
 - Compress: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 6000k -bufsize 12000k -c:a copy -movflags +faststart
   <slug>.mp4`; check 1920x1080, audio, 4:00-7:00, under 300 MB, no silent gaps inside speech.
 
+## Cinematic pace (owner's rule, Dec 23, 2026: "cool and interesting to watch"; wins over the older shot lengths above)
+The owner sent a reference video in this genre and wants that energy. Take the TECHNIQUES only: never its story, names, characters,
+designs, arena, wording, or anybody's anime characters. Our cast, sets and look stay our own. None of this costs ElevenLabs credits.
+- PACE: something new on screen about every 1.5-2.5 s (a cut, a push-in, a new angle, a reveal). Average shot 2-3 s, hard maximum 5 s;
+  a card or fact holds 4 s at most and keeps moving. The haunted house video averaged about 5 s a shot: too slow. A 5-minute video
+  needs about 110-150 shots: many small shots per beat, cut on the words ("cuts"), reusing one set from many cameras.
+- COLD OPEN: the first 5-8 s start inside the most intense moment of the story with infinite IQ already on (odds, freeze, eyes), then jump
+  back to the beginning. Never open on a slow house exterior. It must be a real moment from later in the same video.
+- CAMERA VARIETY: never two shots in a row at the same size. Rotate: tiny figure in a huge set, over the shoulder (big blurred head in
+  front), low angle, tilted frame (F.roll 4-8 deg), extreme close-up of one object (a hand, a key, a watch), eyes only (F.eyes), top down.
+  Every shot moves: slow push, drift, or whip into the next one (F.whip, at most about 6 per video).
+- DEPTH: close-ups use a blurred background (draw the set, F.blurAll(10-14), then the character sharp).
+- COLOUR TELLS THE STORY: F.grade 'memory' for flashbacks, 'warm' for safe moments, 'cold' / 'night' for tension, 'danger' for the peak.
+  Change the look at every story turn, not at random.
+- INFINITE IQ LOOKS DIFFERENT EACH TIME; rotate these, never the same one twice in a row: F.eyes with the clue reflected in his eyes;
+  F.mind (inside his head, clue words connect); F.odds (possible futures with chances: his own guesses, never presented as real
+  statistics); F.blueprint (the world as glowing lines, seeing through walls, x-ray on one thing); F.iqMode (scan with boxes);
+  time frozen with only him moving; a replay of an earlier shot with the missed clue lit up.
+- QUIET SCREEN: HUD = the IQ badge plus ONE counter that matters right now. Bring another in only for the 2-3 s when it changes. No wall
+  of pills in every shot.
+- STAKES: a visible clock or countdown, a person who doubts him, and a new question every 20-30 s. The villain or suspect gets a real
+  entrance (silhouette, feet, low angle, then the face).
+- NOBODY STANDS STILL: everyone in frame does something (leans, turns, points, breathes, reacts with eyes and brows).
+- VOICE: short punchy sentences, present tense, no filler. Two or three lines a viewer would repeat.
+- KEEP IT READABLE: no strobing (never more than 3 full-screen flashes in any second), captions always clear.
+
 ## Infinite IQ moments (owner's rule, Dec 23, 2026: it is his special ability, people watch to see him USE it)
 - At least 12 per video: the first within 10 s, never more than about 30 s without one, the biggest at the reveal.
 - Each one shows him switching it on AND what he sees: F.iqMode(k, {face: YOU, targets, links}) in engine/flat.js, called after the set
