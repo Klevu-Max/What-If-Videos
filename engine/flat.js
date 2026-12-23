@@ -177,6 +177,28 @@
   F.hud = (left, right, alpha) => { F.screen(); let y = 24; left.forEach(it => { y += F.pill(28, y, it[0], it[1], Object.assign({ alpha, size: 44 }, it[2] || {})) + 12; });
     y = 24; right.forEach(it => { y += F.pill(PW - 28, y, it[0], it[1], Object.assign({ right: true, size: 34, alpha }, it[2] || {})) + 10; }); };
 
+  /* ---------- infinite IQ mode (the kid's special ability) ----------
+     F.iqMode(k, { face, mood, look, targets, links, side, tag }) draws what infinite IQ sees over a finished set: call it AFTER the set and
+     characters and BEFORE the HUD. k = 0..1 (ramp it from the word where he switches it on).
+     face: the kid's F.char -> round corner inset with glowing eyes (leave out when his face is already big in the shot; give him glint: 1)
+     targets: [{ x, y, w, h, label, k, dx, dy, col }] boxes around clues in SET coordinates (the camera is applied; screen: true = panel
+     pixels); label = 1-3 words; k = its own 0..1; dx/dy move the label.   links: [[i, j, k]] thought lines between targets i and j. */
+  F.toScreen = (x, y) => { const [cx, cy, z] = F.view; return [PW / 2 + (x - cx) * z, PH / 2 + (y - cy) * z]; };
+  F.iqMode = (k, o) => { k = cl(k, 0, 1); if (k <= 0) return; o = o || {}; const t = E.t, CY = '#5ff2ff', V = F.view.slice(), z = V[2]; c.save(); F.screen();
+    c.fillStyle = `rgba(4,26,48,${.24 * k})`; c.fillRect(0, 0, PW, PH);
+    c.globalAlpha = .1 * k; for (let x = 0; x <= PW; x += 96) F.line(x, 0, x, PH, CY, 2); for (let y = 12; y <= PH; y += 96) F.line(0, y, PW, y, CY, 2);
+    c.globalAlpha = k; c.fillStyle = F.rg(PW / 2, PH / 2, PH * .55, PH * 1.08, [[0, 'rgba(95,242,255,0)'], [1, 'rgba(95,242,255,.5)']]); c.fillRect(0, 0, PW, PH);
+    { const sx = ((t * .45) % 1.2 - .1) * PW; c.fillStyle = F.lg(sx - 150, 0, sx, 0, [[0, 'rgba(95,242,255,0)'], [1, 'rgba(95,242,255,.35)']]); c.fillRect(sx - 150, 0, 150, PH); F.line(sx, 0, sx, PH, 'rgba(190,250,255,.8)', 4); }
+    const T = (o.targets || []).map(q => { const p = q.screen ? [q.x, q.y] : F.toScreen(q.x, q.y), m = q.screen ? 1 : z; return { q, x: p[0], y: p[1], w: q.w * m, h: q.h * m, k: cl(q.k == null ? k : q.k, 0, 1) * k }; });
+    (o.links || []).forEach(l => { const a = T[l[0]], b = T[l[1]], u = cl(l[2] == null ? 1 : l[2], 0, 1) * Math.min(a.k, b.k); if (u <= 0) return; c.globalAlpha = 1; c.save(); c.setLineDash([22, 14]); c.lineDashOffset = -t * 90; F.line(a.x, a.y, lp(a.x, b.x, u), lp(a.y, b.y, u), '#ffd21f', 7); c.restore(); });
+    T.forEach(r => { if (r.k <= 0) return; const e = F.back(r.k), w = r.w * lp(1.7, 1, e) / 2, h = r.h * lp(1.7, 1, e) / 2, L = Math.min(w, h) * .5, col = r.q.col || CY; c.globalAlpha = cl(r.k * 2, 0, 1);
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(g => { const X = r.x + g[0] * w, Y = r.y + g[1] * h; c.beginPath(); c.moveTo(X - g[0] * L, Y); c.lineTo(X, Y); c.lineTo(X, Y - g[1] * L); F.stroke('rgba(6,16,30,.8)', 14); F.stroke(col, 8); });
+      if (r.q.label) { c.font = '900 40px Mont'; const tw = c.measureText(r.q.label).width + 40, X = cl(r.x + (r.q.dx || 0), tw / 2 + 24, PW - tw / 2 - 24), Y = cl(r.y - h - 48 + (r.q.dy || 0), 300, PH - F.CAP - 40); F.box(X - tw / 2, Y - 34, tw, 68, 'rgba(6,16,30,.92)', 14); F.rr(X - tw / 2, Y - 34, tw, 68, 14); F.stroke(col, 4); F.text(r.q.label, X, Y + 2, 40, '#ffffff', { weight: 900 }); } });
+    if (o.face) { const R = 150, X = o.side === 'right' ? PW - 190 : 190, Y = PH - 300 + (1 - F.back(k)) * 500; c.globalAlpha = 1; F.ell(X, Y, R + 12, R + 12); F.fill('#06101e'); c.save(); F.ell(X, Y, R, R); c.clip(); c.fillStyle = F.rg(X, Y, 20, R, [[0, '#2f7f9a'], [1, '#0c2a44']]); c.fillRect(X - R, Y - R, R * 2, R * 2);
+      o.face.draw({ x: X, y: Y + 520, s: 640, mood: o.mood || 'focus', look: o.look || [.5, -.2], glint: 1, talk: 0 }); c.restore(); F.screen(); F.ell(X, Y, R, R); F.stroke(CY, 9); c.globalAlpha = .5 + .5 * Math.sin(t * 6); F.ell(X, Y, R + 14, R + 14); F.stroke(CY, 4); }
+    c.globalAlpha = k; const tg = o.tag || 'INFINITE IQ: ON'; c.font = '900 40px Mont'; const gw = c.measureText(tg).width + 48; F.box(PW / 2 - gw / 2, 30, gw, 70, CY, 35); F.text(tg, PW / 2, 67, 40, '#06101e', { weight: 900 });
+    c.restore(); F.view = V; };
+
   /* ---------- cards ---------- */
   F.polaroid = (x, y, w, h, rot, drawFn, caption, k) => { if (k <= 0) return; k = cl(k, 0, 1); c.save(); c.translate(x, y); c.rotate(rot * Math.PI / 180); const sc = F.back(k, 1.2); c.scale(sc, sc); c.globalAlpha = cl(k * 3, 0, 1);
     c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.shadowOffsetY = 12; F.box(-w / 2 - 22, -h / 2 - 22, w + 44, h + 110, '#f6f3ea', 6); c.shadowColor = 'transparent';

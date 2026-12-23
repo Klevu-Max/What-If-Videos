@@ -92,32 +92,43 @@ Credits: about 2,500 per video.
   Description: a fresh one-line hook, "Real facts in this video:" + one plain line per fact, "Stylized cartoon story.", a closing
   question (vary it), #whatif #infiniteiq #mystery. Write the hook, TikTok caption and closing question new each time (no reused
   sentence patterns) and vary the tags beyond the core ones.
-- TITLE VARIETY (channels get demonetized for repetitive, mass-produced-looking uploads). Keep "title_log" in iq/stories.json
-  ([{"date", "template", "title"}]). Never use a template from the last 8 entries; never start with the same first three words as
-  any of the last 4 titles; "Infinite IQ" in at most every other title (the rest describe the situation and the mystery); the
-  title must honestly describe the video (no fake promises, no shock claims, no ALL CAPS words, at most one "?" or "!"), max 70
-  characters; any number in it must match the video exactly. The title is also the spec "title" (the in-video badge).
-  Templates ({place}, {person}, {thing}, {N}); add new patterns in the same spirit to this list:
+- TITLES (owner's rule, Dec 23, 2026: "Infinite IQ" is in EVERY title because it pulls people in; the rest still varies, since channels
+  get demonetized for repetitive uploads). Keep "title_log" in iq/stories.json ([{"date", "template", "title"}]). Never use a template
+  from the last 8 entries; never start with the same first three words as any of the last 4 titles; honest (no fake promises, no shock
+  claims, no ALL CAPS words, at most one "?" or "!"), max 70 characters; any number must match the video. Also the spec "title".
+  Templates (new ones in the same spirit are welcome, always with "Infinite IQ"):
    1. What If You Had Infinite IQ in a {place}?
    2. You Have Infinite IQ. You're Stuck in a {place}.
-   3. Everyone Panics in the {place}. You Don't.
-   4. The {place} Mystery Nobody Else Could Solve
-   5. Nobody Could Explain the {thing}. Then You Walked In.
-   6. {person} Is Lying. Here's How You Know.
-   7. Could a Genius Get Out of This {place}?
-   8. What Really Happened in the {place}?
-   9. The Tiny Clue Everyone Missed in the {place}
-   10. Solving a {place} Mystery With Pure Logic
-   11. The {thing} Wasn't an Accident
-   12. {N} Clues Nobody Noticed in the {place}
-   13. How You'd Outsmart a {place} in One Night
-   14. A {place} With a Secret (Infinite IQ Story)
-   15. The {place} Looked Normal. It Wasn't.
-   16. If You Noticed Everything in a {place}
+   3. Everyone Panics in the {place}. You Have Infinite IQ.
+   4. The {place} Mystery Only Infinite IQ Could Solve
+   5. Nobody Could Explain the {thing}. Infinite IQ Could.
+   6. {person} Is Lying. Infinite IQ Knows Why.
+   7. Could Infinite IQ Get You Out of This {place}?
+   8. What Infinite IQ Notices in a {place}
+   9. The Tiny Clue Only Infinite IQ Noticed in the {place}
+   10. Solving a {place} Mystery With Infinite IQ
+   11. The {thing} Wasn't an Accident (Infinite IQ)
+   12. {N} Clues Only Infinite IQ Noticed in the {place}
+   13. Infinite IQ vs. a {place}
+   14. A {place} With a Secret. A Kid With Infinite IQ.
+   15. The {place} Looked Normal. Not to Infinite IQ.
+   16. If You Had Infinite IQ, You'd Notice This {thing}
 - Stills check for landscape: Read the WHOLE 1920x1080 frame (contact sheet of full frames, not a panel crop): nothing under the
   captions or the HUD, text readable, every fact has its visual, mouths move with their speaker, hands touch what they touch.
 - Compress: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 6000k -bufsize 12000k -c:a copy -movflags +faststart
   <slug>.mp4`; check 1920x1080, audio, 4:00-7:00, under 300 MB, no silent gaps inside speech.
+
+## Infinite IQ moments (owner's rule, Dec 23, 2026: it is his special ability, people watch to see him USE it)
+- At least 12 per video: the first within 10 s, never more than about 30 s without one, the biggest at the reveal.
+- Each one shows him switching it on AND what he sees: F.iqMode(k, {face: YOU, targets, links}) in engine/flat.js, called after the set
+  and before the HUD (scan look, boxes with 1-3 word labels on the clues, dashed thought lines between clues, his glowing-eyed face in a
+  corner inset). When his face is already big in the shot, leave out `face` and give him `glint: 1`. Keep targets clear of the inset
+  (bottom left, or side: 'right'), the HUD and the captions.
+- The ability always DOES something, and it varies: spots a detail, connects two clues, replays a moment, predicts what someone will say,
+  catches a lie, plans a move. He solves the mystery with it; not luck, not an adult.
+- The narrator says "infinite IQ" / "your IQ" at least 6 times across the story, tied to what he works out right then. These lines
+  replace other lines: the credits budget does not grow. The visuals cost no credits.
+- Labels only say what the story or a checked fact supports. One short soft activation sound (sfx) can be reused for all of them.
 
 ## Thumbnails (custom, drawn by us; never AI slop)
 - `SCENE.thumbnail(E)` in scene.js draws ONE 1920x1080 panel with F.* exactly like a shot, using the video's own characters, sets
