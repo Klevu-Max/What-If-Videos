@@ -162,6 +162,21 @@ Never reuse another channel's premise either; the list above is there to show th
 - SETS deserve the same care: depth in 3 layers (front object, people, far background), real light sources, F.crowd for audiences
   (react: 'sit' | 'shock' | 'cheer'), small details that say who lives there. No flat empty rooms.
 
+## Motion (owner's rule, Dec 23, 2026: "make sure the animations are good")
+- Every person moves with F.act(t, keys): springs for turn, look, lean, tilt, pose (eyes first, then head, body, arms; hands drag and settle).
+  Never set a pose that pops from one frame to the next inside a shot, and never a frozen body: F.act adds breathing, weight shifts and
+  small eye moves. Working example with walking, talking, pointing, recoiling and a hand on the temple: iq/_people-demo/motion.js.
+- WALKING: always F.walk (steps match the distance, so feet do not slide); pass x, phase, walk, dir. Never slide a standing person.
+- ONE clear action per shot, started 2-4 frames BEFORE the word it belongs to, and give it 0.4-0.8 s. Then a reaction from someone else.
+- TALKING: F.speech(who, t) for mouth, nods and tilt on the words, plus a new gesture (F.PP.open, hands, present, point, a lean) about
+  every 1.5-2.5 s of speech. Listeners react: a blink, a glance away, a turn, a brow change.
+- Hands that touch something: a key with contact: true and p.reach; check 3 frames before, at and after the touch.
+- PROPS MOVE TOO: doors swing with weight, dials turn, paper bends, lights sway, screens flicker, crowds react (F.crowd). Nothing just
+  appears: it slides, drops, grows or is revealed by the camera.
+- CHECK before the full render: node engine/motioncheck.js; then for the 6 most active shots render 10-15 frames per second of the
+  action as a strip (not single stills) and Read them: arms take a natural path (never through the body or head), no sliding feet, no
+  snapping, no two people moving in perfect sync. Watch the pose in the FIRST frame of every shot: it starts mid-life, not from a T-pose.
+
 ## Cinematic pace (owner's rule, Dec 23, 2026: "cool and interesting to watch"; wins over the older shot lengths above)
 The owner sent a reference video in this genre and wants that energy. Take the TECHNIQUES only: never its story, names, characters,
 designs, arena, wording, or anybody's anime characters. Our cast, sets and look stay our own. None of this costs ElevenLabs credits.
