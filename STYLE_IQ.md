@@ -224,9 +224,14 @@ designs, arena, wording, or anybody's anime characters. Our cast, sets and look 
 - One clear focal point: a big character face (a third of the frame or more) with a specific, story-matching expression
   (suspicious side-eye, calm smirk, wide-eyed realization, worried glance at a clue; not the same shocked face every time), plus
   ONE key clue or object from the story drawn large and clean. Two characters only when the story is a confrontation.
-- Text: 0-4 words, huge (cap height at least 130 px at 1280x720, i.e. font ~280 px in panel space for Mont 900), thick dark
-  outline, one accent colour, and it must NOT repeat the title (it adds intrigue: "IT'S NOT A GHOST", "WHO HAS THE KEY?"). No text
-  on about one in four thumbnails.
+- TEXT (owner's rule, Dec 23, 2026): EVERY thumbnail shows "INFINITE IQ" huge, because those words grab attention (this replaces the old
+  "never repeat the title" and "sometimes no text" rules). Use F.iqTitle (engine/people.js): white INFINITE + glowing IQ in Anton, about
+  300-350 px in panel space, top of the frame, fully inside it, never over a face. At most ONE extra short hook (1-3 words or a number
+  that is true in the video), and only if it reads at 168x94; usually none. Example: iq/_people-demo/thumb.js -> thumb-vault.jpg.
+- MADE TO BE CLICKED: his eyes glow (glint: 1) and he is calm while someone else is losing it; faces at s 3000-3500 with turn and look aimed
+  at each other or at the clue; two fighting colours behind them (cool behind him, hot behind the threat); one object that raises a
+  question. Max 3 elements plus the text. Keep the bottom-right corner free (YouTube's time stamp covers it).
+- KEEP IT FRESH: the words stay, everything else changes: layout, colours, his expression, where the text sits, the IQ colour (cb).
 - Clean and high contrast: simple darkened or softly blurred set background, 3-4 main colours, strong rim light or glow behind the
   subject, nothing small or busy, at most one arrow or circle (often none), no emoji, no fake 3D gloss, no lens flares, no random
   sparkles, no misspelled or garbled text.
@@ -234,7 +239,7 @@ designs, arena, wording, or anybody's anime characters. Our cast, sets and look 
 - Variety: keep "thumb_log" in iq/stories.json ([{"date", "layout", "text"}]). Layouts: face + clue split, close-up clue in a hand
   with the face behind, two characters face-off, wide set with one lit detail, over-the-shoulder discovery, before/after split.
   Never repeat the layout of the last 3 videos; change the accent colour and the side the face is on from the previous video.
-- Check: Read it at full size and downscaled to 320x180 (the feed size). At 320x180 the face, the clue and the text must read
+- Check: Read it at full size, at 320x180 and at 168x94 (a phone's sidebar). Even at 168x94 the face, the clue and the text must read
   instantly. Fix and re-render (max 3 rounds). Commit thumb.jpg with the video's files. Upload it to Antwork (image/jpeg) and pass
   its firebasestorage url as YouTube platform_options.thumbnailUrl; if refused (e.g. channel not phone-verified), post without it
   and give the owner the url to add in YouTube Studio.
