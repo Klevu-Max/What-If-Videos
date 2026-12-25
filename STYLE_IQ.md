@@ -113,6 +113,7 @@ Credits: about 2,500 per video.
    14. A {place} With a Secret. A Kid With Infinite IQ.
    15. The {place} Looked Normal. Not to Infinite IQ.
    16. If You Had Infinite IQ, You'd Notice This {thing}
+   17. The {thing} Only Infinite IQ Could Beat
 - Stills check for landscape: Read the WHOLE 1920x1080 frame (contact sheet of full frames, not a panel crop): nothing under the
   captions or the HUD, text readable, every fact has its visual, mouths move with their speaker, hands touch what they touch.
 - Compress: `ffmpeg -i video.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 6000k -bufsize 12000k -c:a copy -movflags +faststart
@@ -161,6 +162,12 @@ Never reuse another channel's premise either; the list above is there to show th
 - CLOSE-UPS: s 1800-2600 with a blurred set behind; full figures s 600-800. Vary builds, ages, hair and outfits so silhouettes differ.
 - SETS deserve the same care: depth in 3 layers (front object, people, far background), real light sources, F.crowd for audiences
   (react: 'sit' | 'shock' | 'cheer'), small details that say who lives there. No flat empty rooms.
+
+## Hands (owner's feedback, Dec 25, 2026: the first close-up hand "looks awful", "the fingers look like sausages"; the redraw: "much better")
+- The people's own hands (engine/people.js: relax, point, open, fist / grip) are redrawn: tapered fingers, one joined outline. Keep them.
+- Close-up hands: copy bigHand (pointing), gripHand (holding paper: 'back' before the object, 'front' after) and remoteHand from
+  iq/unbeatable-vault/scene.js. Never build a hand from plain rounded bars: fingers taper, bend at joints, have a nail, creases and
+  knuckles, the back of the hand is as long as the index finger, and the cuff is drawn over the wrist.
 
 ## Motion (owner's rule, Dec 23, 2026: "make sure the animations are good")
 - Every person moves with F.act(t, keys): springs for turn, look, lean, tilt, pose (eyes first, then head, body, arms; hands drag and settle).

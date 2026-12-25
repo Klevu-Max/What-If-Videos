@@ -36,6 +36,37 @@
      "CO alarms on every level and outside bedrooms"
     ]
    }
+  },
+  {
+   "slug": "unbeatable-vault",
+   "title": "The Game Show Only Infinite IQ Could Beat",
+   "date": "2026-12-25",
+   "folder": "unbeatable-vault",
+   "cast": {
+    "N": [
+     "YOU",
+     "TtRFBnwQdH1k01vR0hMz"
+    ],
+    "HOST": [
+     "THE HOST",
+     "PeBp0Rr6ERdGp7q7ZHZI"
+    ],
+    "REESE": [
+     "REESE",
+     "vuw8rJElcMQRFPMdcL7R"
+    ],
+    "DAD": [
+     "DAD",
+     "pCL8Ua4MoAGISUaDmw69"
+    ]
+   },
+   "summary": "A live vault show nobody has won in 19 years. There is no code: the host picks five digits after hearing the guess, never the contestant's digits, never one twice, always starting at the bottom of the keypad and going round clockwise. Saying 5-2-6-8-4 leaves only 0-7-1-3-9. A sealed letter, held by the reporter who once mocked his dad, names that code and is postmarked nine years ago: dad worked it out and mailed it to himself.",
+   "shape": "he guesses wrong on purpose (a forced choice); the proof is an old letter from someone nobody believed; the opponent offers him the win and he refuses; last turn: he never knew what the letter said, the worn remote buttons told him which number to say",
+   "facts": [
+    "1950s quiz shows were fixed; a contestant mailed himself the answers and the dates proved it",
+    "1960 law against rigging broadcast contests",
+    "program guessed people's next random digit 27% vs 11% by luck (Schulz et al. 2012)"
+   ]
   }
  ],
  "title_log": [
@@ -48,6 +79,11 @@
    "date": "2026-12-23",
    "template": 11,
    "title": "The 2 AM Haunting Wasn't an Accident"
+  },
+  {
+   "date": "2026-12-25",
+   "template": 17,
+   "title": "The Game Show Only Infinite IQ Could Beat"
   }
  ],
  "thumb_log": [
@@ -57,11 +93,18 @@
    "text": "FOUND IT",
    "accent": "yellow",
    "face_side": "right"
+  },
+  {
+   "date": "2026-12-25",
+   "layout": "two characters face-off",
+   "text": "INFINITE IQ",
+   "accent": "cyan vs red, gold glow",
+   "face_side": "left"
   }
  ],
  "next_stories": [
   {
-   "used": false,
+   "used": true,
    "slug": "unbeatable-vault",
    "premise": "A live TV game show with a vault nobody has opened in nineteen years. You are fifteen, and it ruined your dad.",
    "title_ideas": [

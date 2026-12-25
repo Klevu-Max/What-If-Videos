@@ -1,0 +1,262 @@
+[
+ {
+  "who": "N",
+  "text": "[calmly] Nine seconds left. Four million people are watching you pick a number. It's the wrong number. And because you have infinite IQ, you know it's wrong. That's the plan.",
+  "prompt": "[calmly] Nine seconds left. Four million people are watching you pick a number. It's the wrong number. And because you have infinite IQ, you know it's wrong. That's the plan."
+ },
+ {
+  "who": "N",
+  "text": "One hour earlier. This is The Vault. One live show a year, for nineteen years. Five digits. One guess. Ten million dollars. And nobody has ever opened it.",
+  "prompt": "[casually] One hour earlier. This is The Vault. One live show a year, for nineteen years. Five digits. One guess. Ten million dollars. And nobody has ever opened it."
+ },
+ {
+  "who": "HOST",
+  "text": "[showman, playful] Our youngest contestant ever! He's fifteen, folks! [chuckles] Somebody call his mom!",
+  "prompt": "[showman, playful] Our youngest contestant ever! He's fifteen, folks! [chuckles] Somebody call his mom!"
+ },
+ {
+  "who": "N",
+  "text": "They laugh. Good. Forty thousand people took the entry test. With infinite IQ, you got every question right. Then you went back and changed two answers. So nobody would look you up.",
+  "prompt": "[casually] They laugh. Good. Forty thousand people took the entry test. With infinite IQ, you got every question right. Then you went back and changed two answers. So nobody would look you up."
+ },
+ {
+  "who": "N",
+  "text": "Before the clock starts, you do three strange things. One. You hand a sealed envelope to a woman in the front row.",
+  "prompt": "[casually] Before the clock starts, you do three strange things. One. You hand a sealed envelope to a woman in the front row."
+ },
+ {
+  "who": "REESE",
+  "text": "[coldly] I'm a reporter, kid. I don't do favors for contestants.",
+  "prompt": "[coldly] I'm a reporter, kid. I don't do favors for contestants."
+ },
+ {
+  "who": "N",
+  "text": "[calmly] Perfect. Just don't open it until I ask.",
+  "prompt": "[calmly] Perfect. Just don't open it until I ask."
+ },
+ {
+  "who": "HOST",
+  "text": "[amused] And what's in there?",
+  "prompt": "[amused] And what's in there?"
+ },
+ {
+  "who": "N",
+  "text": "[dryly] Homework.",
+  "prompt": "[dryly] Homework."
+ },
+ {
+  "who": "N",
+  "text": "Two. You ask for camera four to stay on his hands. And three. You ask him one question. When was the code set?",
+  "prompt": "[casually] Two. You ask for camera four to stay on his hands. And three. You ask him one question. When was the code set?"
+ },
+ {
+  "who": "HOST",
+  "text": "[proudly] Nine o'clock this morning. Locked in. Not even I can change it.",
+  "prompt": "[proudly] Nine o'clock this morning. Locked in. Not even I can change it."
+ },
+ {
+  "who": "N",
+  "text": "That sentence is going to end his career. He just doesn't know it yet.",
+  "prompt": "That sentence is going to end his career. He just doesn't know it yet."
+ },
+ {
+  "who": "N",
+  "text": "Ten minutes on the clock. The studio is packed with clues. Stopped clocks. One wrong light. Infinite IQ puts it together in eleven seconds. Four, four, seven, one, nine. And it's a trap. Last year's puzzle had a perfect answer too. The contestant got it right. And the vault still said no.",
+  "prompt": "[casually] Ten minutes on the clock. The studio is packed with clues. Stopped clocks. One wrong light. Infinite IQ puts it together in eleven seconds. Four, four, seven, one, nine. And it's a trap. Last year's puzzle had a perfect answer too. The contestant got it right. And the vault still said no."
+ },
+ {
+  "who": "N",
+  "text": "So stop studying the vault. Study the man. Watch any finale with the sound off. The contestant speaks. He waits. And only then, he types the real code. [pause] There is no code. Not until you open your mouth. He hears your number, and he picks a different one. His keypad opens that door for anything he types.",
+  "prompt": "[casually] So stop studying the vault. Study the man. Watch any finale with the sound off. The contestant speaks. He waits. And only then, he types the real code. [pause] There is no code. Not until you open your mouth. He hears your number, and he picks a different one. His keypad opens that door for anything he types."
+ },
+ {
+  "who": "N",
+  "text": "One man worked that out before you. Nine years ago. He said it on live TV.",
+  "prompt": "One man worked that out before you. Nine years ago. He said it on live TV."
+ },
+ {
+  "who": "DAD",
+  "text": "[desperate, shouting] There is no code! He's making it up!",
+  "prompt": "[desperate, shouting] There is no code! He's making it up!"
+ },
+ {
+  "who": "N",
+  "text": "No proof. Security dragged him out. The headline said, sore loser. He still watches the old tapes. Every night, with the remote in his hand. [pause] You were six. He's your dad.",
+  "prompt": "[casually] No proof. Security dragged him out. The headline said, sore loser. He still watches the old tapes. Every night, with the remote in his hand. [pause] You were six. He's your dad."
+ },
+ {
+  "who": "HOST",
+  "text": "[smiling] We found a little clip backstage, folks. Anybody remember this man?",
+  "prompt": "[smiling] We found a little clip backstage, folks. Anybody remember this man?"
+ },
+ {
+  "who": "N",
+  "text": "And there's your mistake. You planned for every number. You never planned for this. Four million people are laughing at him. Again. And he's outside in the van, listening. Infinite IQ can't tell you how low a scared man will go.",
+  "prompt": "[casually] And there's your mistake. You planned for every number. You never planned for this. Four million people are laughing at him. Again. And he's outside in the van, listening. Infinite IQ can't tell you how low a scared man will go."
+ },
+ {
+  "who": "N",
+  "text": "Commercial break. Three minutes. He leans in, and the smile switches off.",
+  "prompt": "Commercial break. Three minutes. He leans in, and the smile switches off."
+ },
+ {
+  "who": "HOST",
+  "text": "[quietly, tired] You've got his eyes. There's no ten million. There hasn't been for years. There's four hundred people who work here, and they all pay rent. So I'll type your number. You win. Everybody goes home.",
+  "prompt": "[quietly, tired] You've got his eyes. There's no ten million. There hasn't been for years. There's four hundred people who work here, and they all pay rent. So I'll type your number. You win. Everybody goes home."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] And my dad?",
+  "prompt": "[quietly] And my dad?"
+ },
+ {
+  "who": "HOST",
+  "text": "[softly] Stays a sore loser.",
+  "prompt": "[softly] Stays a sore loser."
+ },
+ {
+  "who": "N",
+  "text": "Infinite IQ runs both futures. Say yes, and you're famous by midnight. Say no, and you could end up exactly like him. [pause] No.",
+  "prompt": "[casually] Infinite IQ runs both futures. Say yes, and you're famous by midnight. Say no, and you could end up exactly like him. [pause] No."
+ },
+ {
+  "who": "HOST",
+  "text": "[coldly] Then I promise you one thing. Whatever's in that envelope, I won't type it.",
+  "prompt": "[coldly] Then I promise you one thing. Whatever's in that envelope, I won't type it."
+ },
+ {
+  "who": "N",
+  "text": "Two minutes left. Now he'll be careful. Good. Careful people have habits. People are terrible at being random. In one study, a program guessed people's next number twenty-seven percent of the time. Pure luck gets eleven. And those were strangers. You have nineteen years of one man.",
+  "prompt": "[casually] Two minutes left. Now he'll be careful. Good. Careful people have habits. People are terrible at being random. In one study, a program guessed people's next number twenty-seven percent of the time. Pure luck gets eleven. And those were strangers. You have nineteen years of one man."
+ },
+ {
+  "who": "N",
+  "text": "Put every wrong guess next to the code he typed. Rule one. He never uses a digit you said. If one digit matches, people want a second try. Rule two. He never uses the same digit twice. And rule three, he doesn't even know about. Forget the numbers. Watch his finger.",
+  "prompt": "[casually] Put every wrong guess next to the code he typed. Rule one. He never uses a digit you said. If one digit matches, people want a second try. Rule two. He never uses the same digit twice. And rule three, he doesn't even know about. Forget the numbers. Watch his finger."
+ },
+ {
+  "who": "N",
+  "text": "Nine seconds left. Four million people. [slowly] Five. Two. Six. Eight. Four.",
+  "prompt": "[casually] Nine seconds left. Four million people. [slowly] Five. Two. Six. Eight. Four."
+ },
+ {
+  "who": "HOST",
+  "text": "[slowly] Final answer?",
+  "prompt": "[slowly] Final answer?"
+ },
+ {
+  "who": "N",
+  "text": "[calmly] Final answer.",
+  "prompt": "[calmly] Final answer."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] He looks at the envelope. He looks at you. Then his finger goes down.",
+  "prompt": "[quietly] He looks at the envelope. He looks at you. Then his finger goes down."
+ },
+ {
+  "who": "HOST",
+  "text": "[showman] Zero! Seven! One! Three! Nine! [chuckles] Not a single digit, folks! Give him a hand!",
+  "prompt": "[showman] Zero! Seven! One! Three! Nine! [chuckles] Not a single digit, folks! Give him a hand!"
+ },
+ {
+  "who": "N",
+  "text": "[calmly] Now you can open it.",
+  "prompt": "[calmly] Now you can open it."
+ },
+ {
+  "who": "REESE",
+  "text": "[reading slowly] Say, five, two, six, eight, four. He'll wait. Then he'll type, zero. Seven. One. Three. Nine.",
+  "prompt": "[reading slowly] Say, five, two, six, eight, four. He'll wait. Then he'll type, zero. Seven. One. Three. Nine."
+ },
+ {
+  "who": "HOST",
+  "text": "[nervous laugh] He stole it! Somebody gave him the code this morning!",
+  "prompt": "[nervous laugh] He stole it! Somebody gave him the code this morning!"
+ },
+ {
+  "who": "N",
+  "text": "[calmly] Read the postmark.",
+  "prompt": "[calmly] Read the postmark."
+ },
+ {
+  "who": "REESE",
+  "text": "[stunned] It's stamped right across the seal. [pause] This was mailed nine years ago.",
+  "prompt": "[stunned] It's stamped right across the seal. [pause] This was mailed nine years ago."
+ },
+ {
+  "who": "N",
+  "text": "So how does a nine-year-old letter know a code he locked in this morning? It can't. Unless there never was a code. You took the middle of the keypad. So all he had left were the corners, and the zero. And in nineteen years, his finger always starts at the bottom, and goes around like a clock. Zero. Seven. One. Three. Nine. You didn't guess his number. You chose it for him.",
+  "prompt": "[casually] So how does a nine-year-old letter know a code he locked in this morning? It can't. Unless there never was a code. You took the middle of the keypad. So all he had left were the corners, and the zero. And in nineteen years, his finger always starts at the bottom, and goes around like a clock. Zero. Seven. One. Three. Nine. You didn't guess his number. You chose it for him."
+ },
+ {
+  "who": "N",
+  "text": "In the nineteen fifties, some of America's biggest quiz shows were secretly fixed. One contestant mailed himself the answers before he went on. The dates on those letters proved it. Dad did the same. And since nineteen sixty, rigging a TV contest to fool the audience is against federal law. Camera four got all of it.",
+  "prompt": "[casually] In the nineteen fifties, some of America's biggest quiz shows were secretly fixed. One contestant mailed himself the answers before he went on. The dates on those letters proved it. Dad did the same. And since nineteen sixty, rigging a TV contest to fool the audience is against federal law. Camera four got all of it."
+ },
+ {
+  "who": "N",
+  "text": "Then you do what nobody has done in nineteen years. You walk inside. [pause] Ten million dollars in gold. You push it with one finger.",
+  "prompt": "[casually] Then you do what nobody has done in nineteen years. You walk inside. [pause] Ten million dollars in gold. You push it with one finger."
+ },
+ {
+  "who": "N",
+  "text": "[dryly] Painted foam.",
+  "prompt": "[dryly] Painted foam."
+ },
+ {
+  "who": "HOST",
+  "text": "[quietly] I could have let you win.",
+  "prompt": "[quietly] I could have let you win."
+ },
+ {
+  "who": "N",
+  "text": "You offered. I didn't come here to win.",
+  "prompt": "You offered. I didn't come here to win."
+ },
+ {
+  "who": "REESE",
+  "text": "[softly] I wrote that headline. Sore loser. Where is he?",
+  "prompt": "[softly] I wrote that headline. Sore loser. Where is he?"
+ },
+ {
+  "who": "N",
+  "text": "Parking lot. Level two.",
+  "prompt": "Parking lot. Level two."
+ },
+ {
+  "who": "N",
+  "text": "By midnight, there's a new headline. Next year, the show comes back. New host. Real code. [pause] But what you remember is the van.",
+  "prompt": "[casually] By midnight, there's a new headline. Next year, the show comes back. New host. Real code. [pause] But what you remember is the van."
+ },
+ {
+  "who": "DAD",
+  "text": "[quietly] I never told you what was in that letter. Did you open it?",
+  "prompt": "[quietly] I never told you what was in that letter. Did you open it?"
+ },
+ {
+  "who": "N",
+  "text": "No.",
+  "prompt": "No."
+ },
+ {
+  "who": "DAD",
+  "text": "[softly] Then how did you know which number to say?",
+  "prompt": "[softly] Then how did you know which number to say?"
+ },
+ {
+  "who": "N",
+  "text": "Infinite IQ can't see through paper. But it can see a remote. Five buttons, worn blank. Five, two, six, eight, four. You've been practicing for nine years.",
+  "prompt": "[casually] Infinite IQ can't see through paper. But it can see a remote. Five buttons, worn blank. Five, two, six, eight, four. You've been practicing for nine years."
+ },
+ {
+  "who": "DAD",
+  "text": "[laughs softly] What if you'd been wrong?",
+  "prompt": "[laughs softly] What if you'd been wrong?"
+ },
+ {
+  "who": "N",
+  "text": "[warmly] Then I'd be a sore loser. Like my dad. [pause] So. What should you have infinite IQ in next?",
+  "prompt": "[warmly] Then I'd be a sore loser. Like my dad. [pause] So. What should you have infinite IQ in next?"
+ }
+]
