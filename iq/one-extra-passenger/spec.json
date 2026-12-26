@@ -1,0 +1,859 @@
+{
+ "style": "iq",
+ "flat": true,
+ "landscape": true,
+ "title": "What If You Had Infinite IQ on a Plane With One Extra Passenger?",
+ "music": "mystery",
+ "cast": {
+  "N": {
+   "name": "YOU",
+   "color": "#5ff2ff"
+  },
+  "MOM": {
+   "name": "MOM",
+   "color": "#ffb27a"
+  },
+  "VOSS": {
+   "name": "HEAD OF SAFETY",
+   "color": "#c9b8ff"
+  },
+  "CAP": {
+   "name": "THE CAPTAIN",
+   "color": "#8fd0ff"
+  },
+  "LEAD": {
+   "name": "FLIGHT ATTENDANT",
+   "color": "#ff9db0"
+  },
+  "HALE": {
+   "name": "ROW 14",
+   "color": "#d9d2b8"
+  }
+ },
+ "voices": {
+  "N": "TtRFBnwQdH1k01vR0hMz",
+  "MOM": "XrExE9yKIg1WjnnlVkGX",
+  "VOSS": "cjVigY5qzO86Huf0OWal",
+  "CAP": "CwhRBWXzGAHq8TQ4Fs17",
+  "LEAD": "hpp4J3VqNfWAUOO0d1Us",
+  "HALE": "pqHfZKP75CvOlQylNhV4"
+ },
+ "beats": [
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Thirty-seven thousand feet. A hundred and fifty-one people on the list. Infinite IQ just counted a hundred and fifty-two. [pause] And nobody opened the door."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Three hours earlier. Mom begs you not to fly."
+    },
+    {
+     "who": "MOM",
+     "text": "[pleading] Please. Not that one."
+    },
+    {
+     "who": "N",
+     "text": "She used to fix them. Then they fired her. So infinite IQ gives her the odds. One in thirteen million."
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "You board last. You count the shadows going in. One fifty-two, with you. Someone in uniform pulls your belt tight. Taps it twice. You don't look up. You're texting Mom. Stop worrying. I checked the numbers."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "CAP",
+     "text": "[warmly] Evening, folks. A hundred and fifty-one of us tonight, crew included."
+    },
+    {
+     "who": "N",
+     "text": "[calmly] No. [pause] Somebody on this plane isn't on the list. And the wheels just left the ground."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "So you walk. Every row. Every face. A hundred and forty-five passengers. Plus six crew, it's printed on the form. One fifty-one. Perfect. And wrong. The baby in row nine? Under two, they can fly on a lap. But she's on the list too."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[calmly] Does every passenger have a ticket?"
+    },
+    {
+     "who": "LEAD",
+     "text": "[friendly] Every passenger, hon. Go sit down."
+    },
+    {
+     "who": "N",
+     "text": "She's telling the truth. That's what bothers you."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "VOSS",
+     "text": "[calm] You're the boy who's counting. I run safety for this airline. What did you get?"
+    },
+    {
+     "who": "N",
+     "text": "[calmly] One too many."
+    },
+    {
+     "who": "VOSS",
+     "text": "[amused] Then the list is wrong, or you are. Which one would you bet on?"
+    },
+    {
+     "who": "N",
+     "text": "Infinite IQ looks at his hands. He flies every week. And he's holding that seat like it's about to drop. The head of safety is scared of this plane."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Then you see it. Row fourteen. One man. Two seats. A coat over the second one. And something under it, wearing a seat belt. So you say it, in front of everyone. [pause] Who's under the coat?"
+    }
+   ],
+   "hold": 1.0
+  },
+  {
+   "lines": [
+    {
+     "who": "HALE",
+     "text": "[quietly] My wife. [pause] She always wanted the window."
+    },
+    {
+     "who": "N",
+     "text": "[quietly] He paid for both seats. [pause] A hundred and fifty people stare at you."
+    },
+    {
+     "who": "VOSS",
+     "text": "[gently] Sit down, son. Nobody's going to listen to you now."
+    },
+    {
+     "who": "N",
+     "text": "And he's right."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Here's what infinite IQ can't do. It can't make people believe you. And it can't make you listen. Mom never asked for the odds. She said, not that one."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Then your ears pop. That's pressure. But you're not climbing. The chips in row twelve swell up like a balloon. And everyone's laughing. At nothing. So you try an easy one. Seventeen times twenty-three. [pause] Four seconds. It has never taken you four seconds. [pause] There's nothing wrong with your brain. There's something wrong with the air."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Up here, the air's too thin to think in. So planes pump it up. This one's leaking. Slowly. And it doesn't hurt. You feel great. You get stupid. Then you fall asleep. Somebody should have warned you. [pause] Somebody did."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "So infinite IQ goes back to the one number it never checked. You counted every passenger. The crew was just printed on the form. The rule is one flight attendant for every fifty seats. This plane needs four. [slowly] One. Two. Three. Four. [pause] Five."
+    }
+   ],
+   "hold": 1.6
+  },
+  {
+   "lines": [
+    {
+     "who": "MOM",
+     "text": "[quietly] I told you not to get on this plane."
+    },
+    {
+     "who": "N",
+     "text": "[stunned] Mom."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Her old badge still worked. Crews change every day. Each of them thought she was with somebody else."
+    },
+    {
+     "who": "MOM",
+     "text": "[urgent] It's leaking at the back door. And the pressure sensor lies. Fine on the ground. Wrong in the cold. I reported it twice."
+    },
+    {
+     "who": "VOSS",
+     "text": "[calm] It passed every test. That's why I closed it. And that's why she doesn't work here."
+    },
+    {
+     "who": "MOM",
+     "text": "[softly] One word at the gate, and they'd have walked me off. And you'd have flown without me."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "VOSS",
+     "text": "[chuckles] Look around. Nobody's in trouble. I've never felt better."
+    },
+    {
+     "who": "N",
+     "text": "[flatly] That's the symptom."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "The lead attendant is pouring coffee. The cup's been full for a while. You take the phone out of her hand."
+    },
+    {
+     "who": "CAP",
+     "text": "[cheerful, dreamy] Pressure reads normal, kid. Relax."
+    },
+    {
+     "who": "N",
+     "text": "He's breathing it too. The cabin masks drop on their own. The pilots have to put theirs on. And first, they have to believe it. Infinite IQ gives you nine minutes."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Nobody believes you. You were wrong once tonight. So don't ask him to believe you. [pause] Captain. One question, then I'll sit down. Say your flight number. Backwards."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "CAP",
+     "text": "[chuckles] Four one seven two? Easy. Two. [long pause] Two. [pause] Four. [long pause] Two."
+    }
+   ],
+   "hold": 1.8
+  },
+  {
+   "lines": [
+    {
+     "who": "CAP",
+     "text": "[serious] Masks on. Both of us. Now."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "The nose drops. On purpose. Ten thousand feet, where everyone can breathe. The masks come down. Yours first. Then row fourteen. His hands are shaking. He lets you help."
+    }
+   ],
+   "hold": 1.2
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "A hundred and fifty-two people walk off. Two officers want one of them."
+    },
+    {
+     "who": "VOSS",
+     "text": "[tired] She was right about the plane. I signed it off. [pause] If you're taking somebody, start with me."
+    },
+    {
+     "who": "N",
+     "text": "He got on tonight to prove her wrong."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Where were you the whole time?"
+    },
+    {
+     "who": "MOM",
+     "text": "[softly] Row eighteen. You didn't look up."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Infinite IQ plays it back. The hand on your belt. Two taps. You hit send. And right above you, a phone buzzed."
+    }
+   ],
+   "hold": 1.1
+  },
+  {
+   "lines": [
+    {
+     "who": "MOM",
+     "text": "[warmly] I got your text."
+    },
+    {
+     "who": "N",
+     "text": "[softly] You counted everyone on that plane. Except the one who got on for you. [pause] So. What should you have infinite IQ in next?"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "sfx": [
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 0,
+   "at": 0,
+   "gain": 0.3,
+   "word": "Thirty-seven"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 1,
+   "at": 0,
+   "gain": 0.3,
+   "word": "So"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 2,
+   "at": 0.0,
+   "gain": 0.3,
+   "word": "You",
+   "nth": 1
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 3,
+   "at": 0.15,
+   "gain": 0.3,
+   "word": "No"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 4,
+   "at": -0.1,
+   "gain": 0.28,
+   "word": "hundred"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 5,
+   "at": 0,
+   "gain": 0.28,
+   "word": "She's"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 6,
+   "at": 0.05,
+   "gain": 0.3,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 7,
+   "at": 0.05,
+   "gain": 0.3,
+   "word": "see"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 10,
+   "at": 0.2,
+   "gain": 0.3,
+   "word": "So"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 11,
+   "at": 0.3,
+   "gain": 0.28,
+   "word": "Up"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 12,
+   "at": 0.1,
+   "gain": 0.3,
+   "word": "IQ"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 15,
+   "at": 0,
+   "gain": 0.3,
+   "word": "Nobody's"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 16,
+   "at": 0.2,
+   "gain": 0.28,
+   "word": "He's"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 17,
+   "at": 0,
+   "gain": 0.28,
+   "word": "So"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 23,
+   "at": 0.25,
+   "gain": 0.32,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 24,
+   "at": 0.6,
+   "gain": 0.25,
+   "word": "So"
+  },
+  {
+   "file": "sfx/whistle.mp3",
+   "beat": 0,
+   "at": -0.2,
+   "gain": 0.35,
+   "word": "nobody"
+  },
+  {
+   "file": "sfx/whistle.mp3",
+   "beat": 11,
+   "at": 0.7,
+   "gain": 0.3,
+   "word": "This"
+  },
+  {
+   "file": "sfx/whistle.mp3",
+   "beat": 14,
+   "at": -0.3,
+   "gain": 0.3,
+   "word": "back"
+  },
+  {
+   "file": "sfx/buckle.mp3",
+   "beat": 2,
+   "at": 0.55,
+   "gain": 0.5,
+   "word": "uniform"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 2,
+   "at": 0.28,
+   "gain": 0.5,
+   "word": "Taps"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 2,
+   "at": 0.62,
+   "gain": 0.5,
+   "word": "Taps"
+  },
+  {
+   "file": "sfx/buzzphone.mp3",
+   "beat": 2,
+   "at": 0.75,
+   "gain": 0.6,
+   "word": "numbers"
+  },
+  {
+   "file": "sfx/chime.mp3",
+   "beat": 3,
+   "at": -0.55,
+   "gain": 0.3
+  },
+  {
+   "file": "sfx/gasp.mp3",
+   "beat": 7,
+   "at": 0.5,
+   "gain": 0.3,
+   "word": "coat",
+   "nth": 1
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 1,
+   "at": 0.4,
+   "gain": 0.5,
+   "word": "Then"
+  },
+  {
+   "file": "sfx/chime.mp3",
+   "beat": 16,
+   "at": -0.5,
+   "gain": 0.18,
+   "word": "Pressure"
+  },
+  {
+   "file": "sfx/buzz.mp3",
+   "beat": 10,
+   "at": -1.1,
+   "gain": 0.22,
+   "word": "Four"
+  },
+  {
+   "file": "sfx/buzz.mp3",
+   "beat": 10,
+   "at": 0.35,
+   "gain": 0.18,
+   "word": "seconds"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 12,
+   "at": 0.0,
+   "gain": 0.25,
+   "word": "One"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 12,
+   "at": 0,
+   "gain": 0.25,
+   "word": "Two"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 12,
+   "at": 0,
+   "gain": 0.25,
+   "word": "Three"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 12,
+   "at": 0,
+   "gain": 0.25,
+   "word": "Four"
+  },
+  {
+   "file": "sfx/gasp.mp3",
+   "beat": 12,
+   "at": 0.1,
+   "gain": 0.5,
+   "word": "Five"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 14,
+   "at": -0.75,
+   "gain": 0.4,
+   "word": "twice"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 14,
+   "at": -0.25,
+   "gain": 0.4,
+   "word": "twice"
+  },
+  {
+   "file": "sfx/masks.mp3",
+   "beat": 20,
+   "at": -0.05,
+   "gain": 0.55,
+   "word": "The",
+   "nth": 1
+  },
+  {
+   "file": "sfx/whistle.mp3",
+   "beat": 20,
+   "at": 0,
+   "gain": 0.2,
+   "word": "nose"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 4,
+   "at": 0,
+   "gain": 0.4,
+   "word": "Every"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 8,
+   "at": -0.3,
+   "gain": 0.35,
+   "word": "right"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 21,
+   "at": -0.2,
+   "gain": 0.35,
+   "word": "hundred"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 20,
+   "at": -0.1,
+   "gain": 0.35,
+   "word": "Then"
+  },
+  {
+   "file": "sfx/buckle.mp3",
+   "beat": 23,
+   "at": -0.35,
+   "gain": 0.4,
+   "word": "belt"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 23,
+   "at": -0.2,
+   "gain": 0.5,
+   "word": "taps"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 23,
+   "at": 0.12,
+   "gain": 0.5,
+   "word": "taps"
+  },
+  {
+   "file": "sfx/buzzphone.mp3",
+   "beat": 23,
+   "at": -0.55,
+   "gain": 0.6,
+   "word": "buzzed"
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 0,
+   "at": 0,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 3,
+   "at": 7.6,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 0.0,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 9.2,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 18.4,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 27.599999999999998,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 36.8,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 46.0,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 55.199999999999996,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 64.39999999999999,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 73.6,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 82.8,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 92.0,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 101.19999999999999,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 110.39999999999999,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 119.6,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 128.79999999999998,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 138.0,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 147.2,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 156.39999999999998,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 165.6,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 174.79999999999998,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 184.0,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 193.2,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 202.39999999999998,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 211.6,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 220.79999999999998,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 229.99999999999997,
+   "gain": 0.07
+  },
+  {
+   "file": "sfx/humf.mp3",
+   "beat": 4,
+   "at": 239.2,
+   "gain": 0.07
+  }
+ ]
+}

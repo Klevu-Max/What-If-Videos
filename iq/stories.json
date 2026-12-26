@@ -67,6 +67,122 @@
     "1960 law against rigging broadcast contests",
     "program guessed people's next random digit 27% vs 11% by luck (Schulz et al. 2012)"
    ]
+  },
+  {
+   "slug": "one-extra-passenger",
+   "title": "What If You Had Infinite IQ on a Plane With One Extra Passenger?",
+   "date": "2026-12-27",
+   "cast": [
+    {
+     "name": "You (narrator)",
+     "voice_id": "TtRFBnwQdH1k01vR0hMz"
+    },
+    {
+     "name": "Mom",
+     "voice_id": "XrExE9yKIg1WjnnlVkGX"
+    },
+    {
+     "name": "Voss, head of safety",
+     "voice_id": "cjVigY5qzO86Huf0OWal"
+    },
+    {
+     "name": "The Captain",
+     "voice_id": "CwhRBWXzGAHq8TQ4Fs17"
+    },
+    {
+     "name": "Lead flight attendant",
+     "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+    },
+    {
+     "name": "Walter Hale, row 14",
+     "voice_id": "pqHfZKP75CvOlQylNhV4"
+    }
+   ],
+   "summary": "His mother, a fired aircraft mechanic, begs him not to take this flight; he answers with the odds. In the air he counts 152 people when the list says 151, accuses a widower of hiding someone, and loses everyone's trust. When even an easy sum takes him four seconds he understands that the cabin is slowly losing air. The one number he never checked was the crew: there are five flight attendants, not four, and the fifth is his mother, who got on because he would not listen. Nobody believes them, so he asks the captain one question that lets the captain find out for himself. Safe landing; the safety boss owns up; the replay shows she was the one who fastened his belt in the first minutes.",
+   "shape": "a count that does not add up -> wrong man -> his own brain becomes the clue -> the uncounted person is his mother -> a question instead of an argument",
+   "facts": [
+    {
+     "fact": "In 2018 to 2022 the risk of dying on a commercial flight was about 1 in 13.7 million passenger boardings (MIT); the video says one in thirteen million.",
+     "url": "https://news.mit.edu/2024/study-flying-keeps-getting-safer-0807"
+    },
+    {
+     "fact": "US airlines need at least one flight attendant per 50 passenger seats; a plane with 151 to 200 seats needs four.",
+     "url": "https://www.law.cornell.edu/cfr/text/14/121.391"
+    },
+    {
+     "fact": "Children under two may fly on an adult's lap (the FAA strongly recommends a child seat instead).",
+     "url": "https://www.faa.gov/travelers/flychildren"
+    },
+    {
+     "fact": "Ears pop on planes because the cabin pressure changes.",
+     "url": "https://www.mentalfloss.com/science/biology/why-do-our-ears-pop-when-we-ride-airplanes"
+    },
+    {
+     "fact": "A sealed chip bag puffs up when the air pressure around it drops.",
+     "url": "https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/"
+    },
+    {
+     "fact": "Too little oxygen can feel good: people in tests could not write their name properly but believed they were doing fine, and loss of judgment is usually the first sign.",
+     "url": "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Hypoxia.pdf"
+    },
+    {
+     "fact": "Cabin oxygen masks drop automatically (on the Boeing 737 in the FAA's example, at a cabin altitude of 14,000 feet); pilots put on their own masks and descend.",
+     "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/HCY522"
+    },
+    {
+     "fact": "Airline crews change all the time and often meet only about an hour before the flight.",
+     "url": "https://blog.klm.com/a-cabin-attendants-stories-a-new-day-a-new-team/"
+    },
+    {
+     "fact": "When a cabin loses pressure, pilots put on masks and descend to about 10,000 feet, where passengers can breathe without masks.",
+     "url": "https://jalopnik.com/1910073/plane-loses-cabin-pressure-what-happens/"
+    }
+   ],
+   "folder": "one-extra-passenger"
+  },
+  {
+   "slug": "town-that-cannot-lie",
+   "title": "What If You Had Infinite IQ in a Town Where Nobody Can Lie?",
+   "date": "2026-12-29",
+   "cast": {
+    "N": [
+     "YOU",
+     "TtRFBnwQdH1k01vR0hMz"
+    ],
+    "JUDGE": [
+     "THE JUDGE",
+     "pqHfZKP75CvOlQylNhV4"
+    ],
+    "JOSIE": [
+     "JOSIE",
+     "dmWfLQZJq7wNPv9WmtiM"
+    ],
+    "WALT": [
+     "WALT",
+     "kSSJYNGo5Kev6qgwVloV"
+    ]
+   },
+   "summary": "In Verity a lie you know is false turns your throat and face blue for a day (a written one, the hand). A sick boy's $9,000 medicine money vanishes and 200 people say 'it wasn't me' without a mark. The hero trusts the skin and exposes Walt, the boy's own father, whose only lie was telling his son he would be okay. The beloved judge had answered a yes-or-no question with a true story. The hero lies in public and turns blue; when Walt breaks down the judge comforts him with a true sentence only the thief could know, and his clean skin convicts him. Last turn: the judge never said he was burned, he only asked; under the gloves his hand is blue from writing 'No crime since day one' every night.",
+   "shape": "he accuses the wrong person in the middle; he tells the first lie himself as bait; the thief is caught by kindness and by clean skin; last turn: a question and a pair of gloves planted early",
+   "facts": [
+    {
+     "fact": "People tell lies from truths correctly about 54% of the time, just above a coin flip",
+     "source": "https://www.scientificamerican.com/article/humans-are-pretty-lousy-lie-detectors/"
+    },
+    {
+     "fact": "A polygraph records signs like heart rate, breathing and sweating, which also change in honest people who are nervous",
+     "source": "https://www.apa.org/topics/cognitive-neuroscience/polygraph"
+    },
+    {
+     "fact": "In Bronston v. United States (1973) a unanimous US Supreme Court held that a true but evasive answer about a Swiss bank account was not perjury",
+     "source": "https://supreme.justia.com/cases/federal/us/409/352/"
+    },
+    {
+     "fact": "Misleading someone with true statements is called paltering, and over half of the executives surveyed in one Harvard negotiation course admitted doing it",
+     "source": "https://www.apa.org/news/press/releases/2016/12/true-lies"
+    }
+   ],
+   "folder": "town-that-cannot-lie"
   }
  ],
  "title_log": [
@@ -85,6 +201,16 @@
    "template": 1,
    "title": "What If You Had Infinite IQ on a Rigged Game Show?",
    "note": "renamed Dec 26; first title: The Game Show Only Infinite IQ Could Beat (1.1% CTR)"
+  },
+  {
+   "date": "2026-12-27",
+   "template": 1,
+   "title": "What If You Had Infinite IQ on a Plane With One Extra Passenger?"
+  },
+  {
+   "date": "2026-12-29",
+   "template": 1,
+   "title": "What If You Had Infinite IQ in a Town Where Nobody Can Lie?"
   }
  ],
  "thumb_log": [
@@ -102,6 +228,20 @@
    "accent": "gold on dark",
    "face_side": "left",
    "note": "replaced Dec 26"
+  },
+  {
+   "date": "2026-12-27",
+   "layout": "grey plane aisle, one glowing red-edged silhouette in the middle, his alarmed face big on the right, count on the left",
+   "text": "151 struck out, 152",
+   "accent": "red",
+   "face_side": "right"
+  },
+  {
+   "date": "2026-12-29",
+   "layout": "one big half-blue face in the centre, two strangers' hands pointing at it from both sides",
+   "text": "LIAR",
+   "accent": "blue face on red",
+   "face_side": "center"
   }
  ],
  "next_stories": [
@@ -139,7 +279,7 @@
    "thumbnail": "Draft made with the owner on Dec 23: iq/_people-demo/thumb.js (preview thumb-vault.jpg): two characters face-off, him left and calm with glowing eyes, the vault between, the host right and shocked, INFINITE IQ across the top. Use it, redrawn with the final vault."
   },
   {
-   "used": false,
+   "used": true,
    "date": "2026-12-27",
    "slug": "one-extra-passenger",
    "title": "What If You Had Infinite IQ on a Plane With One Extra Passenger?",
@@ -151,7 +291,7 @@
    "thumbnail": "Aisle of a dark plane seen down its length, one glowing red seat or figure among grey ones, his face big and alarmed at the side; text 152."
   },
   {
-   "used": false,
+   "used": true,
    "date": "2026-12-29",
    "slug": "town-that-cannot-lie",
    "title": "What If You Had Infinite IQ in a Town Where Nobody Can Lie?",

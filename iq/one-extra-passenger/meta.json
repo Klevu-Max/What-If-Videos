@@ -1,0 +1,223 @@
+{
+ "slug": "one-extra-passenger",
+ "title": "What If You Had Infinite IQ on a Plane With One Extra Passenger?",
+ "date": "2026-12-27",
+ "cast": [
+  {
+   "name": "You (narrator)",
+   "voice_id": "TtRFBnwQdH1k01vR0hMz"
+  },
+  {
+   "name": "Mom",
+   "voice_id": "XrExE9yKIg1WjnnlVkGX"
+  },
+  {
+   "name": "Voss, head of safety",
+   "voice_id": "cjVigY5qzO86Huf0OWal"
+  },
+  {
+   "name": "The Captain",
+   "voice_id": "CwhRBWXzGAHq8TQ4Fs17"
+  },
+  {
+   "name": "Lead flight attendant",
+   "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+  },
+  {
+   "name": "Walter Hale, row 14",
+   "voice_id": "pqHfZKP75CvOlQylNhV4"
+  }
+ ],
+ "summary": "His mother, a fired aircraft mechanic, begs him not to take this flight; he answers with the odds. In the air he counts 152 people when the list says 151, accuses a widower of hiding someone, and loses everyone's trust. When even an easy sum takes him four seconds he understands that the cabin is slowly losing air. The one number he never checked was the crew: there are five flight attendants, not four, and the fifth is his mother, who got on because he would not listen. Nobody believes them, so he asks the captain one question that lets the captain find out for himself. Safe landing; the safety boss owns up; the replay shows she was the one who fastened his belt in the first minutes.",
+ "shape": "a count that does not add up -> wrong man -> his own brain becomes the clue -> the uncounted person is his mother -> a question instead of an argument",
+ "facts": [
+  {
+   "fact": "In 2018 to 2022 the risk of dying on a commercial flight was about 1 in 13.7 million passenger boardings (MIT); the video says one in thirteen million.",
+   "url": "https://news.mit.edu/2024/study-flying-keeps-getting-safer-0807"
+  },
+  {
+   "fact": "US airlines need at least one flight attendant per 50 passenger seats; a plane with 151 to 200 seats needs four.",
+   "url": "https://www.law.cornell.edu/cfr/text/14/121.391"
+  },
+  {
+   "fact": "Children under two may fly on an adult's lap (the FAA strongly recommends a child seat instead).",
+   "url": "https://www.faa.gov/travelers/flychildren"
+  },
+  {
+   "fact": "Ears pop on planes because the cabin pressure changes.",
+   "url": "https://www.mentalfloss.com/science/biology/why-do-our-ears-pop-when-we-ride-airplanes"
+  },
+  {
+   "fact": "A sealed chip bag puffs up when the air pressure around it drops.",
+   "url": "https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/"
+  },
+  {
+   "fact": "Too little oxygen can feel good: people in tests could not write their name properly but believed they were doing fine, and loss of judgment is usually the first sign.",
+   "url": "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Hypoxia.pdf"
+  },
+  {
+   "fact": "Cabin oxygen masks drop automatically (on the Boeing 737 in the FAA's example, at a cabin altitude of 14,000 feet); pilots put on their own masks and descend.",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/HCY522"
+  },
+  {
+   "fact": "Airline crews change all the time and often meet only about an hour before the flight.",
+   "url": "https://blog.klm.com/a-cabin-attendants-stories-a-new-day-a-new-team/"
+  },
+  {
+   "fact": "When a cabin loses pressure, pilots put on masks and descend to about 10,000 feet, where passengers can breathe without masks.",
+   "url": "https://jalopnik.com/1910073/plane-loses-cabin-pressure-what-happens/"
+  }
+ ],
+ "youtube_description": "The list says 151 people. You counted 152, the plane is at 37,000 feet, and nobody opened the door.\n\nYou have infinite IQ, so finding the extra person should be easy. It isn't. You checked every row, every face and every ticket, and you still missed the one number that mattered.\n\nReal facts in this video:\n- The risk of dying on a commercial flight was about 1 in 13.7 million boardings in 2018 to 2022 (MIT).\n- US airlines need at least one flight attendant for every 50 seats.\n- Children under two are allowed to fly on a lap, though the FAA recommends a child seat.\n- Your ears pop, and chip bags swell up, when the cabin pressure drops.\n- Too little oxygen can feel great. Losing your judgment is usually the first sign.\n- Cabin masks drop on their own. Pilots have to put on theirs.\n\nStylized cartoon story.\n\nDid you catch the fifth one before he did? Tell me the exact second.\n\n#whatif #infiniteiq #mystery",
+ "youtube_tags": [
+  "what if",
+  "infinite iq",
+  "what if you had infinite iq",
+  "plane mystery",
+  "one extra passenger",
+  "animated story",
+  "airplane thriller",
+  "mystery story",
+  "plot twist",
+  "flight attendant",
+  "cabin pressure",
+  "smart kid story"
+ ],
+ "tiktok_caption": "151 people on the list. I counted 152 and we were already in the air ✈️ The last ten seconds change the first minute. Would you have looked up? #whatif #infiniteiq #mystery #fyp",
+ "short_title": "The List Says 151. I Counted 152. We're Already in the Air. #Shorts",
+ "short_description": "Somebody on this plane is not on the list, and the wheels just left the ground.\nFull video on the channel: What If You Had Infinite IQ on a Plane With One Extra Passenger?\n#whatif #infiniteiq #shorts",
+ "thumb_log": {
+  "date": "2026-12-27",
+  "layout": "grey plane aisle, one glowing red-edged silhouette in the middle, his alarmed face big on the right, count on the left",
+  "text": "151 struck out, 152",
+  "accent": "red",
+  "face_side": "right"
+ },
+ "iq_moments": [
+  {
+   "start": 0,
+   "end": 6.9,
+   "look": "numbers on heads, seat map, eyes, red figure",
+   "what": "counts 152 people when the list says 151"
+  },
+  {
+   "start": 18.5,
+   "end": 23.6,
+   "look": "scan boxes, dot field",
+   "what": "sees his mother is shaking, answers with odds instead"
+  },
+  {
+   "start": 24.8,
+   "end": 27.9,
+   "look": "numbered shadows",
+   "what": "counts 152 shadows going down the jet bridge"
+  },
+  {
+   "start": 42.1,
+   "end": 45.4,
+   "look": "inside his head",
+   "what": "151 on the list against 152 counted: one extra"
+  },
+  {
+   "start": 51.8,
+   "end": 59.8,
+   "look": "seat map, form",
+   "what": "145 passengers plus a printed 6 makes 151, perfect and wrong"
+  },
+  {
+   "start": 59.8,
+   "end": 65.6,
+   "look": "scan boxes, passenger list",
+   "what": "rules out the lap baby"
+  },
+  {
+   "start": 71.2,
+   "end": 75.0,
+   "look": "face scan with inset",
+   "what": "reads that the attendant is telling the truth"
+  },
+  {
+   "start": 87.1,
+   "end": 97.1,
+   "look": "scan boxes, inside his head",
+   "what": "reads the safety boss's hands: he is scared of this plane"
+  },
+  {
+   "start": 97.5,
+   "end": 106.6,
+   "look": "scan boxes, x-ray",
+   "what": "row 14: a coat with something buckled in under it (he draws the wrong conclusion)"
+  },
+  {
+   "start": 148.4,
+   "end": 156.0,
+   "look": "glitching mind, stopwatch, eyes",
+   "what": "17 x 23 takes him four seconds: his own brain is the clue"
+  },
+  {
+   "start": 156.0,
+   "end": 160.4,
+   "look": "tint and air particles",
+   "what": "it is not his brain, it is the air"
+  },
+  {
+   "start": 160.7,
+   "end": 167.4,
+   "look": "blueprint x-ray of the plane",
+   "what": "thin air outside, pumped in, leaking at the back door"
+  },
+  {
+   "start": 167.4,
+   "end": 172.7,
+   "look": "labels on passengers",
+   "what": "what thin air does to people, step by step"
+  },
+  {
+   "start": 177.2,
+   "end": 196.9,
+   "look": "seat map, form, rule, counting the crew",
+   "what": "the crew was printed, not counted: there are five, not four"
+  },
+  {
+   "start": 229.8,
+   "end": 234.7,
+   "look": "face scan",
+   "what": "cold sweat, blue lips, feels great: that is the symptom"
+  },
+  {
+   "start": 245.5,
+   "end": 256.5,
+   "look": "scan boxes, clock",
+   "what": "the pilots breathe the same air and must put masks on by hand: nine minutes"
+  },
+  {
+   "start": 259.9,
+   "end": 262.8,
+   "look": "possible futures (his own guess)",
+   "what": "do not argue, let the captain find out himself"
+  },
+  {
+   "start": 318.8,
+   "end": 327.2,
+   "look": "replay with the missed clues lit",
+   "what": "the bracelet, the two taps, the phone that buzzed above him"
+  }
+ ],
+ "avg_shot": 2.07,
+ "shots": 164,
+ "seconds": 339.4,
+ "teaser_seconds": 48.5,
+ "credits_used": 5040,
+ "credits_note": "sum of the per-chunk credit_costs shown when each generation was started (speech 5009 + sound effects 31); the later status calls list lower per-generation prices that add up to 2497, so the real charge is between the two",
+ "teaser": {
+  "file": "teaser/teaser.mp4",
+  "beats": 4
+ },
+ "problems": [
+  "Three shots (24.8-26.4 s, 91.0-93.8 s, 320.7-322.4 s) were corrected after the full render and spliced in frame by frame; scene.js holds the corrected version, so a fresh render gives the same video.",
+  "The sound mix was checked by levels and word timings, not by ear.",
+  "Thin-air story numbers (nine minutes, the captain's failed digits, the lying sensor) are story inventions, not facts.",
+  "The airline name on the badge (Northline Air) is invented and was not checked against real companies.",
+  "The MIT figure is 1 in 13.7 million boardings; the narration rounds it down to thirteen million."
+ ]
+}
