@@ -1,0 +1,601 @@
+[
+{
+"file": "sfx/snap.mp3",
+"beat": 0,
+"at": -0.35,
+"gain": 0.5,
+"word": "Five"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 0,
+"at": -0.08,
+"gain": 0.5,
+"word": "Five"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 0,
+"at": 0.19,
+"gain": 0.5,
+"word": "Five"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 0,
+"at": 0.46,
+"gain": 0.5,
+"word": "Five"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 0,
+"at": 0.73,
+"gain": 0.5,
+"word": "Five"
+},
+{
+"file": "sfx/jolt.mp3",
+"beat": 0,
+"at": 0.78,
+"gain": 0.45,
+"word": "Five"
+},
+{
+"file": "sfx/jolt.mp3",
+"beat": 2,
+"at": -0.82,
+"gain": 0.5,
+"word": "stops"
+},
+{
+"file": "sfx/jolt.mp3",
+"beat": 3,
+"at": -0.42,
+"gain": 0.5,
+"word": "drops"
+},
+{
+"file": "sfx/jolt.mp3",
+"beat": 5,
+"at": 0.33,
+"gain": 0.5,
+"word": "signed"
+},
+{
+"file": "sfx/jolt.mp3",
+"beat": 7,
+"at": 0.33,
+"gain": 0.5,
+"word": "kid"
+},
+{
+"file": "sfx/jolt.mp3",
+"beat": 9,
+"at": 0.48,
+"gain": 0.5,
+"word": "names"
+},
+{
+"file": "sfx/jolt.mp3",
+"beat": 9,
+"at": 0.98,
+"gain": 0.5,
+"word": "names"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 3,
+"at": -0.42,
+"gain": 0.6,
+"word": "car"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 5,
+"at": 0.3,
+"gain": 0.6,
+"word": "signed"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 7,
+"at": 0.3,
+"gain": 0.6,
+"word": "kid"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 9,
+"at": 0.45,
+"gain": 0.6,
+"word": "names"
+},
+{
+"file": "sfx/snap.mp3",
+"beat": 9,
+"at": 0.95,
+"gain": 0.6,
+"word": "names"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 3,
+"at": -0.9,
+"gain": 0.6,
+"word": "Six"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 5,
+"at": -0.85,
+"gain": 0.6,
+"word": "Brakes"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 7,
+"at": -0.85,
+"gain": 0.6,
+"word": "Good"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 7,
+"at": -0.85,
+"gain": 0.6,
+"word": "Three"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 10,
+"at": -0.85,
+"gain": 0.6,
+"word": "Last"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 2,
+"at": -0.5,
+"gain": 0.6,
+"word": "clicks"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 6,
+"at": -0.6,
+"gain": 0.5,
+"word": "clicking"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 6,
+"at": 0.05,
+"gain": 0.5,
+"word": "clicking"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 12,
+"at": -0.52,
+"gain": 0.6,
+"word": "clicks"
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 12,
+"at": -0.53,
+"gain": 0.6,
+"word": "clicks",
+"nth": 1
+},
+{
+"file": "sfx/pen.mp3",
+"beat": 12,
+"at": -0.18,
+"gain": 0.6,
+"word": "clicks",
+"nth": 1
+},
+{
+"file": "sfx/coin.mp3",
+"beat": 3,
+"at": 0.03,
+"gain": 0.6,
+"word": "It"
+},
+{
+"file": "sfx/coin.mp3",
+"beat": 18,
+"at": 0.03,
+"gain": 0.6,
+"word": "Yours"
+},
+{
+"file": "sfx/coin.mp3",
+"beat": 1,
+"at": -0.11,
+"gain": 0.15,
+"word": "you"
+},
+{
+"file": "sfx/scrape.mp3",
+"beat": 3,
+"at": 0.2,
+"gain": 0.25,
+"word": "One",
+"nth": 1
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 0,
+"at": -0.08,
+"gain": 0.3,
+"word": "And"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 1,
+"at": -0.08,
+"gain": 0.3,
+"word": "new"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 2,
+"at": -0.08,
+"gain": 0.3,
+"word": "And"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 3,
+"at": -0.08,
+"gain": 0.3,
+"word": "Infinite"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 4,
+"at": -0.08,
+"gain": 0.3,
+"word": "just"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 5,
+"at": -0.08,
+"gain": 0.3,
+"word": "cable"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 6,
+"at": -0.08,
+"gain": 0.3,
+"word": "Infinite"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 6,
+"at": -0.08,
+"gain": 0.3,
+"word": "Nobody"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 8,
+"at": -0.08,
+"gain": 0.3,
+"word": "Infinite"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 9,
+"at": -0.08,
+"gain": 0.3,
+"word": "But"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 10,
+"at": -0.08,
+"gain": 0.3,
+"word": "infinite"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 10,
+"at": -0.08,
+"gain": 0.3,
+"word": "eight",
+"nth": 1
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 11,
+"at": -0.08,
+"gain": 0.3,
+"word": "So"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 12,
+"at": -0.08,
+"gain": 0.3,
+"word": "again"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 14,
+"at": -0.08,
+"gain": 0.3,
+"word": "falls"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 15,
+"at": -0.08,
+"gain": 0.3,
+"word": "Infinite"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 18,
+"at": -0.08,
+"gain": 0.3,
+"word": "box"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 18,
+"at": -0.08,
+"gain": 0.3,
+"word": "Go"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 21,
+"at": -0.08,
+"gain": 0.3,
+"word": "Infinite"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 21,
+"at": -0.08,
+"gain": 0.3,
+"word": "tape"
+},
+{
+"file": "sfx/iq.mp3",
+"beat": 22,
+"at": -0.08,
+"gain": 0.3,
+"word": "Infinite"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 4,
+"at": 0.2,
+"gain": 0.3,
+"word": "alarm"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 4,
+"at": 0.4,
+"gain": 0.3,
+"word": "alarm"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 5,
+"at": 0.2,
+"gain": 0.3,
+"word": "alarm"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 5,
+"at": 0.4,
+"gain": 0.3,
+"word": "alarm"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 5,
+"at": 0.6,
+"gain": 0.3,
+"word": "alarm"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 10,
+"at": 0.0,
+"gain": 0.3,
+"word": "seconds"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 11,
+"at": 0.0,
+"gain": 0.3,
+"word": "seconds"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 14,
+"at": -0.9,
+"gain": 0.28,
+"word": "Zero"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 14,
+"at": -0.5,
+"gain": 0.28,
+"word": "Zero"
+},
+{
+"file": "sfx/beep.mp3",
+"beat": 14,
+"at": -0.1,
+"gain": 0.28,
+"word": "Zero"
+},
+{
+"file": "sfx/buzz.mp3",
+"beat": 14,
+"at": 0.05,
+"gain": 0.22,
+"word": "Zero"
+},
+{
+"file": "sfx/knock.mp3",
+"beat": 5,
+"at": 0.22,
+"gain": 0.6,
+"word": "cut"
+},
+{
+"file": "sfx/tap.mp3",
+"beat": 5,
+"at": 0.1,
+"gain": 0.6,
+"word": "fell"
+},
+{
+"file": "sfx/knock.mp3",
+"beat": 10,
+"at": -0.03,
+"gain": 0.45,
+"word": "read"
+},
+{
+"file": "sfx/knock.mp3",
+"beat": 10,
+"at": 0.17,
+"gain": 0.45,
+"word": "it",
+"nth": 1
+},
+{
+"file": "sfx/knock.mp3",
+"beat": 10,
+"at": -0.03,
+"gain": 0.45,
+"word": "let"
+},
+{
+"file": "sfx/gasp.mp3",
+"beat": 5,
+"at": -0.1,
+"gain": 0.22,
+"word": "fell"
+},
+{
+"file": "sfx/gasp.mp3",
+"beat": 7,
+"at": 0.0,
+"gain": 0.35,
+"word": "kid"
+},
+{
+"file": "sfx/tear.mp3",
+"beat": 10,
+"at": -0.4,
+"gain": 0.35,
+"word": "took"
+},
+{
+"file": "sfx/tear.mp3",
+"beat": 13,
+"at": -0.6,
+"gain": 0.4,
+"word": "out"
+},
+{
+"file": "sfx/tear.mp3",
+"beat": 16,
+"at": -0.3,
+"gain": 0.45,
+"word": "peel"
+},
+{
+"file": "sfx/tap.mp3",
+"beat": 16,
+"at": 0.0,
+"gain": 0.6,
+"word": "time"
+},
+{
+"file": "sfx/doors.mp3",
+"beat": 16,
+"at": 0.25,
+"gain": 0.6,
+"word": "time"
+},
+{
+"file": "sfx/tap.mp3",
+"beat": 19,
+"at": 0.6,
+"gain": 0.4,
+"word": "locked"
+},
+{
+"file": "sfx/footsteps.mp3",
+"beat": 1,
+"at": -0.1,
+"gain": 0.35,
+"word": "Keller"
+},
+{
+"file": "sfx/footsteps.mp3",
+"beat": 1,
+"at": -0.2,
+"gain": 0.35,
+"word": "Last"
+},
+{
+"file": "sfx/footsteps.mp3",
+"beat": 4,
+"at": -0.1,
+"gain": 0.35,
+"word": "Get"
+},
+{
+"file": "sfx/footsteps.mp3",
+"beat": 15,
+"at": 0,
+"gain": 0.4,
+"word": "He"
+},
+{
+"file": "sfx/footsteps.mp3",
+"beat": 19,
+"at": 0,
+"gain": 0.3,
+"word": "Ines"
+},
+{
+"file": "sfx/footsteps.mp3",
+"beat": 22,
+"at": 0.2,
+"gain": 0.35,
+"word": "So"
+},
+{
+"file": "sfx/footsteps.mp3",
+"beat": 8,
+"at": -0.1,
+"gain": 0.35,
+"word": "had"
+},
+{
+"file": "sfx/hum.mp3",
+"beat": 2,
+"at": -0.2,
+"gain": 0.12
+}
+]

@@ -1,0 +1,754 @@
+{
+ "style": "iq",
+ "flat": true,
+ "landscape": true,
+ "title": "What If You Had Infinite IQ but the Thief Did Too?",
+ "music": "mystery",
+ "cast": {
+  "N": {
+   "name": "YOU",
+   "color": "#5ff2ff"
+  },
+  "THIEF": {
+   "name": "THE THIEF",
+   "color": "#ff5a7d"
+  },
+  "CHIEF": {
+   "name": "HEAD OF SECURITY",
+   "color": "#ffc46b"
+  },
+  "DOT": {
+   "name": "DOT, CLEANER",
+   "color": "#b6e58a"
+  },
+  "DAD": {
+   "name": "THE TAPE",
+   "color": "#f3e2c0"
+  }
+ },
+ "voices": {
+  "N": "TtRFBnwQdH1k01vR0hMz",
+  "THIEF": "cgSgspJ2msm6clMCkdW9",
+  "CHIEF": "6H1r4Tcvs5iefXXWRtbq",
+  "DOT": "InPfT8SCsBWmxrEUIkkQ",
+  "DAD": "bIHbv24MWmeRgasZH58o"
+ },
+ "beats": [
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Two people on Earth have infinite IQ. You're one of them. [pause] The other one robs this tower at midnight. And she's already seen every move you'll make."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "One hour earlier. New Year's Eve. A million people in the square. And every screen goes red."
+    },
+    {
+     "who": "THIEF",
+     "text": "[calm, amused] Good evening. At midnight, I'm taking the most valuable thing in this tower. While you all watch."
+    },
+    {
+     "who": "N",
+     "text": "Everybody looks up. The Midnight Star. Eighty million dollars of diamond."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "THIEF",
+     "text": "[playful] And you. Teal hoodie. Yes, you. [pause] Try and stop me."
+    },
+    {
+     "who": "N",
+     "text": "[quietly] A million faces. She found yours in one second. [pause] You've never met her. But infinite IQ knows exactly how she thinks. [pause] She thinks like you."
+    }
+   ],
+   "hold": 1.0
+  },
+  {
+   "lines": [
+    {
+     "who": "CHIEF",
+     "text": "[sharp] You know this girl?"
+    },
+    {
+     "who": "N",
+     "text": "[calmly] No. But I know what she'll do. It's what I'd do."
+    },
+    {
+     "who": "N",
+     "text": "New York has dropped a ball since nineteen oh seven. This city drops its diamond. At eleven it leaves its stand in the clock room and goes up the mast. At midnight, it comes down."
+    },
+    {
+     "who": "DOT",
+     "text": "[dry] Mind the brass, hon. I just polished that."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "So infinite IQ shuts every door. She can get into any phone. So every phone, every watch, every tablet goes in a steel box. Locked until midnight. Twelve guards on the roof. Two on the clock room. One staircase. And from now on, everybody runs on the big clock."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "THIEF",
+     "text": "[friendly] You locked up the phones. I'd have done that."
+    },
+    {
+     "who": "N",
+     "text": "[calmly] What do you want?"
+    },
+    {
+     "who": "THIEF",
+     "text": "[playful] Somebody who can keep up. Quick. How many seconds in the last minute of the year?"
+    },
+    {
+     "who": "N",
+     "text": "Sixty. Sixty-one, if they add a leap second. They did in twenty sixteen."
+    },
+    {
+     "who": "THIEF",
+     "text": "And tonight?"
+    },
+    {
+     "who": "N",
+     "text": "Sixty."
+    },
+    {
+     "who": "THIEF",
+     "text": "[softly] We'll see."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Nobody has ever finished your thoughts before. You go left. She's already left. You guard one door. She takes the other. [pause] Here's what infinite IQ can't do. It can't out-think itself."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Quarter to twelve. The big clock strikes. Then, across the square, the old church bells. Forty-five seconds late. A man of eighty-one rings them by hand. [pause] So you let it go."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Ten seconds. The roof is full. The stairs are empty. So where is she? [pause] Three. Two. One. [pause] Midnight. The diamond comes down. And nobody takes it."
+    },
+    {
+     "who": "CHIEF",
+     "text": "[laughing] She never showed! You did it, kid!"
+    },
+    {
+     "who": "N",
+     "text": "The guards are hugging. The doors are wide open. You just beat the only mind like yours."
+    }
+   ],
+   "hold": 1.0
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[slowly] Then infinite IQ hears something wrong. [pause] Nothing. No bells. [pause] He was never late. The clock was early."
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "That clock counts the beat in the power line. Sixty beats, one second. In twenty eighteen the beat dropped, and clocks across Europe ran six minutes slow. She gave this one sixty-one. One extra second, every minute, for an hour."
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "lines": [
+    {
+     "who": "CHIEF",
+     "text": "[confused] Kid? My phone says eleven fifty-nine."
+    },
+    {
+     "who": "N",
+     "text": "People down there see it too. You can't un-cheer a million people. Everyone was guarding midnight. So she gave them one. [pause] The real one is in fifty seconds."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "THIEF",
+     "text": "[gently] You took their phones. So nobody could check. [pause] Thank you."
+    },
+    {
+     "who": "N",
+     "text": "[quietly] Your perfect plan was a piece of hers."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[tense] Fifty seconds. Infinite IQ says, guard the diamond. She knows that. So don't. She knows that too. Every door you pick, she picked it first."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] So you do the one thing you have never done. [pause] You ask for help. [pause] What would you do?"
+    },
+    {
+     "who": "DOT",
+     "text": "[surprised] Me? Everybody's staring at that rock. Nobody ever looks at what it sat on. There's a name on it. I polish it every week."
+    },
+    {
+     "who": "N",
+     "text": "You don't check it. You don't run the odds. You just go."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Twelve seconds. The guards are gone. And there she is."
+    },
+    {
+     "who": "THIEF",
+     "text": "[stunned] No. You go to the roof. You always go to the roof."
+    },
+    {
+     "who": "N",
+     "text": "[dryly] I asked the cleaning lady."
+    },
+    {
+     "who": "THIEF",
+     "text": "[laughs] I never thought of that."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] You see every move she's got. She sees every one of yours. And nobody moves. [pause] Then, the bells. The real ones. Right on time."
+    }
+   ],
+   "hold": 1.3
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "She opens the stand. No diamond. A time capsule. Sealed for fifty years. Inside, one tape."
+    },
+    {
+     "who": "THIEF",
+     "text": "[quietly] My dad ran this clock. He died before I was born. I asked them for it. Nicely. Eleven times."
+    },
+    {
+     "who": "N",
+     "text": "[softly] She remembers every word anyone has ever said to her. And she has never heard his voice."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Boots on the stairs. One shout, and you win. [pause] You close the door."
+    }
+   ],
+   "hold": 1.4
+  },
+  {
+   "lines": [
+    {
+     "who": "DAD",
+     "text": "[warm, shy] Is it on? Okay. Hi, kid. We don't know your name yet. Your mom says I'm always early. It's true. I set every clock we own one minute fast. [pause] That way, you get one extra minute with the people you love."
+    }
+   ],
+   "hold": 1.2
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Nobody had ever played that tape. [pause] She set the clock one minute fast anyway."
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "CHIEF",
+     "text": "[breathless] Is anything missing?"
+    },
+    {
+     "who": "N",
+     "text": "[calmly] No. Everything's back where it was."
+    },
+    {
+     "who": "CHIEF",
+     "text": "Then who's that?"
+    },
+    {
+     "who": "N",
+     "text": "Your new clock keeper."
+    },
+    {
+     "who": "CHIEF",
+     "text": "[dry] Good. That thing's a minute fast."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] The most valuable thing in this tower. She never said diamond. [pause] The whole city thinks you won. Two people know better. How many seconds in the last minute of the year? [pause] Tonight, a hundred and twenty. [pause] So. You just got one extra minute. Where does your infinite IQ go next?"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "sfx": [
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 0,
+   "at": 0.3,
+   "gain": 0.28,
+   "word": "Two"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 0,
+   "at": 0,
+   "gain": 0.28,
+   "word": "And"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 1,
+   "at": 0,
+   "gain": 0.28,
+   "word": "Eighty"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 2,
+   "at": 0,
+   "gain": 0.28,
+   "word": "But"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 3,
+   "at": -0.15,
+   "gain": 0.24,
+   "word": "At",
+   "nth": 1
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 4,
+   "at": 0.1,
+   "gain": 0.28,
+   "word": "So"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 5,
+   "at": 0,
+   "gain": 0.28,
+   "word": "Sixty-one"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 6,
+   "at": 0.1,
+   "gain": 0.28,
+   "word": "Nobody"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 6,
+   "at": 0.8,
+   "gain": 0.28,
+   "word": "Here's"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 7,
+   "at": 0,
+   "gain": 0.28,
+   "word": "Forty-five"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 8,
+   "at": 0,
+   "gain": 0.28,
+   "word": "The"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 9,
+   "at": -0.1,
+   "gain": 0.28,
+   "word": "infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 10,
+   "at": 0,
+   "gain": 0.28,
+   "word": "That"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 10,
+   "at": 0.6,
+   "gain": 0.28,
+   "word": "She"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 11,
+   "at": 0,
+   "gain": 0.28,
+   "word": "Everyone"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 12,
+   "at": 0,
+   "gain": 0.28,
+   "word": "Your"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 13,
+   "at": 0,
+   "gain": 0.28,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 13,
+   "at": 0,
+   "gain": 0.28,
+   "word": "Every"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 16,
+   "at": 0.1,
+   "gain": 0.28,
+   "word": "You"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 16,
+   "at": 0,
+   "gain": 0.28,
+   "word": "She"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 17,
+   "at": 0,
+   "gain": 0.22,
+   "word": "She",
+   "nth": 1
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 20,
+   "at": 0,
+   "gain": 0.28,
+   "word": "She"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 22,
+   "at": 0.1,
+   "gain": 0.28,
+   "word": "The"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 22,
+   "at": 0,
+   "gain": 0.28,
+   "word": "How"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 22,
+   "at": 0.4,
+   "gain": 0.28,
+   "word": "Where"
+  },
+  {
+   "file": "sfx/gasp.mp3",
+   "beat": 1,
+   "at": 0.05,
+   "gain": 0.4,
+   "word": "goes"
+  },
+  {
+   "file": "sfx/radio.mp3",
+   "beat": 5,
+   "at": -0.35,
+   "gain": 0.4
+  },
+  {
+   "file": "sfx/radio.mp3",
+   "beat": 5,
+   "at": 1.0,
+   "gain": 0.3,
+   "word": "We'll"
+  },
+  {
+   "file": "sfx/radio.mp3",
+   "beat": 12,
+   "at": -0.3,
+   "gain": 0.4
+  },
+  {
+   "file": "sfx/slam.mp3",
+   "beat": 4,
+   "at": 0.84,
+   "gain": 0.6,
+   "word": "goes"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 4,
+   "at": 0.2,
+   "gain": 0.3,
+   "word": "phone",
+   "nth": 1
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 4,
+   "at": 0.2,
+   "gain": 0.3,
+   "word": "watch"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 4,
+   "at": 0.25,
+   "gain": 0.3,
+   "word": "tablet"
+  },
+  {
+   "file": "sfx/bong.mp3",
+   "beat": 7,
+   "at": 0.47,
+   "gain": 0.6,
+   "word": "The"
+  },
+  {
+   "file": "sfx/bell.mp3",
+   "beat": 7,
+   "at": -0.25,
+   "gain": 0.45,
+   "word": "old"
+  },
+  {
+   "file": "sfx/bell.mp3",
+   "beat": 7,
+   "at": 0.3,
+   "gain": 0.3,
+   "word": "Forty-five"
+  },
+  {
+   "file": "sfx/bong.mp3",
+   "beat": 8,
+   "at": 0,
+   "gain": 0.6,
+   "word": "Midnight"
+  },
+  {
+   "file": "sfx/cheer.mp3",
+   "beat": 8,
+   "at": 0.05,
+   "gain": 0.4,
+   "word": "Midnight"
+  },
+  {
+   "file": "sfx/cheer.mp3",
+   "beat": 8,
+   "at": 0.6,
+   "gain": 0.24,
+   "word": "You",
+   "nth": 1
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 8,
+   "at": 0,
+   "gain": 0.25,
+   "word": "Three"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 8,
+   "at": 0,
+   "gain": 0.25,
+   "word": "Two"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 8,
+   "at": 0,
+   "gain": 0.3,
+   "word": "One"
+  },
+  {
+   "file": "sfx/bell.mp3",
+   "beat": 16,
+   "at": 0.12,
+   "gain": 0.6,
+   "word": "Then"
+  },
+  {
+   "file": "sfx/bell.mp3",
+   "beat": 16,
+   "at": 0.15,
+   "gain": 0.4,
+   "word": "The",
+   "nth": 1
+  },
+  {
+   "file": "sfx/bell.mp3",
+   "beat": 16,
+   "at": 0.1,
+   "gain": 0.35,
+   "word": "Right"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 2,
+   "at": 0,
+   "gain": 0.3,
+   "word": "A"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 14,
+   "at": -0.1,
+   "gain": 0.45,
+   "word": "just"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 15,
+   "at": 0,
+   "gain": 0.35,
+   "word": "Twelve"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 18,
+   "at": -0.1,
+   "gain": 0.5,
+   "word": "Boots"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 21,
+   "at": -0.2,
+   "gain": 0.3,
+   "word": "Is"
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 18,
+   "at": 0.85,
+   "gain": 0.35,
+   "word": "You",
+   "nth": 1
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 18,
+   "at": 1.62,
+   "gain": 0.5,
+   "word": "You",
+   "nth": 1
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 17,
+   "at": 0.35,
+   "gain": 0.3,
+   "word": "opens"
+  },
+  {
+   "file": "sfx/tape.mp3",
+   "beat": 19,
+   "at": -0.95,
+   "gain": 0.6
+  },
+  {
+   "file": "sfx/buzzphone.mp3",
+   "beat": 11,
+   "at": -0.5,
+   "gain": 0.35,
+   "word": "phone"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 3,
+   "at": -0.2,
+   "gain": 0.3,
+   "word": "You"
+  }
+ ]
+}

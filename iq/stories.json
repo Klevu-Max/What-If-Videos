@@ -183,6 +183,126 @@
     }
    ],
    "folder": "town-that-cannot-lie"
+  },
+  {
+   "slug": "thief-with-infinite-iq",
+   "title": "What If You Had Infinite IQ but the Thief Did Too?",
+   "date": "2026-12-31",
+   "cast": [
+    {
+     "name": "You (narrator)",
+     "voice_id": "TtRFBnwQdH1k01vR0hMz"
+    },
+    {
+     "name": "The thief",
+     "voice_id": "cgSgspJ2msm6clMCkdW9"
+    },
+    {
+     "name": "Head of security",
+     "voice_id": "6H1r4Tcvs5iefXXWRtbq"
+    },
+    {
+     "name": "Dot, the cleaner",
+     "voice_id": "InPfT8SCsBWmxrEUIkkQ"
+    },
+    {
+     "name": "The dad on the tape",
+     "voice_id": "bIHbv24MWmeRgasZH58o"
+    }
+   ],
+   "summary": "New Year's Eve. A girl who thinks exactly as fast as he does hijacks every screen and promises to take the most valuable thing in the tower at midnight. He locks every phone and watch in a steel box so she cannot hack them, and guards the diamond perfectly. Midnight strikes, nothing is stolen, everybody relaxes. But the church bells are silent: she fed the tower clock 61 beats a second instead of 60, so it struck a minute early, and his own phone ban meant nobody could check. With fifty seconds left every plan he has is already hers, so he does what he has never done: he asks the cleaner, and goes where she says without checking. In the clock room the thief opens the empty stand: it is a time capsule with one tape by her father, the clock's keeper, who died before she was born. He closes the door and lets her play it. The father says he sets every clock one minute fast, for one extra minute with the people he loves.",
+   "shape": "equal minds; his own clever safety rule is the hole; a false midnight; he wins by asking an ordinary person; he gives the win away; last turn: she repeated her father's habit without ever having heard it, and she never said diamond",
+   "facts": [
+    {
+     "fact": "The first New Year's Eve ball drop in Times Square was on December 31, 1907 (it was skipped in 1942 and 1943).",
+     "url": "https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/"
+    },
+    {
+     "fact": "A leap second (23:59:60) was added on December 31, 2016, the last one so far.",
+     "url": "https://timeanddate.com/time/leapseconds.html"
+    },
+    {
+     "fact": "There is no leap second at the end of December 2026 (IERS Bulletin C 72), so 'tonight' has 60 seconds.",
+     "url": "https://gigazine.net/gsc_news/en/20260710-no-leap-second-at-2026"
+    },
+    {
+     "fact": "Clocks that run on the power line count its cycles (60 a second in the US, 50 in Europe) and drift when the frequency drifts.",
+     "url": "https://spectrum.ieee.org/power-system-experiment-in-us-means-clocks-will-speed-up"
+    },
+    {
+     "fact": "In early 2018 the European grid frequency fell slightly and oven clocks, radio alarms and heating clocks ran close to six minutes late.",
+     "url": "https://www.npr.org/sections/thetwo-way/2018/03/07/591528390/a-political-dispute-puts-a-wrinkle-in-time-slowing-millions-of-european-clocks"
+    }
+   ],
+   "folder": "thief-with-infinite-iq"
+  },
+  {
+   "slug": "elevator-99-floors",
+   "title": "What If You Had Infinite IQ in an Elevator Stuck 99 Floors Up?",
+   "date": "2027-01-02",
+   "cast": [
+    {
+     "name": "You (narrator)",
+     "voice_id": "TtRFBnwQdH1k01vR0hMz"
+    },
+    {
+     "name": "Keller, the builder",
+     "voice_id": "wBXNqKUATyqu0RtYt25i"
+    },
+    {
+     "name": "Ines, the inspector",
+     "voice_id": "pFZP5JQG7iQjIQuC4Bku"
+    },
+    {
+     "name": "Tom Reyes, the raffle guy (and the voice, pitched down)",
+     "voice_id": "N2lVS1w4EtoT3dr4eOWO"
+    }
+   ],
+   "summary": "Four people get an invitation for the first ride up a new tower. At floor 99 the elevator stops and a voice cuts the cables one by one until somebody confesses. A mechanic died on the floor 99 platform and three people signed the form that said it was safe: the builder, the inspector and the boy himself, then an intern, who did not read it. He replays that Friday and sees that page nine had been taken out. He could open the doors at any time, but waits, asks who took the page, and the builder admits it. The voice is the fourth passenger, the dead man's brother, playing recordings with a pen. The doors open on the ground floor: the elevator is a ride. Last turn: his hand was on the taped exit button before the voice ever spoke.",
+   "shape": "a hero who already knows and keeps quiet -> one guilty person becomes three, and he is one of them -> a missing page changes whose fault it was -> the choice between ending the fear and getting the truth -> floor 99 is the ground floor -> he knew before it began",
+   "facts": [
+    {
+     "fact": "When an elevator stops: stay inside, use the alarm button, intercom or phone, wait for a qualified technician or the fire department, and never force the doors.",
+     "url": "https://www.otis.com/en/us/w/5-steps-to-take-if-your-elevator-stops"
+    },
+    {
+     "fact": "Same advice from Cornell's emergency office: do not try to leave the car or force the doors, use the emergency phone, wait for trained personnel.",
+     "url": "https://emergency.cornell.edu/elevator-emergencies"
+    },
+    {
+     "fact": "Elevators usually hang on four to eight ropes; one rope can support the car and the counterweight on its own, and safeties grab the rails if the car goes too fast.",
+     "url": "https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm"
+    },
+    {
+     "fact": "In 1854, at the New York Crystal Palace, Elisha Otis stood on a hoist platform and had the rope cut; it fell only a few inches before the safety device stopped it.",
+     "url": "https://www.asme.org/topics-resources/content/elisha-graves-otis"
+    },
+    {
+     "fact": "The One World Trade Center elevator reaches the 102nd floor in 47 seconds (basis for the video's 99 floors in fifty seconds).",
+     "url": "https://qz.com/387024/the-breathtaking-elevator-ride-to-the-top-of-one-world-trade-center-sweeps-through-515-years-of-history"
+    },
+    {
+     "fact": "Ears pop in fast elevators because the air pressure drops while the middle ear is still at the ground floor's pressure.",
+     "url": "https://k24.digital/lifestyle/health-and-fitness/why-your-ears-pop-during-elevator-rides"
+    },
+    {
+     "fact": "Sports watches with an altimeter work out height from changes in air pressure.",
+     "url": "https://www8.garmin.com/manuals/webhelp/GUID-255E078A-BE83-4521-9706-8297EBB68C32/EN-US/GUID-0FFD6812-6604-4D97-BC0F-56194CB12EB5.html"
+    },
+    {
+     "fact": "Water in a container that is held tilted stays horizontal; in a container swinging freely as a pendulum it stays spread evenly over the bottom and at rest.",
+     "url": "https://lecdem.physics.umd.edu/f/f4/1748-f4-23.html"
+    },
+    {
+     "fact": "In a falling elevator everything falls together, so a scale would read zero and loose things float beside you.",
+     "url": "https://howthingsfly.si.edu/free-fall"
+    },
+    {
+     "fact": "An 'illusory elevator device', a fake elevator for amusement, was patented on August 15, 1905 (US 797,372). That one pretended to go down.",
+     "url": "https://patents.google.com/patent/US797372"
+    }
+   ],
+   "folder": "elevator-99-floors"
   }
  ],
  "title_log": [
@@ -211,6 +331,16 @@
    "date": "2026-12-29",
    "template": 1,
    "title": "What If You Had Infinite IQ in a Town Where Nobody Can Lie?"
+  },
+  {
+   "date": "2026-12-31",
+   "template": 1,
+   "title": "What If You Had Infinite IQ but the Thief Did Too?"
+  },
+  {
+   "date": "2027-01-02",
+   "template": 1,
+   "title": "What If You Had Infinite IQ in an Elevator Stuck 99 Floors Up?"
   }
  ],
  "thumb_log": [
@@ -242,6 +372,20 @@
    "text": "LIAR",
    "accent": "blue face on red",
    "face_side": "center"
+  },
+  {
+   "date": "2026-12-31",
+   "layout": "two faces turned to each other left and right, giant clock and diamond between them",
+   "text": "11:59",
+   "accent": "cyan against red-pink, gold clock",
+   "face_side": "both"
+  },
+  {
+   "date": "2027-01-02",
+   "layout": "tilted lit elevator car with three panicking people hanging by one fraying cable over a violet shaft on the right, his glowing-eyed face big on the left",
+   "text": "LAST CABLE",
+   "accent": "gold and orange on violet",
+   "face_side": "left"
   }
  ],
  "next_stories": [
@@ -303,7 +447,7 @@
    "thumbnail": "A crowd of normal faces with ONE face half glowing blue, cracks of blue light creeping up the neck; text LIAR or none."
   },
   {
-   "used": false,
+   "used": true,
    "date": "2026-12-31",
    "slug": "thief-with-infinite-iq",
    "title": "What If You Had Infinite IQ but the Thief Did Too?",
@@ -315,7 +459,7 @@
    "thumbnail": "Two faces with glowing eyes, one cyan and one red, nose to nose with a huge clock at 11:59 between them; no text or 11:59 only."
   },
   {
-   "used": false,
+   "used": true,
    "date": "2027-01-02",
    "slug": "elevator-99-floors",
    "title": "What If You Had Infinite IQ in an Elevator Stuck 99 Floors Up?",

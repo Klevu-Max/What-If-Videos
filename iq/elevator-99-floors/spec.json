@@ -1,0 +1,937 @@
+{
+ "style": "iq",
+ "flat": true,
+ "landscape": true,
+ "title": "What If You Had Infinite IQ in an Elevator Stuck 99 Floors Up?",
+ "music": "mystery",
+ "cast": {
+  "N": {
+   "name": "YOU",
+   "color": "#5ff2ff"
+  },
+  "KELLER": {
+   "name": "KELLER",
+   "color": "#ffc266"
+  },
+  "INES": {
+   "name": "INES",
+   "color": "#ff9fc0"
+  },
+  "VOICE": {
+   "name": "THE VOICE",
+   "color": "#ff5a4a"
+  },
+  "TOM": {
+   "name": "TOM",
+   "color": "#a8e08a"
+  }
+ },
+ "voices": {
+  "N": "TtRFBnwQdH1k01vR0hMz",
+  "KELLER": "wBXNqKUATyqu0RtYt25i",
+  "INES": "pFZP5JQG7iQjIQuC4Bku",
+  "VOICE": "N2lVS1w4EtoT3dr4eOWO",
+  "TOM": "N2lVS1w4EtoT3dr4eOWO"
+ },
+ "beats": [
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] The screen says ninety-nine. Five cables just snapped. A voice in the ceiling wants a confession. And infinite IQ already knows how to open these doors. [pause] You don't tell anyone."
+    }
+   ],
+   "hold": 0.25
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Nine minutes earlier. The tallest tower in the city opens next week. Four cards. First ride to the top. Keller built it. Ines inspected it. A guy in a new coat and old boots says he won a raffle. And you. Last summer's intern."
+    }
+   ],
+   "hold": 0.05
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Ninety-nine floors. Fifty seconds. The raffle guy clicks his pen. And infinite IQ notices your ears. They feel fine. [pause] Then everything stops."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "VOICE",
+     "text": "[slow, cold] Six cables. One of you ruined my life. Tell the truth, or I cut them. One by one."
+    },
+    {
+     "who": "N",
+     "text": "The car drops. You let go of your coin. It hits the floor. [pause] Infinite IQ says it shouldn't have."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "KELLER",
+     "text": "[panicked] Get the doors! Help me pull!"
+    },
+    {
+     "who": "N",
+     "text": "[firmly] Don't touch them. [calmly] In a stuck elevator, you stay inside. Press the alarm. Call for help. Wait for trained people. Never force the doors. [pause] All true. It's just not your only reason."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "The alarm gets you the voice. The phones get nothing. So you try facts. One cable can hold this car by itself. And there's a brake. In eighteen fifty-four, Elisha Otis stood on a platform and had the rope cut. It fell a few inches."
+    },
+    {
+     "who": "INES",
+     "text": "[shaky, hopeful] So we can't fall?"
+    },
+    {
+     "who": "VOICE",
+     "text": "[cold] Brakes only work if somebody checks them. Ask them who signed."
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Infinite IQ looks around. Keller's climbing watch. The water in Ines's bottle. The raffle guy, clicking. You keep all of it to yourself."
+    },
+    {
+     "who": "INES",
+     "text": "[whispering] Is this about Danny?"
+    },
+    {
+     "who": "N",
+     "text": "Nobody said Danny. [firmly] It was you. You signed something. And somebody got hurt."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "INES",
+     "text": "[breaking] Danny Reyes. He fixed the elevators. The platform on ninety-nine broke under him. And I signed the form that said it was safe."
+    },
+    {
+     "who": "VOICE",
+     "text": "[calm, cold] Good. That's one."
+    },
+    {
+     "who": "N",
+     "text": "[confused] One?"
+    },
+    {
+     "who": "VOICE",
+     "text": "[slow, cold] Three people signed it. The builder. The inspector. [pause] And the kid."
+    }
+   ],
+   "hold": 1.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Last summer. A Friday. The second inspector never showed up. So somebody handed the pen to the intern. Just sign, kid. And you had a bus to catch. [pause] Infinite IQ can read a page in one second. You didn't give it one."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] That's what infinite IQ can't do. It can't go back. [pause] But it can count. Four people. Three names."
+    }
+   ],
+   "hold": 1.2
+  },
+  {
+   "lines": [
+    {
+     "who": "VOICE",
+     "text": "[cold] Last cable. Sixty seconds."
+    },
+    {
+     "who": "KELLER",
+     "text": "[shouting] Fine! We signed it! Nobody read it! Now let us out!"
+    },
+    {
+     "who": "N",
+     "text": "That should be the end. But infinite IQ plays that Friday again. Slower. Eight pages in your hand. And at the bottom of the last one. Page eight, of nine. [pause] Somebody took a page out. Before you ever held the pen."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] So you can open the doors right now. Everybody goes home. And that page stays gone forever. [pause] Ines can't stop shaking. Thirty seconds. [pause] You wait."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[calmly] Who took page nine? [pause] The pen clicks. Clicks again. And for the first time, the voice has nothing to say."
+    },
+    {
+     "who": "INES",
+     "text": "[slowly, realizing] I wrote a page nine. Platform not safe. Do not use. [pause] I thought I forgot to put it in."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "KELLER",
+     "text": "[breaking down] I took it out! We were six weeks late. I was going to fix it Monday."
+    },
+    {
+     "who": "INES",
+     "text": "[quietly] Danny went up on Sunday."
+    }
+   ],
+   "hold": 1.1
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Zero. [pause] And nothing falls. [pause] You can stop clicking the pen now."
+    },
+    {
+     "who": "TOM",
+     "text": "[quietly, raw] I'm Tom Reyes. Danny was my brother. I sat behind you at the hearing. None of you even recognized me."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Infinite IQ can work out a building. It can't work out what a man does with a year of that. [pause] He grabs Keller by the collar."
+    },
+    {
+     "who": "TOM",
+     "text": "[shaking] I read that form a hundred times. [pause] I only looked at the names."
+    },
+    {
+     "who": "N",
+     "text": "[quietly] And his hands just open."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "KELLER",
+     "text": "[scared] And the last cable?"
+    },
+    {
+     "who": "N",
+     "text": "[quietly] What cable? [pause] You take your hand off the wall. You peel back the tape. Green button. Exit. It was under your hand the whole time."
+    }
+   ],
+   "hold": 2.2
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[softly] Ground floor. [pause] It's a ride. Somebody patented a fake elevator back in nineteen oh five. This one opens Monday. Keller signed for it. Guess what he didn't read."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "And that box told you everything. Go up that fast, and your ears should pop. Keller's watch measures height by air pressure. It never moved. Hang from a cable, and the water swings with you. This water stayed flat while the room tilted. And if you're really falling, a coin falls with you. It floats. Yours didn't."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "A scared man's confession isn't worth much. So Ines asks again, calmly. Where's the page?"
+    },
+    {
+     "who": "KELLER",
+     "text": "[quietly] In my desk. I couldn't throw it away."
+    },
+    {
+     "who": "N",
+     "text": "Tom sits down on the step and waits for the police. He locked people in a box. He knows."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "TOM",
+     "text": "[tired] When did you know?"
+    },
+    {
+     "who": "N",
+     "text": "[quietly] The coin."
+    },
+    {
+     "who": "TOM",
+     "text": "[stunned] That was the first minute. You could have opened it the whole time."
+    },
+    {
+     "who": "N",
+     "text": "[quietly] You asked them a real question. Somebody had to answer it."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] But it wasn't the coin. Infinite IQ plays it back one last time. The tape. The green light under it. Your hand was already there. Before the voice ever said a word. [pause] You dropped the coin to be sure."
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Infinite IQ says you did the right thing. [pause] Ines shook for nine minutes. You could have stopped it in one. [pause] So. What should you have infinite IQ in next?"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "sfx": [
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 0,
+   "at": -0.35,
+   "gain": 0.5,
+   "word": "Five"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 0,
+   "at": -0.08,
+   "gain": 0.5,
+   "word": "Five"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 0,
+   "at": 0.19,
+   "gain": 0.5,
+   "word": "Five"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 0,
+   "at": 0.46,
+   "gain": 0.5,
+   "word": "Five"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 0,
+   "at": 0.73,
+   "gain": 0.5,
+   "word": "Five"
+  },
+  {
+   "file": "sfx/jolt.mp3",
+   "beat": 0,
+   "at": 0.78,
+   "gain": 0.45,
+   "word": "Five"
+  },
+  {
+   "file": "sfx/jolt.mp3",
+   "beat": 2,
+   "at": -0.82,
+   "gain": 0.5,
+   "word": "stops"
+  },
+  {
+   "file": "sfx/jolt.mp3",
+   "beat": 3,
+   "at": -0.42,
+   "gain": 0.5,
+   "word": "drops"
+  },
+  {
+   "file": "sfx/jolt.mp3",
+   "beat": 5,
+   "at": 0.33,
+   "gain": 0.5,
+   "word": "signed"
+  },
+  {
+   "file": "sfx/jolt.mp3",
+   "beat": 7,
+   "at": 0.33,
+   "gain": 0.5,
+   "word": "kid"
+  },
+  {
+   "file": "sfx/jolt.mp3",
+   "beat": 9,
+   "at": 0.48,
+   "gain": 0.5,
+   "word": "names"
+  },
+  {
+   "file": "sfx/jolt.mp3",
+   "beat": 9,
+   "at": 0.98,
+   "gain": 0.5,
+   "word": "names"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 3,
+   "at": -0.42,
+   "gain": 0.6,
+   "word": "car"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 5,
+   "at": 0.3,
+   "gain": 0.6,
+   "word": "signed"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 7,
+   "at": 0.3,
+   "gain": 0.6,
+   "word": "kid"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 9,
+   "at": 0.45,
+   "gain": 0.6,
+   "word": "names"
+  },
+  {
+   "file": "sfx/snap.mp3",
+   "beat": 9,
+   "at": 0.95,
+   "gain": 0.6,
+   "word": "names"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 3,
+   "at": -0.9,
+   "gain": 0.6,
+   "word": "Six"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 5,
+   "at": -0.85,
+   "gain": 0.6,
+   "word": "Brakes"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 7,
+   "at": -0.85,
+   "gain": 0.6,
+   "word": "Good"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 7,
+   "at": -0.85,
+   "gain": 0.6,
+   "word": "Three"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 10,
+   "at": -0.85,
+   "gain": 0.6,
+   "word": "Last"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 2,
+   "at": -0.5,
+   "gain": 0.6,
+   "word": "clicks"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 6,
+   "at": -0.6,
+   "gain": 0.5,
+   "word": "clicking"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 6,
+   "at": 0.05,
+   "gain": 0.5,
+   "word": "clicking"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 12,
+   "at": -0.52,
+   "gain": 0.6,
+   "word": "clicks"
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 12,
+   "at": -0.53,
+   "gain": 0.6,
+   "word": "clicks",
+   "nth": 1
+  },
+  {
+   "file": "sfx/pen.mp3",
+   "beat": 12,
+   "at": -0.18,
+   "gain": 0.6,
+   "word": "clicks",
+   "nth": 1
+  },
+  {
+   "file": "sfx/coin.mp3",
+   "beat": 3,
+   "at": 0.03,
+   "gain": 0.6,
+   "word": "It"
+  },
+  {
+   "file": "sfx/coin.mp3",
+   "beat": 18,
+   "at": 0.03,
+   "gain": 0.6,
+   "word": "Yours"
+  },
+  {
+   "file": "sfx/coin.mp3",
+   "beat": 1,
+   "at": -0.11,
+   "gain": 0.15,
+   "word": "you"
+  },
+  {
+   "file": "sfx/scrape.mp3",
+   "beat": 3,
+   "at": 0.2,
+   "gain": 0.25,
+   "word": "One",
+   "nth": 1
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 0,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "And"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 1,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "new"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 2,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "And"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 3,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 4,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "just"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 5,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "cable"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 6,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 6,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Nobody"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 8,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 9,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "But"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 10,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 10,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "eight",
+   "nth": 1
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 11,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "So"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 12,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "again"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 14,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "falls"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 15,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 18,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "box"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 18,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Go"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 21,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 21,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "tape"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 22,
+   "at": -0.08,
+   "gain": 0.3,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 4,
+   "at": 0.2,
+   "gain": 0.3,
+   "word": "alarm"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 4,
+   "at": 0.4,
+   "gain": 0.3,
+   "word": "alarm"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 5,
+   "at": 0.2,
+   "gain": 0.3,
+   "word": "alarm"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 5,
+   "at": 0.4,
+   "gain": 0.3,
+   "word": "alarm"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 5,
+   "at": 0.6,
+   "gain": 0.3,
+   "word": "alarm"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 10,
+   "at": 0.0,
+   "gain": 0.3,
+   "word": "seconds"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 11,
+   "at": 0.0,
+   "gain": 0.3,
+   "word": "seconds"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 14,
+   "at": -0.9,
+   "gain": 0.28,
+   "word": "Zero"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 14,
+   "at": -0.5,
+   "gain": 0.28,
+   "word": "Zero"
+  },
+  {
+   "file": "sfx/beep.mp3",
+   "beat": 14,
+   "at": -0.1,
+   "gain": 0.28,
+   "word": "Zero"
+  },
+  {
+   "file": "sfx/buzz.mp3",
+   "beat": 14,
+   "at": 0.05,
+   "gain": 0.22,
+   "word": "Zero"
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 5,
+   "at": 0.22,
+   "gain": 0.6,
+   "word": "cut"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 5,
+   "at": 0.1,
+   "gain": 0.6,
+   "word": "fell"
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 10,
+   "at": -0.03,
+   "gain": 0.45,
+   "word": "read"
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 10,
+   "at": 0.17,
+   "gain": 0.45,
+   "word": "it",
+   "nth": 1
+  },
+  {
+   "file": "sfx/knock.mp3",
+   "beat": 10,
+   "at": -0.03,
+   "gain": 0.45,
+   "word": "let"
+  },
+  {
+   "file": "sfx/gasp.mp3",
+   "beat": 5,
+   "at": -0.1,
+   "gain": 0.22,
+   "word": "fell"
+  },
+  {
+   "file": "sfx/gasp.mp3",
+   "beat": 7,
+   "at": 0.0,
+   "gain": 0.35,
+   "word": "kid"
+  },
+  {
+   "file": "sfx/tear.mp3",
+   "beat": 10,
+   "at": -0.4,
+   "gain": 0.35,
+   "word": "took"
+  },
+  {
+   "file": "sfx/tear.mp3",
+   "beat": 13,
+   "at": -0.6,
+   "gain": 0.4,
+   "word": "out"
+  },
+  {
+   "file": "sfx/tear.mp3",
+   "beat": 16,
+   "at": -0.3,
+   "gain": 0.45,
+   "word": "peel"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 16,
+   "at": 0.0,
+   "gain": 0.6,
+   "word": "time"
+  },
+  {
+   "file": "sfx/doors.mp3",
+   "beat": 16,
+   "at": 0.25,
+   "gain": 0.6,
+   "word": "time"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 19,
+   "at": 0.6,
+   "gain": 0.4,
+   "word": "locked"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 1,
+   "at": -0.1,
+   "gain": 0.35,
+   "word": "Keller"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 1,
+   "at": -0.2,
+   "gain": 0.35,
+   "word": "Last"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 4,
+   "at": -0.1,
+   "gain": 0.35,
+   "word": "Get"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 15,
+   "at": 0,
+   "gain": 0.4,
+   "word": "He"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 19,
+   "at": 0,
+   "gain": 0.3,
+   "word": "Ines"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 22,
+   "at": 0.2,
+   "gain": 0.35,
+   "word": "So"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 8,
+   "at": -0.1,
+   "gain": 0.35,
+   "word": "had"
+  },
+  {
+   "file": "sfx/hum.mp3",
+   "beat": 2,
+   "at": -0.2,
+   "gain": 0.12
+  }
+ ]
+}

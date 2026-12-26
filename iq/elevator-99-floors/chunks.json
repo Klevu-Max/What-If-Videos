@@ -1,0 +1,272 @@
+[
+ {
+  "who": "N",
+  "text": "[quietly] The screen says ninety-nine. Five cables just snapped. A voice in the ceiling wants a confession. And infinite IQ already knows how to open these doors. [pause] You don't tell anyone.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] The screen says ninety-nine. Five cables just snapped. A voice in the ceiling wants a confession. And infinite IQ already knows how to open these doors. [pause] You don't tell anyone."
+ },
+ {
+  "who": "N",
+  "text": "Nine minutes earlier. The tallest tower in the city opens next week. Four cards. First ride to the top. Keller built it. Ines inspected it. A guy in a new coat and old boots says he won a raffle. And you. Last summer's intern.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] Nine minutes earlier. The tallest tower in the city opens next week. Four cards. First ride to the top. Keller built it. Ines inspected it. A guy in a new coat and old boots says he won a raffle. And you. Last summer's intern."
+ },
+ {
+  "who": "N",
+  "text": "Ninety-nine floors. Fifty seconds. The raffle guy clicks his pen. And infinite IQ notices your ears. They feel fine. [pause] Then everything stops.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] Ninety-nine floors. Fifty seconds. The raffle guy clicks his pen. And infinite IQ notices your ears. They feel fine. [pause] Then everything stops."
+ },
+ {
+  "who": "VOICE",
+  "text": "[slow, cold] Six cables. One of you ruined my life. Tell the truth, or I cut them. One by one.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[slow, cold] Six cables. One of you ruined my life. Tell the truth, or I cut them. One by one."
+ },
+ {
+  "who": "N",
+  "text": "The car drops. You let go of your coin. It hits the floor. [pause] Infinite IQ says it shouldn't have.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] The car drops. You let go of your coin. It hits the floor. [pause] Infinite IQ says it shouldn't have."
+ },
+ {
+  "who": "KELLER",
+  "text": "[panicked] Get the doors! Help me pull!",
+  "voice": "wBXNqKUATyqu0RtYt25i",
+  "prompt": "[panicked] Get the doors! Help me pull!"
+ },
+ {
+  "who": "N",
+  "text": "[firmly] Don't touch them. [calmly] In a stuck elevator, you stay inside. Press the alarm. Call for help. Wait for trained people. Never force the doors. [pause] All true. It's just not your only reason.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[firmly] Don't touch them. [calmly] In a stuck elevator, you stay inside. Press the alarm. Call for help. Wait for trained people. Never force the doors. [pause] All true. It's just not your only reason."
+ },
+ {
+  "who": "N",
+  "text": "The alarm gets you the voice. The phones get nothing. So you try facts. One cable can hold this car by itself. And there's a brake. In eighteen fifty-four, Elisha Otis stood on a platform and had the rope cut. It fell a few inches.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] The alarm gets you the voice. The phones get nothing. So you try facts. One cable can hold this car by itself. And there's a brake. In eighteen fifty-four, Elisha Otis stood on a platform and had the rope cut. It fell a few inches."
+ },
+ {
+  "who": "INES",
+  "text": "[shaky, hopeful] So we can't fall?",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "prompt": "[shaky, hopeful] So we can't fall?"
+ },
+ {
+  "who": "VOICE",
+  "text": "[cold] Brakes only work if somebody checks them. Ask them who signed.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[cold] Brakes only work if somebody checks them. Ask them who signed."
+ },
+ {
+  "who": "N",
+  "text": "Infinite IQ looks around. Keller's climbing watch. The water in Ines's bottle. The raffle guy, clicking. You keep all of it to yourself.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] Infinite IQ looks around. Keller's climbing watch. The water in Ines's bottle. The raffle guy, clicking. You keep all of it to yourself."
+ },
+ {
+  "who": "INES",
+  "text": "[whispering] Is this about Danny?",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "prompt": "[whispering] Is this about Danny?"
+ },
+ {
+  "who": "N",
+  "text": "Nobody said Danny. [firmly] It was you. You signed something. And somebody got hurt.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] Nobody said Danny. [firmly] It was you. You signed something. And somebody got hurt."
+ },
+ {
+  "who": "INES",
+  "text": "[breaking] Danny Reyes. He fixed the elevators. The platform on ninety-nine broke under him. And I signed the form that said it was safe.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "prompt": "[breaking] Danny Reyes. He fixed the elevators. The platform on ninety-nine broke under him. And I signed the form that said it was safe."
+ },
+ {
+  "who": "VOICE",
+  "text": "[calm, cold] Good. That's one.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[calm, cold] Good. That's one."
+ },
+ {
+  "who": "N",
+  "text": "[confused] One?",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[confused] One?"
+ },
+ {
+  "who": "VOICE",
+  "text": "[slow, cold] Three people signed it. The builder. The inspector. [pause] And the kid.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[slow, cold] Three people signed it. The builder. The inspector. [pause] And the kid."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] Last summer. A Friday. The second inspector never showed up. So somebody handed the pen to the intern. Just sign, kid. And you had a bus to catch. [pause] Infinite IQ can read a page in one second. You didn't give it one.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] Last summer. A Friday. The second inspector never showed up. So somebody handed the pen to the intern. Just sign, kid. And you had a bus to catch. [pause] Infinite IQ can read a page in one second. You didn't give it one."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] That's what infinite IQ can't do. It can't go back. [pause] But it can count. Four people. Three names.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] That's what infinite IQ can't do. It can't go back. [pause] But it can count. Four people. Three names."
+ },
+ {
+  "who": "VOICE",
+  "text": "[cold] Last cable. Sixty seconds.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[cold] Last cable. Sixty seconds."
+ },
+ {
+  "who": "KELLER",
+  "text": "[shouting] Fine! We signed it! Nobody read it! Now let us out!",
+  "voice": "wBXNqKUATyqu0RtYt25i",
+  "prompt": "[shouting] Fine! We signed it! Nobody read it! Now let us out!"
+ },
+ {
+  "who": "N",
+  "text": "That should be the end. But infinite IQ plays that Friday again. Slower. Eight pages in your hand. And at the bottom of the last one. Page eight, of nine. [pause] Somebody took a page out. Before you ever held the pen.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] That should be the end. But infinite IQ plays that Friday again. Slower. Eight pages in your hand. And at the bottom of the last one. Page eight, of nine. [pause] Somebody took a page out. Before you ever held the pen."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] So you can open the doors right now. Everybody goes home. And that page stays gone forever. [pause] Ines can't stop shaking. Thirty seconds. [pause] You wait.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] So you can open the doors right now. Everybody goes home. And that page stays gone forever. [pause] Ines can't stop shaking. Thirty seconds. [pause] You wait."
+ },
+ {
+  "who": "N",
+  "text": "[calmly] Who took page nine? [pause] The pen clicks. Clicks again. And for the first time, the voice has nothing to say.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[calmly] Who took page nine? [pause] The pen clicks. Clicks again. And for the first time, the voice has nothing to say."
+ },
+ {
+  "who": "INES",
+  "text": "[slowly, realizing] I wrote a page nine. Platform not safe. Do not use. [pause] I thought I forgot to put it in.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "prompt": "[slowly, realizing] I wrote a page nine. Platform not safe. Do not use. [pause] I thought I forgot to put it in."
+ },
+ {
+  "who": "KELLER",
+  "text": "[breaking down] I took it out! We were six weeks late. I was going to fix it Monday.",
+  "voice": "wBXNqKUATyqu0RtYt25i",
+  "prompt": "[breaking down] I took it out! We were six weeks late. I was going to fix it Monday."
+ },
+ {
+  "who": "INES",
+  "text": "[quietly] Danny went up on Sunday.",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "prompt": "[quietly] Danny went up on Sunday."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] Zero. [pause] And nothing falls. [pause] You can stop clicking the pen now.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] Zero. [pause] And nothing falls. [pause] You can stop clicking the pen now."
+ },
+ {
+  "who": "TOM",
+  "text": "[quietly, raw] I'm Tom Reyes. Danny was my brother. I sat behind you at the hearing. None of you even recognized me.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[quietly, raw] I'm Tom Reyes. Danny was my brother. I sat behind you at the hearing. None of you even recognized me."
+ },
+ {
+  "who": "N",
+  "text": "Infinite IQ can work out a building. It can't work out what a man does with a year of that. [pause] He grabs Keller by the collar.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] Infinite IQ can work out a building. It can't work out what a man does with a year of that. [pause] He grabs Keller by the collar."
+ },
+ {
+  "who": "TOM",
+  "text": "[shaking] I read that form a hundred times. [pause] I only looked at the names.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[shaking] I read that form a hundred times. [pause] I only looked at the names."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] And his hands just open.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] And his hands just open."
+ },
+ {
+  "who": "KELLER",
+  "text": "[scared] And the last cable?",
+  "voice": "wBXNqKUATyqu0RtYt25i",
+  "prompt": "[scared] And the last cable?"
+ },
+ {
+  "who": "N",
+  "text": "[quietly] What cable? [pause] You take your hand off the wall. You peel back the tape. Green button. Exit. It was under your hand the whole time.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] What cable? [pause] You take your hand off the wall. You peel back the tape. Green button. Exit. It was under your hand the whole time."
+ },
+ {
+  "who": "N",
+  "text": "[softly] Ground floor. [pause] It's a ride. Somebody patented a fake elevator back in nineteen oh five. This one opens Monday. Keller signed for it. Guess what he didn't read.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[softly] Ground floor. [pause] It's a ride. Somebody patented a fake elevator back in nineteen oh five. This one opens Monday. Keller signed for it. Guess what he didn't read."
+ },
+ {
+  "who": "N",
+  "text": "And that box told you everything. Go up that fast, and your ears should pop. Keller's watch measures height by air pressure. It never moved. Hang from a cable, and the water swings with you. This water stayed flat while the room tilted. And if you're really falling, a coin falls with you. It floats. Yours didn't.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] And that box told you everything. Go up that fast, and your ears should pop. Keller's watch measures height by air pressure. It never moved. Hang from a cable, and the water swings with you. This water stayed flat while the room tilted. And if you're really falling, a coin falls with you. It floats. Yours didn't."
+ },
+ {
+  "who": "N",
+  "text": "A scared man's confession isn't worth much. So Ines asks again, calmly. Where's the page?",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] A scared man's confession isn't worth much. So Ines asks again, calmly. Where's the page?"
+ },
+ {
+  "who": "KELLER",
+  "text": "[quietly] In my desk. I couldn't throw it away.",
+  "voice": "wBXNqKUATyqu0RtYt25i",
+  "prompt": "[quietly] In my desk. I couldn't throw it away."
+ },
+ {
+  "who": "N",
+  "text": "Tom sits down on the step and waits for the police. He locked people in a box. He knows.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[casually] Tom sits down on the step and waits for the police. He locked people in a box. He knows."
+ },
+ {
+  "who": "TOM",
+  "text": "[tired] When did you know?",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[tired] When did you know?"
+ },
+ {
+  "who": "N",
+  "text": "[quietly] The coin.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] The coin."
+ },
+ {
+  "who": "TOM",
+  "text": "[stunned] That was the first minute. You could have opened it the whole time.",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "prompt": "[stunned] That was the first minute. You could have opened it the whole time."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] You asked them a real question. Somebody had to answer it.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] You asked them a real question. Somebody had to answer it."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] But it wasn't the coin. Infinite IQ plays it back one last time. The tape. The green light under it. Your hand was already there. Before the voice ever said a word. [pause] You dropped the coin to be sure.",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] But it wasn't the coin. Infinite IQ plays it back one last time. The tape. The green light under it. Your hand was already there. Before the voice ever said a word. [pause] You dropped the coin to be sure."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] Infinite IQ says you did the right thing. [pause] Ines shook for nine minutes. You could have stopped it in one. [pause] So. What should you have infinite IQ in next?",
+  "voice": "TtRFBnwQdH1k01vR0hMz",
+  "prompt": "[quietly] Infinite IQ says you did the right thing. [pause] Ines shook for nine minutes. You could have stopped it in one. [pause] So. What should you have infinite IQ in next?"
+ }
+]
