@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 iq/**/render.log
 iq/**/*.mp4
+iq/*/teaser/

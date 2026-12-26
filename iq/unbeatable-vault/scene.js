@@ -465,12 +465,13 @@ const SCENE = (() => {
     ['Like', (s, u) => { two([[960, 520, 1.02], [960, 520, 1.1], u], s, [{ at: 0, mood: 'happy', turn: .45, look: [.8, 0] }, { at: .8, turn: 0, look: [0, 0], nod: 1 }], [{ at: 0, mood: 'happy', turn: -.45, look: [-.8, 0] }], { yw: 1 }); }, 0],
     ['So', (s, u) => { two([[1300, 500, 1.4], [1360, 480, 1.7], u], s, [{ at: 0, turn: 0 }], [{ at: 0, mood: 'happy', turn: -.3, look: [-.5, 0] }, { at: .15, turn: 0, look: [0, 0], glint: 1, mood: 'smirk' }], { yw: 1 }); }, 0],
     ['should', (s, u) => { garage({ cam: [[900, 520, 1.15], [960, 480, 1.02], u], mid: () => van(lp(760, 980, ease(u)), 830, 1.05, { lit: 1, lamps: .7, mood: 'happy', both: 1 }) }); F.cam(960, 540, 1); const k = pop(s, .25); if (k > 0) { c.save(); c.translate(1370, 230); c.scale(F.back(k), F.back(k)); F.box(-330, -130, 660, 260, 'rgba(10,16,34,.95)', 36); F.rr(-330, -130, 660, 260, 36); F.stroke(CY, 8); F.text('NEXT?', -100, 4, 120, '#fff', { font: 'Anton', weight: 400 }); F.inf(180, 0, 90, CY); c.restore(); } }, 0]);
-  /* thumbnail: two characters face-off (owner's layout, Dec 23), him calm with glowing eyes, the final vault between them, the host shocked */
-  function thumbnail(E) { E.t = 1.2; stage({ cam: [960, 470, 1.12] }); F.blurAll(12, .5); F.cam(960, 540, 1);
-    c.fillStyle = F.rg(430, 600, 80, 860, [[0, 'rgba(60,200,255,.95)'], [.5, 'rgba(24,100,220,.55)'], [1, 'rgba(0,0,0,0)']]); c.fillRect(0, 0, 1920, 1080); c.fillStyle = F.rg(1520, 600, 60, 800, [[0, 'rgba(255,80,50,.9)'], [.55, 'rgba(200,20,50,.45)'], [1, 'rgba(0,0,0,0)']]); c.fillRect(0, 0, 1920, 1080);
-    F.glow(1000, 760, 560, 'rgba(255,205,90,.95)', .8); vault(1000, 770, 1.02, { disp: '_____' });
-    HO.draw({ x: 1580, y: 3560, s: 2950, mood: 'shock', turn: -.5, look: [-.9, .1], light: -1, rim: '#ffb08a', pose: DN }); Y.draw({ x: 430, y: 3800, s: 3320, mood: 'smirk', turn: .5, look: [.8, -.05], glint: 1, light: 1, rim: '#8ff0ff', pose: DN }); F.cam(960, 540, 1);
-    c.fillStyle = F.lg(0, 0, 0, 380, [[0, 'rgba(5,4,16,.8)'], [1, 'rgba(5,4,16,0)']]); c.fillRect(0, 0, 1920, 380); F.iqTitle(960, 318, 335, { align: 'center' }); }
+  /* thumbnail v2 (Dec 26: 1.1% CTR on v1): prize first. One kid, the giant vault swinging open, the money as the only text */
+  function thumbnail(E) { E.t = 1.2; stage({ cam: [960, 470, 1.12] }); F.blurAll(14, .72); F.cam(960, 540, 1);
+    c.fillStyle = F.rg(1330, 660, 80, 1150, [[0, 'rgba(255,190,60,.9)'], [.45, 'rgba(190,90,20,.45)'], [1, 'rgba(0,0,0,0)']]); c.fillRect(0, 0, 1920, 1080);
+    F.glow(1330, 700, 760, 'rgba(255,205,90,.95)', .9); vault(1360, 730, 1.42, { open: .55 });
+    Y.draw({ x: 470, y: 3930, s: 3400, mood: 'smirk', turn: .5, look: [.8, -.05], glint: 1, light: 1, rim: '#ffd77a', pose: DN }); F.cam(960, 540, 1);
+    c.fillStyle = F.lg(0, 0, 0, 400, [[0, 'rgba(5,4,16,.88)'], [1, 'rgba(5,4,16,0)']]); c.fillRect(0, 0, 1920, 400);
+    F.iqTitle(988, 322, 345, { a: '$10,000,000', b: '', ca: '#ffd83d', glow: '#ff9d00', align: 'center' }); }
   for (let i = 0; i < 25; i++) if (!beats[i]) B(i, [null, () => stage({})]);
   return { flat: true, setup, beats, thumbnail };
 })();

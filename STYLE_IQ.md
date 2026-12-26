@@ -4,6 +4,21 @@ Pilot: `iq/haunted-house-part-1/` (spec.json + scene.js + chunks.json). Copy its
 Reference the owner sent: a TikTok "What If You Had Infinite IQ in an Interrogation Room?" (Part 1, 4.5 min). We copy the FORMAT,
 never its story, characters or wording.
 
+## Click rules (owner, Dec 26, 2026; these win over every older title, thumbnail and Shorts rule in this file)
+Why: the vault video ("The Game Show Only Infinite IQ Could Beat", INFINITE IQ across the thumbnail) got a 1.1% click-through rate and 26 views in
+its first day. Big videos in this niche mostly use "What If You Had Infinite IQ in [place]?".
+- TITLES: about 3 of every 4 videos use "What If You Had Infinite IQ in/on/at/when [exciting, instantly pictured place or danger]?"; the fourth uses
+  another template, always with "Infinite IQ". The PLACE does the work: a stranger must see it and the danger or prize at once. This replaces the rules
+  "no template from the last 8 titles" and "never the same first three words". Never reuse a place. The story, hook, description, thumbnail, tags and
+  closing question must be really different every time (looking mass-produced is a demonetization risk). Honest, max 70 characters.
+- THUMBNAILS: the danger or the prize comes first and fills at least half the picture, with one kid's big face reacting to it (two faces only for a
+  confrontation). Text: at most 1-3 words or one true number from the video that is NOT in the title ("$10,000,000"), or no text. "INFINITE IQ" is small or
+  left out. A stranger must get what is at stake at 168x94 in one second. Never spoil the ending. F.iqTitle(x, y, size, {a, b: '', ca, glow}) draws
+  any text. Example: iq/unbeatable-vault/thumb.jpg.
+- PREMISES: when improving or inventing a story, pick a setting anyone can picture and would click on before knowing anything about the plot.
+- TEASER SHORT: every full video gets one vertical Short made from its first beats: `python3 ../../engine/teaser.py K` in its folder, then render in teaser/.
+  It reuses the narration, so it costs no credits. Write beats 0 to K-1 so that one of them ends on a cliffhanger 25-50 s in.
+
 ## The format
 - Second person: "you" have infinite IQ in a tense everyday situation (haunted house, bank lockdown, cruise ship blackout, escape room,
   airport, hospital at night, stuck elevator, school fire drill, ...). You notice tiny details nobody else sees and explain what's

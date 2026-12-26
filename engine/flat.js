@@ -308,7 +308,7 @@
       g2.shadowColor = 'rgba(0,0,0,.35)'; g2.shadowBlur = 28; g2.shadowOffsetY = 8; g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(80, y0, 920, h, 30); g2.fill(); g2.shadowColor = 'transparent';
       g2.fillStyle = '#121212'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; lines.forEach((l, i) => g2.fillText(l, 540, y0 + 30 + 32 + i * 64)); g2.restore(); }
     // part label
-    if (TL.part) { g2.save(); g2.font = '900 128px Mont'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.lineJoin = 'round'; g2.lineWidth = 20; g2.strokeStyle = '#0b0b0b'; g2.strokeText(TL.part, 540, 1545);
+    if (TL.part) { g2.save(); g2.font = '900 128px Mont'; { const pw = g2.measureText(TL.part).width; if (pw > 900) g2.font = `900 ${Math.floor(128 * 900 / pw)}px Mont`; } g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.lineJoin = 'round'; g2.lineWidth = 20; g2.strokeStyle = '#0b0b0b'; g2.strokeText(TL.part, 540, 1545);
       g2.fillStyle = '#4CF05A'; g2.fillText(TL.part, 540, 1545); g2.restore(); }
     // fade in / out
     const end = cl((t - (TL.T - .4)) / .4, 0, 1), st = cl(1 - t / .25, 0, 1); if (end || st) { g2.fillStyle = `rgba(0,0,0,${Math.max(end, st)})`; g2.fillRect(0, 0, 1080, 1920); }
