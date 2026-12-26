@@ -19,6 +19,21 @@ its first day. Big videos in this niche mostly use "What If You Had Infinite IQ 
 - TEASER SHORT: every full video gets one vertical Short made from its first beats: `python3 ../../engine/teaser.py K` in its folder, then render in teaser/.
   It reuses the narration, so it costs no credits. Write beats 0 to K-1 so that one of them ends on a cliffhanger 25-50 s in.
 
+## Polish rules (owner, Dec 26, 2026, after watching the vault video; they win over older rules)
+The owner said: the infinite IQ look "about the gold" was on screen "for like 1 sec", and walking into the vault "he was walking in place, not really
+moving into it".
+- ABILITY MOMENTS ARE EVENTS. Each one lasts 2.5-4.5 s in total (it may run across 2 shots) and has three readable steps: he switches it on (eyes, the
+  world changes: about .5 s), he FINDS it (the camera goes to the clue, one label at a time, each label readable for at least 1.2 s after it has landed),
+  and it MEANS something (a link, a replay, an x-ray, a prediction that then happens; hold about .8 s). At most 3 labels. Never start F.iqMode in the last
+  1.5 s of a shot. If the words are too short, add a beat "hold" (silence costs no credits) or start the look before the line. The two or three most
+  important moments get 5-7 s across several shots. Write every moment in meta.json with its start and end time, and check them: none under 2.5 s.
+- WALKING MUST GO SOMEWHERE. Sideways: F.walk (at least 1.2 body heights travelled in the shot). Into or out of the picture (doors, corridors, vaults,
+  toward the camera): F.walkZ(t, t0, {x, y, s}, {x, y, s}, speed): he crosses the floor and really gets smaller or bigger (s changes by at least 35%
+  within the shot). Never play a side walk on a person seen from the back, never walk on the spot, never cover up a walk with only a camera push. Sets have
+  things he passes (door frame, rows, floor lines), so the movement can be seen. A walk starts before the cut or ends after it, or he visibly stops.
+- MORE ACTING: people sit, stand up, turn round, pick things up, hand things over, lean on things. Not everyone just stands facing us. At least 10 shots
+  per video have a full-body action, and every prop he uses is really held.
+
 ## The format
 - Second person: "you" have infinite IQ in a tense everyday situation (haunted house, bank lockdown, cruise ship blackout, escape room,
   airport, hospital at night, stuck elevator, school fire drill, ...). You notice tiny details nobody else sees and explain what's

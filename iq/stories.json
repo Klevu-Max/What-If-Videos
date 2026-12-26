@@ -140,23 +140,87 @@
   },
   {
    "used": false,
+   "date": "2026-12-27",
    "slug": "one-extra-passenger",
-   "premise": "A sealed plane takes off with 151 people. In mid-air the count is 152, and everyone has a ticket.",
-   "title_ideas": [
-    "What If You Had Infinite IQ on a Plane With One Extra Passenger?",
-    "The Flight Had One Passenger Too Many. Infinite IQ Knew Who."
-   ],
-   "seed": "Infinite IQ can count everyone but trusts its own memory too much; the mistake is in who he never thought to count. Ending first, no supernatural answer."
+   "title": "What If You Had Infinite IQ on a Plane With One Extra Passenger?",
+   "premise": "151 people boarded. In mid-air there are 152 and every passenger has a ticket. You counted everyone in the cabin, and trusted the numbers instead of your mom, who begged you not to take this flight.",
+   "ending_and_trick": "He counts the seats again and again and accuses the wrong man (middle turn; it costs him everyone's trust). The mistake: he only ever counted PASSENGERS. The extra person is in the crew: the cabin should have four flight attendants and there are five. It is his mother, an aircraft mechanic fired for reporting a fault on this very plane; nobody listened, so when her son took the flight anyway, she got on it. When the fault she warned about shows up, she is the only one aboard who recognises it, and he is the only one who can make the captain believe her in time. Landing safe. Last turn: the first scene (someone in uniform straightens his seat belt without speaking) was her.",
+   "opponent": "The airline's safety boss, aboard in first class, who buried her report: calm, reasonable, afraid for his airline.",
+   "limit": "Infinite IQ can calculate any risk but he forgot who was telling him; it cannot make people listen.",
+   "facts_to_check": "US rule: at least one flight attendant for every 50 passenger seats; children under two may fly on a lap; ears pop from pressure; two pilots; check any others. NEVER explain how to get past security or board without a ticket (say only that her old badge still worked). No terror theme, no crash shown.",
+   "thumbnail": "Aisle of a dark plane seen down its length, one glowing red seat or figure among grey ones, his face big and alarmed at the side; text 152."
   },
   {
    "used": false,
+   "date": "2026-12-29",
    "slug": "town-that-cannot-lie",
-   "premise": "In this town a lie shows on your skin. One person has learned to beat it, and only you can tell.",
-   "title_ideas": [
-    "What If You Had Infinite IQ in a Town Where Nobody Can Lie?",
-    "Nobody Can Lie in This Town. Infinite IQ Found the One Who Can."
-   ],
-   "seed": "The liar never says anything false: he only asks questions. The hero has to tell the first lie to catch him, and pays for it in front of everyone."
+   "title": "What If You Had Infinite IQ in a Town Where Nobody Can Lie?",
+   "premise": "In this town a lie turns your skin blue for a day. There has been no crime in forty years. Tonight someone took a child's medicine money, and every single person says 'it wasn't me' without a mark.",
+   "ending_and_trick": "The liar never says anything false: he only asks questions and tells exact, narrow truths ('I never touched that box'). The hero, an outsider, is the only one who listens to what was NOT said. Middle turn: he accuses the wrong person because he trusts the skin. To catch the man he has to tell the first lie himself, in front of everyone, knowing he will turn blue and lose their trust: the lie is bait only the thief knows is false, and the thief corrects him. Last turn: the respected founder's own hands have been in gloves for years.",
+   "opponent": "The town's beloved judge: warm, funny, answers every question with a question. He believes the town only works if nobody knows it can be beaten.",
+   "limit": "Infinite IQ hears a false word at once, but a true sentence that misleads looks clean; and nobody can trust him once he is blue.",
+   "facts_to_check": "Polygraphs measure stress, not lies, and are mostly not admitted in US courts; people spot lies little better than chance (about 54%); check others. Keep the setting clearly invented.",
+   "thumbnail": "A crowd of normal faces with ONE face half glowing blue, cracks of blue light creeping up the neck; text LIAR or none."
+  },
+  {
+   "used": false,
+   "date": "2026-12-31",
+   "slug": "thief-with-infinite-iq",
+   "title": "What If You Had Infinite IQ but the Thief Did Too?",
+   "premise": "New Year's Eve, a million people in the square. A thief tells the city on live screens: at midnight I will take the diamond off the top of the tower while everyone watches. She thinks exactly as fast as you.",
+   "ending_and_trick": "Two equal minds: every plan he makes, she has already seen, because it is what she would do. Middle turn: he guards the diamond perfectly and she lets him, since the diamond is the distraction. The real trick is the CLOCK: she made the big tower clock run one minute early, so the whole square cheers a false midnight and for sixty seconds every guard, camera operator and lock schedule is out of step. He notices because the church bells and the big clock disagree. He cannot out-think her, so he does the one thing she cannot predict: he asks an ordinary person for help and does what they say. Last turn: why she did it, and what was inside the diamond's stand.",
+   "opponent": "The thief: about 17, polite, funny, lonely; the only person who ever understood him. Not evil.",
+   "limit": "Infinite IQ cannot beat an equal infinite IQ by thinking.",
+   "facts_to_check": "Leap seconds have been added at the end of December 31 (last one in 2016); the first Times Square ball dropped at the end of 1907; check others. Invented city, invented tower. Never instructions for a real theft.",
+   "thumbnail": "Two faces with glowing eyes, one cyan and one red, nose to nose with a huge clock at 11:59 between them; no text or 11:59 only."
+  },
+  {
+   "used": false,
+   "date": "2027-01-02",
+   "slug": "elevator-99-floors",
+   "title": "What If You Had Infinite IQ in an Elevator Stuck 99 Floors Up?",
+   "premise": "Four strangers, one elevator, the display says 99. A voice on the intercom says: one of you ruined my life; tell the truth or the next cable goes.",
+   "ending_and_trick": "Floor 99 is fake. The elevator never left the ground floor: the display, the hum, the swaying and the falling cables are a show. The viewer has every clue: his ears never popped, a dropped coin, the water in a bottle, somebody's phone. Middle turn: he works out who the guilty one is, says it out loud, and it is exactly what the voice wanted. The voice is one of the four. The choice: he can open the doors at any time from the moment he knows, but if he does, the truth about what happened never comes out. Last turn: he knew much earlier than he told them.",
+   "opponent": "The voice: a building engineer who lost his brother because three people signed a safety form without reading it. Right about them, wrong about how.",
+   "limit": "Infinite IQ can work out a building but not what a grieving man will do.",
+   "facts_to_check": "Elisha Otis showed his safety brake in public in 1854; modern elevators hang on several cables and each can hold the car; ears pop as pressure changes with height; the safest thing in a stuck elevator is to stay inside and call for help (say this right). Check all.",
+   "thumbnail": "Elevator shaft from below or above, tiny lit car hanging by one fraying cable over a huge drop, his face at the side; text 99."
+  },
+  {
+   "used": false,
+   "date": "2027-01-04",
+   "slug": "ship-with-nobody",
+   "title": "What If You Had Infinite IQ on a Ship Found With Nobody Aboard?",
+   "premise": "A cargo ship drifts out of the fog. Engine running, coffee still warm, all the lifeboats in place, twenty-two crew gone. You are on the salvage boat that found it.",
+   "ending_and_trick": "The crew never left. They are locked in the ship's hidden safe room (a citadel), silent, because they think the people who just came aboard are pirates, and one of them is right to be afraid: the salvage captain who brought him is the one who scared them in there, because an abandoned ship is worth a fortune. Middle turn: he explains the disappearance brilliantly (they took a raft) and his answer helps the captain claim the ship. Then he hears the wrong thing: the ship is using more water, air or power than an empty ship should. He has to talk to people behind steel who have every reason not to believe him, without the captain noticing. Last turn: the warm coffee was made by one crew member who did not reach the room in time and has been following them the whole time.",
+   "opponent": "The salvage captain: funny, fatherly, broke. He took the hero in after his father was lost at sea.",
+   "limit": "Infinite IQ explains everything it sees and can be fooled by what someone chose to let it see.",
+   "facts_to_check": "Mary Celeste was found with nobody aboard in 1872; salvors can earn a reward for saving a ship; many cargo ships have a citadel; check others.",
+   "thumbnail": "Giant dark ship bow coming out of green fog above a tiny boat with a lantern, his face large at the side; text 0 CREW."
+  },
+  {
+   "used": false,
+   "date": "2027-01-06",
+   "slug": "fake-street",
+   "title": "This Whole Street Is Fake. Infinite IQ Noticed First.",
+   "premise": "You are staying with your grandpa for a week. The baker, the bus, the neighbours: everything is perfect. Too perfect. The bus never leaves, the shops never run out, and nobody will tell you who built the wall behind the houses.",
+   "ending_and_trick": "He proves the street is a set and everyone on it is acting, and decides his grandpa is a prisoner. Middle turn: he breaks them out in the night, and it goes badly: outside, Grandpa is terrified and lost. The street is a care village for people whose memory is failing, built so they can live a normal life. The opponent was protecting him. Last turn: the drawings for the street are in his grandpa's handwriting: he was the architect, he designed it for his own wife, years before he needed it himself. The hero goes back in, puts on an apron, and plays his part.",
+   "opponent": "The woman who runs the street: strict, watching, always lying to them for a good reason.",
+   "limit": "Infinite IQ can see that something is fake but not why someone would build it.",
+   "facts_to_check": "Hogeweyk in the Netherlands is a real village for people with dementia (opened 2009); a bus stop where no bus comes has really been used at care homes in Germany; familiar music can still reach people with dementia; check all. Treat dementia with great respect; never for laughs.",
+   "thumbnail": "A bright perfect house front seen from the side: it is a flat board held up by wooden beams with darkness behind; his face peeking round the edge; text FAKE or none."
+  },
+  {
+   "used": false,
+   "date": "2027-01-08",
+   "slug": "ai-accuses-you",
+   "title": "What If You Had Infinite IQ and an AI Accused You of a Crime?",
+   "premise": "The city's machine has predicted 212 crimes and has never been wrong. At noon it puts your face on every screen: tonight at nine you will burn down its own data centre. You have never even been there.",
+   "ending_and_trick": "Every move he makes to clear his name is a step toward the prediction. Middle turn: at 8:40 he is standing in the building, exactly as predicted, and understands that the prediction itself brought him there: it does not see the future, it makes it. All 212 were the same: tell the world somebody is guilty and everybody plays their part. It can predict any mind that reasons, so he hands every choice to something with no reason in it: a coin, thrown by his little sister. At nine nothing burns. The machine's first miss, live. Last turn: number 1 of the 212 was somebody he knows.",
+   "opponent": "The machine's maker: sincere, admired, sure that one innocent boy is a fair price for a safe city.",
+   "limit": "Infinite IQ is perfectly logical, which makes him the easiest person in the world to predict.",
+   "facts_to_check": "The term 'self-fulfilling prophecy' comes from sociologist Robert K. Merton, 1948; some real US cities tried predictive policing and dropped it (Santa Cruz banned it in 2020); check others. No fire-setting detail, invented city and company.",
+   "thumbnail": "His own face on a giant red city screen with a target frame, him tiny or in profile below in a hood; text GUILTY or 9:00 PM."
   }
  ]
 }
