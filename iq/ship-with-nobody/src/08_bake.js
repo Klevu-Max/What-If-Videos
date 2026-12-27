@@ -1,0 +1,3 @@
+  const TC1 = document.createElement('canvas'), TC2 = document.createElement('canvas'); [TC1, TC2].forEach(q => { q.width = 1920; q.height = 1080; });
+  const BK = {};
+  const bd = (key, fn, px, dim, still) => { if (!BK[key]) { const L = LT; c.save(); fn(); F.blurAll(px || 12, dim == null ? .12 : dim); c.restore(); const k = document.createElement('canvas'); k.width = 1920; k.height = 1080; k.getContext('2d').drawImage(F.cv, 0, 0); BK[key] = [k, LT]; } LT = BK[key][1]; F.cam(960, 540, 1); const d = still ? 0 : Math.sin(E.t * .4) * 20; c.drawImage(BK[key][0], -70 + d, -40 + d * .3, 2060, 1159); };

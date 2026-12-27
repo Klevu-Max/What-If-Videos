@@ -1,0 +1,845 @@
+{
+ "style": "iq",
+ "flat": true,
+ "landscape": true,
+ "title": "What If You Had Infinite IQ on a Ship Found With Nobody Aboard?",
+ "music": "mystery",
+ "cast": {
+  "N": {
+   "name": "YOU",
+   "color": "#5ff2ff"
+  },
+  "GUS": {
+   "name": "CAPTAIN GUS",
+   "color": "#ffb35c"
+  },
+  "MATE": {
+   "name": "FIRST MATE",
+   "color": "#8fe0c0"
+  },
+  "NIA": {
+   "name": "NIA",
+   "color": "#ff8a5c"
+  }
+ },
+ "voices": {
+  "N": "TtRFBnwQdH1k01vR0hMz",
+  "GUS": "Zww7Vk68Pv9fU5HAxzk9",
+  "MATE": "Xb7hH8MSUJpSbSDYk0k2",
+  "NIA": "FGY2WhTYpPnrIDTdsKH5"
+ },
+ "beats": [
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] A ship as long as two football fields. The engine is warm. The coffee is hot. Nobody aboard. So you put your ear to the steel. [pause] And something is breathing."
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Four hours earlier. You work on a salvage tug. Big ships break down, you bring them home."
+    },
+    {
+     "who": "GUS",
+     "text": "[stiff, official voice] This is the Coast Guard. Put down that sandwich, sunshine."
+    },
+    {
+     "who": "N",
+     "text": "That's Gus. He does voices. When your dad's boat, the Marigold, never came back, he took you in. All that's left is her lantern."
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Then the fog opens. No answer on the radio. Just drifting. And there's a ladder, already hanging down her side."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Beds messy. Table set. Twenty-two names on the crew list. Nobody answers. Then, one mug. Infinite IQ reads the steam. Poured ten minutes ago. [pause] And the nearest land is ninety miles away."
+    }
+   ],
+   "hold": 1.0
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "So where do twenty-two people go? Infinite IQ takes the ship apart. No fire. No leak. Every lifeboat in its place. But one raft is gone."
+    },
+    {
+     "who": "GUS",
+     "text": "[low, playful] Ever hear of the Mary Celeste?"
+    },
+    {
+     "who": "N",
+     "text": "Eighteen seventy-two. A good ship, no crew. Ten people, never seen again."
+    },
+    {
+     "who": "GUS",
+     "text": "[dry] And the fellas who found her got paid. A sixth of what she was worth."
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[confidently] So here's your answer. Something scares them. They go down the ladder, into the raft. Then the rope slips. And the fog takes them. Every piece fits."
+    },
+    {
+     "who": "GUS",
+     "text": "[quietly, proud] That's my boy. Coast Guard, this is Gus. Ship's abandoned. Look for a raft."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Bring in an empty ship, and the reward can save your tug. Gus is three payments behind."
+    },
+    {
+     "who": "GUS",
+     "text": "[casually] Kill the generator, would you? She'll tow easier cold."
+    },
+    {
+     "who": "N",
+     "text": "You pull the switch yourself. [pause] And the whole ship goes quiet."
+    }
+   ],
+   "hold": 1.2
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Three hours under tow. No lights. No pumps. [pause] So why do you hear water? In the wall. A tap. On. Then off. And on the tank, the needle drops. [pause] An empty ship doesn't drink."
+    }
+   ],
+   "hold": 1.0
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Infinite IQ goes back. Slower. The raft was gone. Now look next to it. Life jackets. All twenty-two. [pause] Who climbs into a raft and leaves the life jacket on the hook? [pause] Nobody did. That raft was empty when it hit the water."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] That's the hole in infinite IQ. It explains what it's shown. So to fool it, just choose what it sees. [pause] And every rescue boat out there is hunting an empty raft. Because of you."
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "You follow the pipe. Down. Past the engine. To a steel door with no handle. A lot of cargo ships have one. A citadel. If pirates come, the crew locks itself in. You put your ear to the steel."
+    }
+   ],
+   "hold": 1.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "There's a phone. Dead ship, and it still works. Your voice makes the power. [pause] Somebody picks up. [gently] I'm not a pirate."
+    },
+    {
+     "who": "MATE",
+     "text": "[whispering, out of breath] That's what a pirate would say. What's the word?"
+    },
+    {
+     "who": "N",
+     "text": "[confused] What word?"
+    },
+    {
+     "who": "MATE",
+     "text": "[whispering, cold] Then we stay shut."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] She's out of breath. She's been sitting down for eight hours. [pause] So infinite IQ looks up. The fan. It runs on ship's power. [pause] You turned it off. A room the size of a bus. Four hours of air. You've used three."
+    }
+   ],
+   "hold": 1.0
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[urgent] Who told you to hide?"
+    },
+    {
+     "who": "MATE",
+     "text": "[whispering, breathless] The Coast Guard. Two in the morning. Pirates coming, lock yourselves in, stay off the radio, they're listening. Open for nobody without the word. [pause] He was nice about it. He said, sit tight, sunshine."
+    }
+   ],
+   "hold": 1.8
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[very quietly] Sunshine. [pause] For once, you want infinite IQ to be wrong. [pause] The ladder was down because he'd already climbed it. The raft. The voice. All while you slept."
+    }
+   ],
+   "hold": 0.8
+  },
+  {
+   "lines": [
+    {
+     "who": "GUS",
+     "text": "[quietly, tired] I was going to let them out at the dock. If a captain says no thanks, I don't get a cent. That's the law. So I needed a ship with nobody to say no. They walk out safe. And you keep your bunk."
+    },
+    {
+     "who": "N",
+     "text": "[flatly] Listen to that fan."
+    },
+    {
+     "who": "GUS",
+     "text": "[confused] What fan? [pause] Oh, no."
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] They'll only open for the word. And you know it. He had to pick one fast. One he'd never forget. [pause] It's painted on your lantern. [pause] You could say it. Instead, you hold out the phone."
+    }
+   ],
+   "hold": 1.4
+  },
+  {
+   "lines": [
+    {
+     "who": "GUS",
+     "text": "[long pause] [broken] Marigold."
+    }
+   ],
+   "hold": 2.4
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "Eight bolts. Twenty-one people. And the best air they've ever tasted. [pause] A ship has a black box, like a plane. It records every call on the bridge. Gus knows that. He just hands you his radio."
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "lines": [
+    {
+     "who": "MATE",
+     "text": "[worried] Wait. Where's Nia? Our cadet. She never made it to the room."
+    },
+    {
+     "who": "N",
+     "text": "[slowly] And infinite IQ goes back to the coffee. They locked that door at two. You found that mug at seven. Still hot. [pause] So who poured it?"
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] Play it back. The hallway. The stairs. The engine room. [pause] She's in every room you walked through. [pause] You never looked behind you."
+    }
+   ],
+   "hold": 1.3
+  },
+  {
+   "lines": [
+    {
+     "who": "NIA",
+     "text": "[quietly, dry] Your lantern squeaks."
+    },
+    {
+     "who": "N",
+     "text": "[stunned] Why didn't you say something?"
+    },
+    {
+     "who": "NIA",
+     "text": "[quietly] I heard that voice on the radio. Then I heard it on our stairs. With you. [pause] So I ran a tap. To see if either of you would care."
+    }
+   ],
+   "hold": 0.9
+  },
+  {
+   "lines": [
+    {
+     "who": "N",
+     "text": "[quietly] They take Gus off at sunset."
+    },
+    {
+     "who": "GUS",
+     "text": "[stiff voice, cracking] This is the Coast Guard. Eat your sandwich, sunshine."
+    },
+    {
+     "who": "N",
+     "text": "[quietly] You found twenty-one people. The last one had to find you. [pause] So. Pick a place. Where does your infinite IQ wake up next?"
+    }
+   ]
+  }
+ ],
+ "narration": {
+  "audio": "narration.mp3",
+  "words": "words.json"
+ },
+ "sfx": [
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 0,
+   "at": 0,
+   "gain": 0.22
+  },
+  {
+   "file": "sfx/groan.mp3",
+   "beat": 0,
+   "at": 0,
+   "gain": 0.4,
+   "word": "football"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 0,
+   "at": -0.3,
+   "gain": 0.25,
+   "word": "So"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 0,
+   "at": 0.05,
+   "gain": 0.35,
+   "word": "steel"
+  },
+  {
+   "file": "sfx/breath.mp3",
+   "beat": 0,
+   "at": 0.35,
+   "gain": 0.32,
+   "word": "steel"
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 1,
+   "at": 0,
+   "gain": 0.2
+  },
+  {
+   "file": "sfx/radio.mp3",
+   "beat": 1,
+   "at": -0.35,
+   "gain": 0.12,
+   "word": "This"
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 1,
+   "at": -0.2,
+   "gain": 0.2,
+   "word": "When"
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 1,
+   "at": 0,
+   "gain": 0.2,
+   "word": "All"
+  },
+  {
+   "file": "sfx/groan.mp3",
+   "beat": 2,
+   "at": -0.1,
+   "gain": 0.5,
+   "word": "fog"
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 2,
+   "at": 0,
+   "gain": 0.25,
+   "word": "Just"
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 2,
+   "at": 0,
+   "gain": 0.25,
+   "word": "already"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 3,
+   "at": 0.1,
+   "gain": 0.28,
+   "word": "crew"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 3,
+   "at": 0,
+   "gain": 0.35,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 4,
+   "at": 0,
+   "gain": 0.15
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 4,
+   "at": 0,
+   "gain": 0.35,
+   "word": "Infinite"
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 4,
+   "at": 0,
+   "gain": 0.2,
+   "word": "Eighteen"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 4,
+   "at": 0,
+   "gain": 0.3,
+   "word": "A",
+   "nth": 1
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 5,
+   "at": 0,
+   "gain": 0.35,
+   "word": "here's"
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 5,
+   "at": 0,
+   "gain": 0.3,
+   "word": "rope"
+  },
+  {
+   "file": "sfx/radio.mp3",
+   "beat": 5,
+   "at": -0.4,
+   "gain": 0.15,
+   "word": "Coast"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 6,
+   "at": 0.1,
+   "gain": 0.35,
+   "word": "reward"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 6,
+   "at": 0.4,
+   "gain": 0.35,
+   "word": "reward"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 6,
+   "at": 0.7,
+   "gain": 0.35,
+   "word": "reward"
+  },
+  {
+   "file": "sfx/slam.mp3",
+   "beat": 6,
+   "at": 0.2,
+   "gain": 0.4,
+   "word": "switch"
+  },
+  {
+   "file": "sfx/gendown.mp3",
+   "beat": 6,
+   "at": 0.3,
+   "gain": 0.6,
+   "word": "switch"
+  },
+  {
+   "file": "sfx/groan.mp3",
+   "beat": 7,
+   "at": 0,
+   "gain": 0.35
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 7,
+   "at": 0,
+   "gain": 0.3,
+   "word": "hear"
+  },
+  {
+   "file": "sfx/pipe.mp3",
+   "beat": 7,
+   "at": -0.5,
+   "gain": 0.29,
+   "word": "In"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 7,
+   "at": 0,
+   "gain": 0.45,
+   "word": "drops"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 8,
+   "at": 0,
+   "gain": 0.35
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 8,
+   "at": 0,
+   "gain": 0.3,
+   "word": "jackets"
+  },
+  {
+   "file": "sfx/slam.mp3",
+   "beat": 8,
+   "at": -0.6,
+   "gain": 0.3,
+   "word": "hit"
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 8,
+   "at": -0.6,
+   "gain": 0.4,
+   "word": "hit"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 9,
+   "at": 0,
+   "gain": 0.25
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 9,
+   "at": 0,
+   "gain": 0.2,
+   "word": "every"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 10,
+   "at": 0,
+   "gain": 0.3
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 10,
+   "at": -0.1,
+   "gain": 0.35,
+   "word": "Down"
+  },
+  {
+   "file": "sfx/groan.mp3",
+   "beat": 10,
+   "at": 0,
+   "gain": 0.4,
+   "word": "door"
+  },
+  {
+   "file": "sfx/slam.mp3",
+   "beat": 10,
+   "at": 0.15,
+   "gain": 0.5,
+   "word": "itself"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 10,
+   "at": 0.5,
+   "gain": 0.35,
+   "word": "steel",
+   "nth": 1
+  },
+  {
+   "file": "sfx/breath.mp3",
+   "beat": 10,
+   "at": 0.4,
+   "gain": 0.36,
+   "word": "steel",
+   "nth": 1
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 11,
+   "at": 0.1,
+   "gain": 0.3,
+   "word": "Dead"
+  },
+  {
+   "file": "sfx/buzzphone.mp3",
+   "beat": 11,
+   "at": 0,
+   "gain": 0.18,
+   "word": "still"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 11,
+   "at": 0,
+   "gain": 0.6,
+   "word": "picks"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 12,
+   "at": 0,
+   "gain": 0.3,
+   "word": "out"
+  },
+  {
+   "file": "sfx/breath.mp3",
+   "beat": 12,
+   "at": 0,
+   "gain": 0.17,
+   "word": "She's",
+   "nth": 1
+  },
+  {
+   "file": "sfx/slam.mp3",
+   "beat": 12,
+   "at": 0,
+   "gain": 0.35,
+   "word": "turned"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 12,
+   "at": 0.1,
+   "gain": 0.4,
+   "word": "used"
+  },
+  {
+   "file": "sfx/radio.mp3",
+   "beat": 13,
+   "at": -0.2,
+   "gain": 0.25,
+   "word": "The"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 13,
+   "at": 0,
+   "gain": 0.4,
+   "word": "Pirates"
+  },
+  {
+   "file": "sfx/slam.mp3",
+   "beat": 13,
+   "at": -0.4,
+   "gain": 0.35,
+   "word": "nobody"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 13,
+   "at": 1.4,
+   "gain": 0.35,
+   "word": "sunshine"
+  },
+  {
+   "file": "sfx/groan.mp3",
+   "beat": 14,
+   "at": 0,
+   "gain": 0.35,
+   "word": "ladder"
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 14,
+   "at": 0,
+   "gain": 0.25,
+   "word": "raft"
+  },
+  {
+   "file": "sfx/footsteps.mp3",
+   "beat": 15,
+   "at": -0.2,
+   "gain": 0.4
+  },
+  {
+   "file": "sfx/gasp.mp3",
+   "beat": 15,
+   "at": -0.4,
+   "gain": 0.12,
+   "word": "Oh"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 16,
+   "at": 0,
+   "gain": 0.3,
+   "word": "know"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 16,
+   "at": -0.1,
+   "gain": 0.3,
+   "word": "painted"
+  },
+  {
+   "file": "sfx/groan.mp3",
+   "beat": 17,
+   "at": 1.7,
+   "gain": 0.25,
+   "word": "Marigold"
+  },
+  {
+   "file": "sfx/bolts.mp3",
+   "beat": 18,
+   "at": -1.75,
+   "gain": 0.45
+  },
+  {
+   "file": "sfx/radio.mp3",
+   "beat": 18,
+   "at": 0,
+   "gain": 0.2,
+   "word": "radio"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 19,
+   "at": 0,
+   "gain": 0.35,
+   "word": "infinite"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 19,
+   "at": 0,
+   "gain": 0.35,
+   "word": "two"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 19,
+   "at": 0,
+   "gain": 0.35,
+   "word": "seven"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 20,
+   "at": 0,
+   "gain": 0.35
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 20,
+   "at": -0.1,
+   "gain": 0.4,
+   "word": "hallway"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 20,
+   "at": -0.1,
+   "gain": 0.4,
+   "word": "stairs"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 20,
+   "at": 0,
+   "gain": 0.4,
+   "word": "engine"
+  },
+  {
+   "file": "sfx/tap.mp3",
+   "beat": 20,
+   "at": 0,
+   "gain": 0.4,
+   "word": "every"
+  },
+  {
+   "file": "sfx/gasp.mp3",
+   "beat": 20,
+   "at": 1.1,
+   "gain": 0.18,
+   "word": "behind"
+  },
+  {
+   "file": "sfx/creak.mp3",
+   "beat": 21,
+   "at": -0.4,
+   "gain": 0.3
+  },
+  {
+   "file": "sfx/pipe.mp3",
+   "beat": 21,
+   "at": -0.3,
+   "gain": 0.18,
+   "word": "ran"
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 22,
+   "at": 0,
+   "gain": 0.3
+  },
+  {
+   "file": "sfx/sea.mp3",
+   "beat": 22,
+   "at": 0,
+   "gain": 0.25,
+   "word": "The"
+  },
+  {
+   "file": "sfx/iq.mp3",
+   "beat": 22,
+   "at": 0.4,
+   "gain": 0.3,
+   "word": "Pick"
+  }
+ ]
+}

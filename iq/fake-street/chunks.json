@@ -1,0 +1,252 @@
+[
+ {
+  "who": "N",
+  "text": "[quietly] Everyone on this street is acting. The baker. The mailman. The neighbor with the stroller. It took infinite IQ one morning to prove it. [pause] And every one of them is watching your grandpa.",
+  "prompt": "[quietly] Everyone on this street is acting. The baker. The mailman. The neighbor with the stroller. It took infinite IQ one morning to prove it. [pause] And every one of them is watching your grandpa."
+ },
+ {
+  "who": "N",
+  "text": "One day earlier. Mom drops you at Grandpa's new place for the weekend. Twice, she tries to tell you something about him. Twice, you finish her sentence. So she hands you an envelope. You don't open it. You already know.",
+  "prompt": "[casually] One day earlier. Mom drops you at Grandpa's new place for the weekend. Twice, she tries to tell you something about him. Twice, you finish her sentence. So she hands you an envelope. You don't open it. You already know."
+ },
+ {
+  "who": "N",
+  "text": "Nine o'clock. Grandpa waits for his bus. The sign says four minutes. [pause] It's said four minutes for an hour. So infinite IQ looks down. No tire marks. No oil. And a dandelion, right where the wheels should go. [pause] No bus has ever stopped here.",
+  "prompt": "[casually] Nine o'clock. Grandpa waits for his bus. The sign says four minutes. [pause] It's said four minutes for an hour. So infinite IQ looks down. No tire marks. No oil. And a dandelion, right where the wheels should go. [pause] No bus has ever stopped here."
+ },
+ {
+  "who": "MARA",
+  "text": "[polite, strict] The grandson. Your mother told you about us?",
+  "prompt": "[polite, strict] The grandson. Your mother told you about us?"
+ },
+ {
+  "who": "N",
+  "text": "[calmly] Everything.",
+  "prompt": "[calmly] Everything."
+ },
+ {
+  "who": "MARA",
+  "text": "Good. Then two rules. Never correct him. And have him home before dark.",
+  "prompt": "Good. Then two rules. Never correct him. And have him home before dark."
+ },
+ {
+  "who": "N",
+  "text": "Mara. She runs the street.",
+  "prompt": "[casually] Mara. She runs the street."
+ },
+ {
+  "who": "N",
+  "text": "Grandpa drew buildings for forty years. He beats you at cards. Four times. So infinite IQ plays it back. [pause] He's cheating.",
+  "prompt": "[casually] Grandpa drew buildings for forty years. He beats you at cards. Four times. So infinite IQ plays it back. [pause] He's cheating."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[amused] Took you long enough.",
+  "prompt": "[amused] Took you long enough."
+ },
+ {
+  "who": "N",
+  "text": "Sharpest man you know. He tells you one joke twice. You laugh twice.",
+  "prompt": "[casually] Sharpest man you know. He tells you one joke twice. You laugh twice."
+ },
+ {
+  "who": "N",
+  "text": "Then, the bakery. No prices. Nobody pays. The register isn't even plugged in. The baker, the mailman, the neighbor. Three strangers. Same shoes. Same black clip on the belt.",
+  "prompt": "[casually] Then, the bakery. No prices. Nobody pays. The register isn't even plugged in. The baker, the mailman, the neighbor. Three strangers. Same shoes. Same black clip on the belt."
+ },
+ {
+  "who": "N",
+  "text": "So you run a test. You drop a plate. [long pause] Nine people jump. [pause] And nobody looks at the plate. They all look at him.",
+  "prompt": "[casually] So you run a test. You drop a plate. [long pause] Nine people jump. [pause] And nobody looks at the plate. They all look at him."
+ },
+ {
+  "who": "N",
+  "text": "[calmly] Who built the wall?",
+  "prompt": "[calmly] Who built the wall?"
+ },
+ {
+  "who": "MARA",
+  "text": "[after a pause, quietly] Ask your grandfather.",
+  "prompt": "[after a pause, quietly] Ask your grandfather."
+ },
+ {
+  "who": "N",
+  "text": "She isn't lying. So you ask.",
+  "prompt": "[casually] She isn't lying. So you ask."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[scoffs] Some clown. Left side's two bricks short.",
+  "prompt": "[scoffs] Some clown. Left side's two bricks short."
+ },
+ {
+  "who": "N",
+  "text": "Infinite IQ measures it. [pause] Two bricks. Exactly.",
+  "prompt": "[casually] Infinite IQ measures it. [pause] Two bricks. Exactly."
+ },
+ {
+  "who": "N",
+  "text": "Then there's number nine. Lace curtains. A warm lamp. A cat that hasn't blinked since Friday. So you walk around the side. [pause] There is no side.",
+  "prompt": "[casually] Then there's number nine. Lace curtains. A warm lamp. A cat that hasn't blinked since Friday. So you walk around the side. [pause] There is no side."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] It's a board. And behind it, a locked gate. And a room. A mailbag. An apron. A doll from the stroller. And a wall of faces. His is in the middle. Seven ten, bread. Nine, bus. Four, restless. [pause] They've written down his whole life.",
+  "prompt": "[quietly] It's a board. And behind it, a locked gate. And a room. A mailbag. An apron. A doll from the stroller. And a wall of faces. His is in the middle. Seven ten, bread. Nine, bus. Four, restless. [pause] They've written down his whole life."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] That's the trouble with infinite IQ. It's never wrong about what. So you stop asking why.",
+  "prompt": "[quietly] That's the trouble with infinite IQ. It's never wrong about what. So you stop asking why."
+ },
+ {
+  "who": "N",
+  "text": "That evening, he pulls a napkin over and draws the street. Every door, to the inch. And behind number nine, the gate. [pause] Nobody told him about the gate.",
+  "prompt": "[casually] That evening, he pulls a napkin over and draws the street. Every door, to the inch. And behind number nine, the gate. [pause] Nobody told him about the gate."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[low, urgent] I have to get home. June's waiting.",
+  "prompt": "[low, urgent] I have to get home. June's waiting."
+ },
+ {
+  "who": "N",
+  "text": "June was Grandma. And his coat is already on. [pause] He's been planning an escape.",
+  "prompt": "[casually] June was Grandma. And his coat is already on. [pause] He's been planning an escape."
+ },
+ {
+  "who": "N",
+  "text": "[tense] Mom's on a plane until morning. So it's you. The sun's going down. There's a keypad. And the code is printed right above it. This year, backwards. [pause] Who does that? No time. It opens.",
+  "prompt": "[tense] Mom's on a plane until morning. So it's you. The sun's going down. There's a keypad. And the code is printed right above it. This year, backwards. [pause] Who does that? No time. It opens."
+ },
+ {
+  "who": "N",
+  "text": "[relieved] He's out. [pause] Ten steps. Then he stops.",
+  "prompt": "[relieved] He's out. [pause] Ten steps. Then he stops."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[frightened] Where is she? Where's June?",
+  "prompt": "[frightened] Where is she? Where's June?"
+ },
+ {
+  "who": "N",
+  "text": "[gently] Grandpa. Grandma died. Ten years ago.",
+  "prompt": "[gently] Grandpa. Grandma died. Ten years ago."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] And he hears it for the very first time.",
+  "prompt": "[quietly] And he hears it for the very first time."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[voice shaking] No. No, I just... [pause] Who are you?",
+  "prompt": "[voice shaking] No. No, I just... [pause] Who are you?"
+ },
+ {
+  "who": "N",
+  "text": "[tense] Infinite IQ finds forty ways to stop him. Every one of them scares him more. There's a puddle in the road. To him, it's a hole. [pause] And then, headlights.",
+  "prompt": "[tense] Infinite IQ finds forty ways to stop him. Every one of them scares him more. There's a puddle in the road. To him, it's a hole. [pause] And then, headlights."
+ },
+ {
+  "who": "MARA",
+  "text": "[calm, warm] Evening, Arthur. Bus is late again.",
+  "prompt": "[calm, warm] Evening, Arthur. Bus is late again."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[shaky, slowly calming] It's always late.",
+  "prompt": "[shaky, slowly calming] It's always late."
+ },
+ {
+  "who": "MARA",
+  "text": "[gently] Mind if I wait with you?",
+  "prompt": "[gently] Mind if I wait with you?"
+ },
+ {
+  "who": "N",
+  "text": "[quietly] She doesn't grab him. She doesn't correct him. She just hums.",
+  "prompt": "[quietly] She doesn't grab him. She doesn't correct him. She just hums."
+ },
+ {
+  "who": "N",
+  "text": "[softly] He knows every note. [pause] And his hands stop shaking.",
+  "prompt": "[softly] He knows every note. [pause] And his hands stop shaking."
+ },
+ {
+  "who": "MARA",
+  "text": "[quietly] You said she told you everything.",
+  "prompt": "[quietly] You said she told you everything."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] So you open the envelope. First line. You always finish my sentences. Please read this one to the end. [pause] Grandpa has dementia.",
+  "prompt": "[quietly] So you open the envelope. First line. You always finish my sentences. Please read this one to the end. [pause] Grandpa has dementia."
+ },
+ {
+  "who": "N",
+  "text": "The street is a care home. The Netherlands has a real one, since two thousand nine. The cashiers are trained staff. Nobody pays, so nobody has to count. And German care homes really built bus stops with no bus. So when somebody's scared, and has to get home, someone can sit down with them.",
+  "prompt": "[casually] The street is a care home. The Netherlands has a real one, since two thousand nine. The cashiers are trained staff. Nobody pays, so nobody has to count. And German care homes really built bus stops with no bus. So when somebody's scared, and has to get home, someone can sit down with them."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] So infinite IQ plays it all again. Nobody looked at the plate. They were checking he hadn't fallen. That lock only stops you if you don't know what year it is. Home before dark, because at sunset, it gets worse. [pause] Mara never told you one lie. You told her one. Everything.",
+  "prompt": "[quietly] So infinite IQ plays it all again. Nobody looked at the plate. They were checking he hadn't fallen. That lock only stops you if you don't know what year it is. Home before dark, because at sunset, it gets worse. [pause] Mara never told you one lie. You told her one. Everything."
+ },
+ {
+  "who": "MARA",
+  "text": "[dry] Two days. You broke him out in two days. Read the last line.",
+  "prompt": "[dry] Two days. You broke him out in two days. Read the last line."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] Ask Mara to show you the plans.",
+  "prompt": "[quietly] Ask Mara to show you the plans."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] A drawing of a street. Six doors. A bus stop. A wall. Infinite IQ lays the napkin on top. [pause] Every line fits. He wasn't planning an escape. He was remembering his own drawing.",
+  "prompt": "[quietly] A drawing of a street. Six doors. A bus stop. A wall. Infinite IQ lays the napkin on top. [pause] Every line fits. He wasn't planning an escape. He was remembering his own drawing."
+ },
+ {
+  "who": "MARA",
+  "text": "[softly] He built it for June. She lived behind the blue door. Later, he asked for the same house. While he still could.",
+  "prompt": "[softly] He built it for June. She lived behind the blue door. Later, he asked for the same house. While he still could."
+ },
+ {
+  "who": "N",
+  "text": "[softly] And next to the wall, one note. In his handwriting. Left side, two bricks lower. [pause] So June can see the hills.",
+  "prompt": "[softly] And next to the wall, one note. In his handwriting. Left side, two bricks lower. [pause] So June can see the hills."
+ },
+ {
+  "who": "N",
+  "text": "Next Saturday. Seven ten. You put on the apron.",
+  "prompt": "[casually] Next Saturday. Seven ten. You put on the apron."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[friendly] You're new.",
+  "prompt": "[friendly] You're new."
+ },
+ {
+  "who": "N",
+  "text": "[softly] First day.",
+  "prompt": "[softly] First day."
+ },
+ {
+  "who": "GRANDPA",
+  "text": "[warm, chuckling] My grandson's about your age. Smart kid. Never lets you finish a sentence.",
+  "prompt": "[warm, chuckling] My grandson's about your age. Smart kid. Never lets you finish a sentence."
+ },
+ {
+  "who": "N",
+  "text": "[quietly] Infinite IQ has an answer for that. [pause] You don't say it. [pause] Tell me about him.",
+  "prompt": "[quietly] Infinite IQ has an answer for that. [pause] You don't say it. [pause] Tell me about him."
+ },
+ {
+  "who": "N",
+  "text": "[softly] So. Which clue would you have caught first?",
+  "prompt": "[softly] So. Which clue would you have caught first?"
+ }
+]

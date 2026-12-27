@@ -303,6 +303,186 @@
     }
    ],
    "folder": "elevator-99-floors"
+  },
+  {
+   "slug": "ship-with-nobody",
+   "title": "What If You Had Infinite IQ on a Ship Found With Nobody Aboard?",
+   "date": "2027-01-04",
+   "cast": [
+    {
+     "name": "You (narrator)",
+     "voice_id": "TtRFBnwQdH1k01vR0hMz"
+    },
+    {
+     "name": "Captain Gus",
+     "voice_id": "Zww7Vk68Pv9fU5HAxzk9"
+    },
+    {
+     "name": "First mate",
+     "voice_id": "Xb7hH8MSUJpSbSDYk0k2"
+    },
+    {
+     "name": "Nia, the cadet",
+     "voice_id": "FGY2WhTYpPnrIDTdsKH5"
+    }
+   ],
+   "summary": "A boy on a salvage tug finds a cargo ship drifting in the fog: engine warm, coffee hot, 22 crew gone. He explains it (they left in a raft), Captain Gus reports the ship abandoned and has him cut the power. Three hours later he hears a tap run in the wall and sees that all 22 life jackets are still on their hooks. The crew are locked in the ship's safe room, silent, because a Coast Guard voice told them pirates were coming, and his switch stopped their air. The voice called them sunshine, the word Gus always uses. Gus needed a ship with nobody aboard to say no to salvage. They only open for a code word: the name of the lost boat of the boy's father, painted on his lantern. He makes Gus say it. Then the coffee: it was too fresh. The youngest crew member never reached the room and followed them the whole time; she ran the tap to see if either of them would care.",
+   "shape": "an impossible scene -> a brilliant answer that is wrong and does harm -> somebody chose what he saw -> people behind steel who must not trust him -> the liar is the man who raised him -> the liar has to say the word himself -> one more person was in every shot",
+   "facts": [
+    {
+     "fact": "The Mary Celeste was found drifting in the Atlantic on December 5, 1872 with nobody aboard; ten people had been on her.",
+     "url": "https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/"
+    },
+    {
+     "fact": "The people aboard were never seen again.",
+     "url": "https://www.rmg.co.uk/stories/maritime-history/mystery-mary-celeste"
+    },
+    {
+     "fact": "Her finders were paid one-sixth of the $46,000 she and her cargo were insured for.",
+     "url": "https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/"
+    },
+    {
+     "fact": "Salvors who save a ship in danger can earn a reward; if the owner or master expressly and reasonably says no, there is no payment (International Convention on Salvage 1989, articles 12, 13 and 19). Fraud can cost a salvor the payment too (article 18).",
+     "url": "https://jus.uio.no/english/services/library/treaties/07/7-04/convention-salvage.html"
+    },
+    {
+     "fact": "Many merchant ships have a citadel, a strong room where the crew can lock themselves in if pirates board; it should have its own communication and ventilation.",
+     "url": "https://www.marineinsight.com/marine-piracy-marine/what-is-citadel-anti-piracy-method/"
+    },
+    {
+     "fact": "Naval forces want 100 percent of the crew inside the citadel before they board.",
+     "url": "https://www.ukpandi.com/news-and-resources/articles/2011/citadels/"
+    },
+    {
+     "fact": "Sound-powered telephones, widely used on ships, need no outside power: the speaker's voice makes the current.",
+     "url": "https://en.wikipedia.org/wiki/Sound-powered_telephone"
+    },
+    {
+     "fact": "Large cargo ships carry a voyage data recorder that stores bridge audio and VHF radio calls, like a plane's black box.",
+     "url": "https://en.wikipedia.org/wiki/Voyage_data_recorder"
+    }
+   ],
+   "folder": "ship-with-nobody"
+  },
+  {
+   "slug": "fake-street",
+   "title": "This Whole Street Is Fake. Infinite IQ Noticed First.",
+   "date": "2027-01-06",
+   "cast": [
+    {
+     "name": "You (narrator)",
+     "voice_id": "TtRFBnwQdH1k01vR0hMz"
+    },
+    {
+     "name": "Mara, who runs the street",
+     "voice_id": "vuw8rJElcMQRFPMdcL7R"
+    },
+    {
+     "name": "Grandpa (Arthur Bell)",
+     "voice_id": "n534w4THNGoXM5mLDi4g"
+    }
+   ],
+   "summary": "A boy spends a weekend at his grandfather's new street. His mother tries twice to tell him something and he finishes her sentence twice, so she gives him an envelope that he does not open. He proves that the street is staged (a bus that never comes, a shop that takes no money, staff with the same clips, a house front that is a board) and that everybody watches his grandfather. When Grandpa draws a perfect map with a hidden gate and says he has to get home, the boy breaks him out at sunset. Outside, Grandpa is lost, and the boy tells him that Grandma is dead, which he hears for the first time. Mara, who runs the street, sits down with him at a bus stop, hums, and brings him back. The letter says it: Grandpa has dementia, and the street is a care home. Last turn: the napkin fits the street's old plans line for line. Grandpa was the architect. He built it for his wife June and left the wall two bricks low so she could see the hills. A week later the boy puts on the baker's apron and, for once, lets somebody finish a sentence.",
+   "shape": "paranoid thriller in sunshine -> every clue is right and the conclusion is wrong -> the rescue is the disaster -> the watcher is the carer and never lied -> the escape map is the architect's own drawing -> he plays his part and listens",
+   "facts": [
+    {
+     "fact": "De Hogeweyk in Weesp, the Netherlands, is a real care village for people with dementia; it opened in December 2009, residents shop in its supermarket and carers wear normal clothes. Staff do not deceive residents who ask directly.",
+     "url": "https://en.wikipedia.org/wiki/Hogeweyk"
+    },
+    {
+     "fact": "At Hogeweyk there are no price tags and no money changes hands at the checkout; staff wear street clothes; the entrance is the one door residents cannot open.",
+     "url": "https://99percentinvisible.org/episode/557-model-village/"
+    },
+    {
+     "fact": "Cashiers, bartenders and hairdressers in the village are staff trained for Alzheimer's.",
+     "url": "https://worldcrunch.com/culture-society/inside-the-staged-normalcy-of-breakthrough-alzheimer039s-village/amp/"
+    },
+    {
+     "fact": "The Benrath Senior Center in Duesseldorf had a copy of a city bus stop put up; a nurse can sit there with a frightened resident until the panic fades. The idea spread to other homes.",
+     "url": "https://hekint.org/2017/01/23/the-phantom-bus-stop/"
+    },
+    {
+     "fact": "Fake bus stops in German care homes are described in the medical ethics literature; no studies yet prove that they work, and they are debated because they can be a form of deception.",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6407192"
+    },
+    {
+     "fact": "Sundowning: many people with dementia get more confused in the late afternoon and evening; fading light seems to be a trigger.",
+     "url": "https://www.webmd.com/alzheimers/manage-sundowning"
+    },
+    {
+     "fact": "Dementia can make somebody see one thing as another, such as a dark rug as a hole in the floor (basis for the puddle).",
+     "url": "https://www.alzheimers.org.uk/get-support/publications-and-factsheets/dementia-together/support-person-dementia-vision-perception-problems"
+    },
+    {
+     "fact": "Brain areas for long-known music are relatively less affected by Alzheimer's than other areas (basis for the humming).",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4511859/"
+    },
+    {
+     "fact": "Old skills are often kept until quite late in most kinds of dementia (basis for the drawing and the cards).",
+     "url": "https://www.psychologytoday.com/us/blog/managing-your-memory/201906/how-can-grandma-play-piano-when-she-cant-recall-my-name"
+    },
+    {
+     "fact": "Six in ten people with dementia wander at least once; wanting to go home or to work is a warning sign; reassure the person.",
+     "url": "https://www.alz.org/care/alzheimers-dementia-wandering.asp"
+    }
+   ],
+   "folder": "fake-street"
+  },
+  {
+   "slug": "ai-accuses-you",
+   "title": "What If You Had Infinite IQ and an AI Accused You of a Crime?",
+   "date": "2027-01-08",
+   "cast": [
+    {
+     "name": "You (narrator)",
+     "voice_id": "TtRFBnwQdH1k01vR0hMz"
+    },
+    {
+     "name": "Mia, the little sister",
+     "voice_id": "xJRXl2nYduTd7GdX8s7Q"
+    },
+    {
+     "name": "The Forecast (the machine)",
+     "voice_id": "onwK4e9ZLuTAKqWW03F9"
+    },
+    {
+     "name": "The desk sergeant",
+     "voice_id": "iP95p4xoKVk53GoZ742B"
+    },
+    {
+     "name": "Dr. Holloway, who built it",
+     "voice_id": "Qggl4b0xRMiqOwhPtVWT"
+    },
+    {
+     "name": "Gus, the grandfather",
+     "voice_id": "im5axDIsx7ikheaMjLr7"
+    }
+   ],
+   "summary": "The city's prediction machine, the Forecast, has named 212 crimes and never missed. At noon it says he will burn it down at nine. He does the sensible thing and asks to be locked up, but 4,000 people come to the station and the police move him to the safest building in town: the one he is supposed to burn. He slips out of the van and runs, and every screen names his next move before he makes it. He goes to the building for proof and understands: the Forecast does not see the future, it says a thing out loud and everybody makes it true. Because of the prediction the building was emptied, so nobody watches the cooling, and at nine it will catch fire by itself with him inside. One switch would stop it, but the machine shuts every door he picks, because he always picks the best one. So his little sister shuffles a deck on the phone and the cards pick the doors. At nine nothing burns: its first miss, live. Last turn: the first of the 212 was the grandfather who raised him, and he had believed the machine.",
+   "shape": "a chase against a countdown where every escape is a step into the trap; the prediction causes itself; pure chance beats pure logic; last turn: file number one, the letters he never opened",
+   "facts": [
+    {
+     "fact": "The term 'self-fulfilling prophecy' comes from the sociologist Robert K. Merton, in an article in the Antioch Review in 1948.",
+     "url": "https://en.wikipedia.org/wiki/Self-fulfilling_prophecy"
+    },
+    {
+     "fact": "On December 19, 1973 a TV host (Johnny Carson) said there was an acute shortage of toilet paper in the US. There was not; people rushed to the shops and stripped the shelves.",
+     "url": "https://www.cbsnews.com/news/remembering-the-great-toilet-paper-shortage-of-1973/"
+    },
+    {
+     "fact": "In the 1950s Claude Shannon and his Bell Labs colleague David Hagelbarger built machines that guessed heads or tails against people and won more than half the time, because people fall into patterns.",
+     "url": "https://spectrum.ieee.org/tech-history/cyberspace/claude-shannon-tinkerer-prankster-and-father-of-information-theory"
+    },
+    {
+     "fact": "In June 2020 Santa Cruz, California became the first US city to ban predictive policing.",
+     "url": "https://www.govtech.com/public-safety/santa-cruz-calif-bans-predictive-policing-technology.html"
+    },
+    {
+     "fact": "A deck of 52 cards has about 8 x 10^67 possible orders, more than the estimated number of atoms on Earth.",
+     "url": "https://www.mcgill.ca/oss/node/7151"
+    }
+   ],
+   "folder": "ai-accuses-you"
   }
  ],
  "title_log": [
@@ -341,6 +521,21 @@
    "date": "2027-01-02",
    "template": 1,
    "title": "What If You Had Infinite IQ in an Elevator Stuck 99 Floors Up?"
+  },
+  {
+   "date": "2027-01-04",
+   "template": 1,
+   "title": "What If You Had Infinite IQ on a Ship Found With Nobody Aboard?"
+  },
+  {
+   "date": "2027-01-06",
+   "template": "other",
+   "title": "This Whole Street Is Fake. Infinite IQ Noticed First."
+  },
+  {
+   "date": "2027-01-08",
+   "template": 1,
+   "title": "What If You Had Infinite IQ and an AI Accused You of a Crime?"
   }
  ],
  "thumb_log": [
@@ -385,6 +580,27 @@
    "layout": "tilted lit elevator car with three panicking people hanging by one fraying cable over a violet shaft on the right, his glowing-eyed face big on the left",
    "text": "LAST CABLE",
    "accent": "gold and orange on violet",
+   "face_side": "left"
+  },
+  {
+   "date": "2027-01-04",
+   "layout": "giant dark ship bow with one lit window on the left over a tiny lit tug, his face at the right, text above him",
+   "text": "0 CREW",
+   "accent": "fog green with orange",
+   "face_side": "right"
+  },
+  {
+   "date": "2027-01-06",
+   "layout": "sunny house front seen from the side on the left: a flat board held up by beams; his big glowing-eyed face peeking round its edge from violet darkness on the right",
+   "text": "NOBODY LIVES HERE",
+   "accent": "mint, orange and yellow on dark violet",
+   "face_side": "right"
+  },
+  {
+   "date": "2027-01-08",
+   "layout": "his own red face huge on a city screen inside a target frame, the real him small and shocked in the lower left",
+   "text": "GUILTY",
+   "accent": "red-orange screen against teal and night blue",
    "face_side": "left"
   }
  ],
@@ -471,7 +687,7 @@
    "thumbnail": "Elevator shaft from below or above, tiny lit car hanging by one fraying cable over a huge drop, his face at the side; text 99."
   },
   {
-   "used": false,
+   "used": true,
    "date": "2027-01-04",
    "slug": "ship-with-nobody",
    "title": "What If You Had Infinite IQ on a Ship Found With Nobody Aboard?",
@@ -483,7 +699,7 @@
    "thumbnail": "Giant dark ship bow coming out of green fog above a tiny boat with a lantern, his face large at the side; text 0 CREW."
   },
   {
-   "used": false,
+   "used": true,
    "date": "2027-01-06",
    "slug": "fake-street",
    "title": "This Whole Street Is Fake. Infinite IQ Noticed First.",
@@ -495,7 +711,7 @@
    "thumbnail": "A bright perfect house front seen from the side: it is a flat board held up by wooden beams with darkness behind; his face peeking round the edge; text FAKE or none."
   },
   {
-   "used": false,
+   "used": true,
    "date": "2027-01-08",
    "slug": "ai-accuses-you",
    "title": "What If You Had Infinite IQ and an AI Accused You of a Crime?",
