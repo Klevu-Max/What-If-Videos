@@ -11,6 +11,24 @@ Detailed black stick figures with real clothes, soft shading, coloured light and
 4. Knees bend the way the person faces, elbows drop down, feet do not slide on the floor. Movement starts and stops softly.
 5. Mix wide shots, close-ups and details; a new picture every 2-3 seconds; never a still picture with only a slow zoom.
 
+## His ability and his character (owner, Dec 28, 2026 late evening: the NEWEST rules, they win over older ones)
+The owner about "Hunted by Your Own Brain": it "doesn't really show his IQ ability activating". Never copy that mistake.
+
+**A. The viewer SEES the ability switch on.** At least 12 infinite IQ moments per video, the first within 10 seconds, each with these four steps in about 1 to 3 seconds:
+1. ON: his eyes light up teal (#5ff2ff) in a close-up and the sound drops away.
+2. The world slows or freezes and goes dark. Only what matters stays lit.
+3. We see what he sees, tied to the real clue: lines jumping from clue to clue, ghost outlines of what people will do next, bad options crossed out, a plan drawn into the room, a replay of a detail from earlier. Rotate them, never the same one twice in a row.
+4. OFF: it snaps back to full speed and he makes ONE small move that pays off.
+The first and the biggest one are full size, the ones between may be a one-second flash. The loss (about 60% in) shows it failing: it flickers, glitches and dies. An opponent with a similar mind gets the same effect in another colour.
+`F.iqMode`, `F.eyes` and `F.mind` in engine/flat.js were made for the older people: test them with these figures in stills, and draw a new version that fits the black figures where they do not (keep it in `lib/added/` for the next video). Before filming, look at a contact sheet of all the moments: somebody without sound must be able to point at each one.
+
+**B. He has aura AND charm: a mix.** The owner wants the cool, unbothered hero of the "aura" clips mixed with the kind of charm Patrick Jane has in the series The Mentalist. That is a flavour, never a copy: no names, lines, plots, tea cup, vest or red smiley from the show.
+- Aura: relaxed and quiet while everybody else panics. Hands in his pockets, half-closed eyes, a tiny smile. One small move at the last moment instead of a big one. He never brags or explains himself first; other people's faces show how good it was.
+- Charm: he reads PEOPLE, not only numbers: a hand that hides, a new shoe, a pause that is too long. He is playful and a little cheeky, says a calm true sentence that makes somebody freeze, asks a harmless question that is really a trap, lets the opponent think he is winning, and only then shows how he knew.
+- Under it he hides something that hurts. The smile drops when that is touched. This is what makes him more than a cool pose.
+- The danger stays real. In the worst moments the calm cracks: he is scared, wrong or hurt, and then gets it back. Mix it differently in each story, so he is not the same bored pose in every scene.
+- At least 3 cold reads of a person and 3 quiet aura moments per video, always caused by a clue the viewer could also see.
+
 ## Use it in a story
 In `iq/<slug>/` write **story.js** (new people, new places, the shots, `SCENE={...}`), then:
 
