@@ -26,6 +26,14 @@ In `iq/<slug>/` write **story.js** (new people, new places, the shots, `SCENE={.
 - `mouthOf('KID',t)` = mouth while that cast name speaks. `picture(fn,s,t)` = a drawing for the thumbnail.
 - Keep faces, hands and important things above the bottom 190 px (captions) and out of the top left for the first 4 s (title).
 
+## The Short (every full video gets one; it is how people in the Shorts feed find the channel)
+`engine/teaser.py K` cuts the first K beats into a vertical Short with the same voices (no credits). With these figures the picture fills most of the phone screen by itself, with big captions and the green "Full video on the channel" line.
+- `shot(fn, focus)`: the Short shows a 1080 px wide piece of the 1920 px drawing. Give `focus` (0..1920, or `s=>number` to follow somebody) for **every shot of the first K beats** where the important thing is not in the middle; `'wide'` shows the whole width, smaller, only when two far-apart things must both be seen. It changes nothing in the long video.
+- Write the opening FOR the feed: danger visible in the very first picture and first words (no greeting, no title talk, no slow start), something new every 1-2 seconds, 25-50 seconds long, and stop **right before** the answer, so the only way to know is the full video. Never give the twist or ending away.
+- It must be understood by somebody who has never seen the channel. Never end on a finished moment.
+- Look at a vertical still of every shot: no cut-off faces, hands or held things, nothing important under the captions, or in the lowest 350 px and the right-hand 130 px (YouTube's own buttons).
+- After posting, in YouTube Studio set the Short's "Related video" to the full video, so that it can be tapped.
+
 ## Files in lib/ (joined in this order, everything in one shared space)
 | File | What is in it |
 |---|---|
