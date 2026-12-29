@@ -721,6 +721,152 @@
    "limit": "Infinite IQ is perfectly logical, which makes him the easiest person in the world to predict.",
    "facts_to_check": "The term 'self-fulfilling prophecy' comes from sociologist Robert K. Merton, 1948; some real US cities tried predictive policing and dropped it (Santa Cruz banned it in 2020); check others. No fire-setting detail, invented city and company.",
    "thumbnail": "His own face on a giant red city screen with a target frame, him tiny or in profile below in a hood; text GUILTY or 9:00 PM."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "hardest-exam",
+   "title": "What If You Had Infinite IQ in the World's Hardest Exam?",
+   "premise": "100 geniuses are locked in a hall. One wrong answer and your chair drops through the floor. The prize is any one question answered, and you have only one: where is your dad?",
+   "threat": "The questions get stranger and more personal, and the Examiner changes the rules to keep you in. Every question is a different kind of danger, never just a quiz.",
+   "on_screen": "STUDENTS LEFT: 100, 63, 21, 4, 1",
+   "twist": "It was never a test. Each answer is one piece of a real search, and together they show where his dad is hiding. The chairs that drop are safe: those students are simply sent home. Staying in was the danger.",
+   "loss": "About 60% in: he got everything right, so they find his dad.",
+   "ending": "He beats the Examiner with the exam's own rules, read aloud in the first minute and forgotten by everyone, and gets his dad back.",
+   "holes_to_close": [
+    "why he cannot just answer wrong and leave",
+    "why the searchers need students to solve it",
+    "the dropped students must be hinted to be safe early on"
+   ],
+   "thumbnail": "One chair over a black hole in the floor, his shocked face, empty desks behind; text 1 LEFT."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "train-no-driver",
+   "title": "What If You Had Infinite IQ on a Train With No Driver?",
+   "premise": "A runaway night train is losing its carriages one by one from the back, and you are in the last one.",
+   "threat": "A masked man unhooks the carriages, faster each time, and you lead everyone forward to escape him.",
+   "on_screen": "CARRIAGES LEFT: 12, 11, 10 ...",
+   "twist": "He is not hunting anyone. The bridge ahead is gone, and every carriage he drops brakes by itself and is saved. You have been leading people towards the danger.",
+   "loss": "About 60% in: the last hook opens only from the doomed side, and the man who stays to pull it is his missing older brother.",
+   "ending": "One last plan built from things seen in the carriages. It must be earned and leave a lasting cost.",
+   "holes_to_close": [
+    "the masked man really tries to warn them early (lamp signals, shouting through glass) and the boy misreads it as a threat; viewers must be able to spot it later",
+    "why the mask, and why the carriage brakes alone cannot stop the whole train"
+   ],
+   "rules": "Every carriage is a completely different place with its own danger.",
+   "facts_to_check": [
+    "train air brakes come on by themselves when a carriage breaks away"
+   ],
+   "thumbnail": "A carriage tearing loose at night, the masked man in the gap, the boy's scared face at the window."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "forgot-every-5-minutes",
+   "title": "What If You Had Infinite IQ but Forgot Every 5 Minutes?",
+   "premise": "You wake in a locked building with a note in your own handwriting: You have done this 41 times.",
+   "threat": "A woman searching the building gets one room closer each time your memory wipes.",
+   "on_screen": "MEMORY WIPE IN 5:00, and the attempt number",
+   "twist": "Nobody is doing this to you. You built the wipe yourself, because she needs a code that exists only in your head.",
+   "loss": "The final wipe has to go deeper: he wins, but no longer recognises his best friend. Show the first sign of this price about 60% in.",
+   "ending": "He beats her with a trail his forgotten selves left for him.",
+   "holes_to_close": [
+    "why he had to wipe his own memory and could not just run or tell the police",
+    "why she cannot simply wait"
+   ],
+   "rules": "Every round is a new room, a new danger and a new discovery. Never replay a scene.",
+   "thumbnail": "His arm and the wall full of his own handwriting, a shadow at the door; text 41."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "quietest-room",
+   "title": "What If You Had Infinite IQ in the World's Quietest Room?",
+   "premise": "Five people are locked in a silent lab where any sound over the limit seals another door.",
+   "threat": "The limit keeps falling: from shouting, to whispering, to breathing, to your own heartbeat.",
+   "on_screen": "SOUND LIMIT: 60 dB, 40, 20, 10 ...",
+   "twist": "The room listens to hearts to find a saboteur. The guilty one is the kind doctor who kept everyone calm: his heart never sped up once.",
+   "loss": "The only way out is one enormous sound, and it costs him his hearing.",
+   "ending": "He makes the room catch the doctor by its own rule.",
+   "holes_to_close": [
+    "a calm heart alone proves nothing: plant a second clue",
+    "a video about silence still needs sound and talking: let us hear his thoughts, and use signs and writing"
+   ],
+   "facts_to_check": [
+    "how quiet the quietest rooms really are, and that people hear their own body in them"
+   ],
+   "thumbnail": "Five people with hands over their mouths, a huge red meter; text SHHH."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "dying-space-station",
+   "title": "What If You Had Infinite IQ on a Dying Space Station?",
+   "premise": "Five people on a broken station, the rooms are failing one by one, and the commander is the teacher who persuaded the whole world to let you fly.",
+   "threat": "A leak forces you to seal room after room, until there is almost nowhere left.",
+   "on_screen": "OXYGEN: 94 MINUTES",
+   "twist": "The oxygen falls more slowly after every thump on the wall. The commander is not behind the jammed door: she is outside in her suit, holding the station together and lying about her own air.",
+   "loss": "He works it out one minute too late to bring her in.",
+   "ending": "He saves the others with what she was trying to finish.",
+   "holes_to_close": [
+    "the clue is the slowing number and the thumps, NOT a count of people that does not add up (the plane story did that), and she is not his mother"
+   ],
+   "facts_to_check": [
+    "how leaks and air supply work on a space station"
+   ],
+   "thumbnail": "A tiny figure outside holding a crack shut, his face at the window; text 1 MINUTE."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "sinking-island",
+   "title": "What If You Had Infinite IQ on a Sinking Island?",
+   "premise": "You are stranded with four strangers on an island that shrinks every hour.",
+   "threat": "The water rises faster at each stage, and someone keeps wrecking the escape raft.",
+   "on_screen": "LAND LEFT: 900 STEPS, 600, 200 ...",
+   "twist": "The island is not sinking. The water has no salt and no tide: this is a lake behind a failing dam. Saving yourselves the easy way would flood your own town.",
+   "loss": "To save the town he must drown the valley with his grandfather's home and everything he left him.",
+   "ending": "He turns the rising water into the thing that saves both the strangers and the town.",
+   "holes_to_close": [
+    "how they got there without knowing it is a lake",
+    "who wrecks the raft, and a good reason for it"
+   ],
+   "thumbnail": "Five people on a last scrap of grass, black water all round; text 200 STEPS."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "billionaire-party",
+   "title": "What If You Had Infinite IQ at a Billionaire's Secret Party?",
+   "premise": "At a masked party on a private estate, guests disappear every time the music stops.",
+   "threat": "The silent waiters close in, and each round leaves fewer people to hide behind.",
+   "on_screen": "GUESTS: 100, 80, 50, 10 ...",
+   "twist": "The invitation was not meant for you. The party was built to catch the one person who exposed the host, and that person is your grandfather, behind one of the masks.",
+   "loss": "About 60% in he takes off his mask and gives himself up so that the boy can walk out.",
+   "ending": "The boy goes back in and uses the host's own game to expose him in front of everyone.",
+   "holes_to_close": [
+    "where the vanished guests go: they are safe, and it is hinted early"
+   ],
+   "thumbnail": "One boy without a mask in a ring of white masks; text 10 LEFT."
+  },
+  {
+   "used": false,
+   "source": "Idea chosen by the owner on Dec 28, 2026, with fixes. A brief, not a script: improve it to rule (d), check it for plot holes.",
+   "slug": "theme-park-no-exit",
+   "title": "What If You Had Infinite IQ in a Theme Park With No Exit?",
+   "premise": "The park closed an hour ago. The gates will not open until everyone inside is found, and something in a torn mascot suit does not want to be found.",
+   "threat": "The rides start by themselves, and the figure in the suit cuts off one path after another.",
+   "on_screen": "GATES LOCK FOR THE WINTER IN 60:00",
+   "twist": "The figure is not chasing them. It is a boy who has been hiding here since he ran away, and every path he blocked was broken and deadly.",
+   "loss": "About 60% in the boy trusts his own logic over the warnings, and a friend is badly hurt.",
+   "ending": "He opens the gate by getting the boy in the suit to trust him, not by outsmarting him.",
+   "holes_to_close": [
+    "not a counter that is off by one (the plane story did that)",
+    "too close to the masked man on the train: keep it at least five videos after train-no-driver and change the twist if it still feels the same"
+   ],
+   "thumbnail": "A torn mascot head in the dark with a lit ride behind; text RUN."
   }
  ]
 }
